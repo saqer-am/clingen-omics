@@ -4,69 +4,158 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>clingen-omics v2.0 | Clinical Variant &amp; Single-Cell Genomics Studio</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("clingen-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').setAttribute("content", savedTheme);
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>clingen-omics v2.0 | Precision Molecular Genetics Board &amp; Lupus Single-Cell Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light dark;
 
-      --bg-light: #f4f7fb;
-      --bg-dark: #0b1120;
-      --surface-light: #ffffff;
-      --surface-dark: #111a2e;
-      --surface-alt-light: #edf2f9;
-      --surface-alt-dark: #18233c;
-      --border-light: #cfd9e8;
-      --border-dark: #273654;
-      --text-light: #0f172a;
-      --text-dark: #e2e8f0;
-      --muted-light: #475569;
-      --muted-dark: #94a3b8;
-      --accent-light: #0369a1;
-      --accent-dark: #38bdf8;
-      --accent-fg-light: #ffffff;
-      --accent-fg-dark: #082f49;
-      --danger-light: #be123c;
-      --danger-dark: #fb7185;
-      --ok-light: #047857;
-      --ok-dark: #34d399;
-      --warn-light: #b45309;
-      --warn-dark: #fbbf24;
-      --scroll-track-light: #e2e8f0;
-      --scroll-track-dark: #1e293b;
-      --scroll-thumb-light: #64748b;
-      --scroll-thumb-dark: #64748b;
+      /* Benchtop Alabaster (Light) */
+      --bg-light: #F6F7FA;
+      --surface-light: #FFFFFF;
+      --surface-alt-light: #ECEFF5;
+      --border-light: #CFD6E3;
+      --control-border-light: #717A8E;
+      --text-light: #111318;
+      --muted-light: #4A5264;
+      --accent-light: #4338CA;
+      --accent-soft-light: #E8E7FA;
+      --accent-fg-light: #FFFFFF;
+      --danger-light: #BE123C;
+      --danger-visual-light: #E11D48;
+      --danger-soft-light: #FFE4EA;
+      --ok-light: #0F766E;
+      --ok-visual-light: #0D9488;
+      --ok-soft-light: #CCFBF1;
+      --warn-light: #9A4D04;
+      --warn-visual-light: #D97706;
+      --warn-soft-light: #FEF3C7;
+      --scroll-track-light: #E4E8F0;
+      --scroll-thumb-light: #6B7280;
+
+      /* Carbon-Graphite (Dark) — zero navy */
+      --bg-dark: #101114;
+      --surface-dark: #181A20;
+      --surface-alt-dark: #20232B;
+      --border-dark: #343946;
+      --control-border-dark: #636B7E;
+      --text-dark: #F1F3F7;
+      --muted-dark: #A6AEBE;
+      --accent-dark: #818CF8;
+      --accent-btn-dark: #6366F1;
+      --accent-soft-dark: #26294A;
+      --accent-fg-dark: #FFFFFF;
+      --danger-dark: #FB7185;
+      --danger-visual-dark: #F43F5E;
+      --danger-soft-dark: #3B1622;
+      --ok-dark: #2DD4BF;
+      --ok-visual-dark: #14B8A6;
+      --ok-soft-dark: #113432;
+      --warn-dark: #FBBF24;
+      --warn-visual-dark: #F59E0B;
+      --warn-soft-dark: #392810;
+      --scroll-track-dark: #1A1D24;
+      --scroll-thumb-dark: #6B7280;
 
       --bg: var(--bg-light);
       --surface: var(--surface-light);
       --surface-alt: var(--surface-alt-light);
       --border: var(--border-light);
+      --control-border: var(--control-border-light);
       --text: var(--text-light);
       --muted: var(--muted-light);
       --accent: var(--accent-light);
+      --accent-btn: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
       --accent-fg: var(--accent-fg-light);
       --danger: var(--danger-light);
+      --danger-visual: var(--danger-visual-light);
+      --danger-soft: var(--danger-soft-light);
       --ok: var(--ok-light);
+      --ok-visual: var(--ok-visual-light);
+      --ok-soft: var(--ok-soft-light);
       --warn: var(--warn-light);
+      --warn-visual: var(--warn-visual-light);
+      --warn-soft: var(--warn-soft-light);
       --scroll-track: var(--scroll-track-light);
       --scroll-thumb: var(--scroll-thumb-light);
+
+      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: var(--bg-dark);
         --surface: var(--surface-dark);
         --surface-alt: var(--surface-alt-dark);
         --border: var(--border-dark);
+        --control-border: var(--control-border-dark);
         --text: var(--text-dark);
         --muted: var(--muted-dark);
         --accent: var(--accent-dark);
+        --accent-btn: var(--accent-btn-dark);
+        --accent-soft: var(--accent-soft-dark);
         --accent-fg: var(--accent-fg-dark);
         --danger: var(--danger-dark);
+        --danger-visual: var(--danger-visual-dark);
+        --danger-soft: var(--danger-soft-dark);
         --ok: var(--ok-dark);
+        --ok-visual: var(--ok-visual-dark);
+        --ok-soft: var(--ok-soft-dark);
         --warn: var(--warn-dark);
+        --warn-visual: var(--warn-visual-dark);
+        --warn-soft: var(--warn-soft-dark);
         --scroll-track: var(--scroll-track-dark);
         --scroll-thumb: var(--scroll-thumb-dark);
       }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --border: var(--border-dark);
+      --control-border: var(--control-border-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --accent-btn: var(--accent-btn-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --accent-fg: var(--accent-fg-dark);
+      --danger: var(--danger-dark);
+      --danger-visual: var(--danger-visual-dark);
+      --danger-soft: var(--danger-soft-dark);
+      --ok: var(--ok-dark);
+      --ok-visual: var(--ok-visual-dark);
+      --ok-soft: var(--ok-soft-dark);
+      --warn: var(--warn-dark);
+      --warn-visual: var(--warn-visual-dark);
+      --warn-soft: var(--warn-soft-dark);
+      --scroll-track: var(--scroll-track-dark);
+      --scroll-thumb: var(--scroll-thumb-dark);
     }
 
     @supports (color: light-dark(white, black)) {
@@ -75,13 +164,22 @@
         --surface: light-dark(var(--surface-light), var(--surface-dark));
         --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
         --border: light-dark(var(--border-light), var(--border-dark));
+        --control-border: light-dark(var(--control-border-light), var(--control-border-dark));
         --text: light-dark(var(--text-light), var(--text-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-btn: light-dark(var(--accent-light), var(--accent-btn-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
         --accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
         --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --danger-visual: light-dark(var(--danger-visual-light), var(--danger-visual-dark));
+        --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
         --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --ok-visual: light-dark(var(--ok-visual-light), var(--ok-visual-dark));
+        --ok-soft: light-dark(var(--ok-soft-light), var(--ok-soft-dark));
         --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --warn-visual: light-dark(var(--warn-visual-light), var(--warn-visual-dark));
+        --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
         --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
         --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
       }
@@ -92,52 +190,131 @@
       scrollbar-color: var(--scroll-thumb) var(--scroll-track);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: start;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.22;
+      text-wrap: balance;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+    }
+
+    p {
+      text-wrap: pretty;
     }
 
     .app-shell {
-      max-inline-size: 1360px;
+      max-inline-size: 1420px;
       margin-inline: auto;
-      padding: 1.25rem 1.25rem 2.5rem;
+      padding: 1.15rem 1.25rem 2.75rem;
     }
 
+    /* Header */
     header.site-header {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.45rem;
       margin-block-end: 1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem 1.5rem;
+    }
+
+    .brand {
+      flex: 1 1 520px;
+    }
+
+    .byline {
+      display: inline-flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      margin-block-end: 0.55rem;
     }
 
     .brand h1 {
-      margin: 0 0 0.25rem;
-      font-size: clamp(1.25rem, 2vw, 1.65rem);
-      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.95rem);
+      letter-spacing: -0.025em;
     }
 
-    .brand p {
+    .brand-sub {
       margin: 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      max-inline-size: 76ch;
     }
 
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.65rem;
+      flex: 0 1 auto;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+      gap: 0.2rem;
+    }
+
+    .theme-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.2;
+      min-block-size: 34px;
+      padding: 0.35rem 0.7rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    /* KPI Strip */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.75rem;
       margin-block-end: 1rem;
     }
@@ -145,35 +322,128 @@
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.05rem;
+      min-block-size: 5.2rem;
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      text-transform: uppercase;
       letter-spacing: 0.04em;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .kpi-value {
-      font-size: 1.35rem;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
       font-weight: 700;
-      margin-block: 0.15rem;
+      line-height: 1.25;
+      margin-block: 0.2rem;
       font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Narrative + Paralog Leakage Reality Check Banner */
+    .science-brief {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.35rem;
+      margin-block-end: 1.1rem;
+    }
+
+    @media (max-width: 960px) {
+      .science-brief {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        align-items: flex-start;
+      }
+    }
+
+    .science-brief h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+    }
+
+    .science-brief p {
+      margin: 0 0 0.55rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-inline-size: 72ch;
+    }
+
+    .science-brief p:last-child {
+      margin-block-end: 0;
+    }
+
+    .leakage-widget {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .leakage-widget-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .leakage-widget-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .leak-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .leak-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .leak-track {
+      block-size: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .leak-fill {
+      block-size: 100%;
+      border-radius: 999px;
+      transition: inline-size 0.35s ease;
     }
 
     /* Accessible Tablist */
     .tablist {
       display: flex;
       overflow-x: auto;
-      gap: 0.25rem;
+      gap: 0.35rem;
       border-block-end: 1px solid var(--border);
       margin-block-end: 1rem;
       scroll-snap-type: inline proximity;
@@ -186,11 +456,12 @@
       background: transparent;
       border: 0;
       color: var(--muted);
-      font: inherit;
-      font-size: 0.95rem;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
       font-weight: 600;
-      padding: 0.75rem 1.1rem;
-      min-height: 48px;
+      line-height: 1.3;
+      padding: 0.75rem 1.15rem;
+      min-block-size: 48px;
       cursor: pointer;
     }
 
@@ -239,13 +510,13 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.3rem;
     }
 
     .card h2 {
       margin: 0 0 0.45rem;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
     }
 
     .card h3 {
@@ -255,27 +526,76 @@
 
     .muted {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       margin: 0 0 0.75rem;
+      max-inline-size: 76ch;
     }
 
+    /* Guided Clinical Case Spotlights */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.65rem;
+      margin-block: 0.5rem 1rem;
+    }
+
+    .spotlight-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: start;
+      gap: 0.3rem;
+      font: inherit;
+      padding: 0.8rem 0.95rem;
+      min-block-size: 84px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--control-border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .spotlight-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .spotlight-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+    }
+
+    .spotlight-title {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spotlight-desc {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Controls & Forms */
     .controls-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem 1rem;
       align-items: flex-end;
-      margin-block-end: 0.75rem;
+      margin-block-end: 0.8rem;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      min-inline-size: 180px;
+      gap: 0.28rem;
+      min-inline-size: 190px;
     }
 
     .field label {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
     }
 
@@ -285,38 +605,54 @@
     textarea {
       font: inherit;
       font-size: max(1rem, 1em);
+      line-height: 1.4;
       padding: 0.55rem 0.75rem;
-      min-height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      min-block-size: 44px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
       background: var(--surface-alt);
       color: var(--text);
     }
 
     textarea {
       inline-size: 100%;
-      min-block-size: 120px;
+      min-block-size: 124px;
       resize: vertical;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.92rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
     button.btn {
       font: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
-      min-height: 44px;
+      line-height: 1.3;
+      min-block-size: 44px;
       padding: 0.55rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--control-border);
       background: var(--surface-alt);
       color: var(--text);
       cursor: pointer;
     }
 
+    button.btn-sm {
+      min-block-size: 36px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
     button.btn-primary {
-      background: var(--accent);
+      background: var(--accent-btn);
       color: var(--accent-fg);
-      border-color: var(--accent);
+      border-color: var(--accent-btn);
+    }
+
+    button.btn-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
     }
 
     .pill-row {
@@ -326,50 +662,260 @@
       margin-block: 0.5rem 0.75rem;
     }
 
+    /* Icon + Text Badges (never color alone) */
     .badge {
-      display: inline-block;
-      padding: 0.18rem 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 6px;
       font-size: 0.78rem;
       font-weight: 700;
+      line-height: 1.25;
       border: 1px solid currentColor;
       white-space: nowrap;
     }
 
-    .badge-path { color: var(--danger); }
-    .badge-ben { color: var(--ok); }
-    .badge-vus { color: var(--warn); }
-    .badge-info { color: var(--accent); }
+    .badge-path { color: var(--danger); background: var(--danger-soft); }
+    .badge-ben { color: var(--ok); background: var(--ok-soft); }
+    .badge-vus { color: var(--warn); background: var(--warn-soft); }
+    .badge-info { color: var(--accent); background: var(--accent-soft); }
 
-    .viz-split {
+    /* Explorer Split: Heatmap + Sign-Off Board */
+    .board-split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
       gap: 1rem;
+      align-items: start;
+      margin-block-start: 0.9rem;
+    }
+
+    @media (max-width: 1040px) {
+      .board-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toolbar-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-block-end: 0.55rem;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      padding: 0.2rem;
+    }
+
+    .seg-btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+      min-block-size: 34px;
+      padding: 0.35rem 0.72rem;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent-btn);
+      color: var(--accent-fg);
+    }
+
+    .colorbar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-block: 0.35rem 0.55rem;
+    }
+
+    .colorbar-gradient {
+      inline-size: 190px;
+      block-size: 12px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: linear-gradient(90deg, #9F1239 0%, #E11D48 28%, #E6EAF2 84%, #0D9488 100%);
     }
 
     .canvas-box {
       position: relative;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem;
+      border-radius: var(--radius-md);
+      padding: 0.6rem;
       overflow-x: auto;
     }
 
     canvas {
       display: block;
       max-inline-size: 100%;
+      cursor: crosshair;
     }
 
     .readout-bar {
       margin-block-start: 0.5rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      font-size: 0.85rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      min-block-size: 2.3rem;
+      font-size: 0.83rem;
+      line-height: 1.4;
+      font-family: var(--font-mono);
+      min-block-size: 2.5rem;
+    }
+
+    /* Molecular Genetics Board Sign-Off Card */
+    .signoff-card {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.78rem;
+    }
+
+    .signoff-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding-block-end: 0.6rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .signoff-title {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .signoff-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0;
+    }
+
+    .signoff-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.8rem;
+    }
+
+    .signoff-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-block-end: 0.25rem;
+    }
+
+    .signoff-value {
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+
+    .llr-gauge-track {
+      position: relative;
+      block-size: 12px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: linear-gradient(90deg, #9F1239 0%, #E11D48 35%, #E5E7EB 86%, #0D9488 100%);
+      margin-block: 0.45rem 0.35rem;
+    }
+
+    .llr-gauge-marker {
+      position: absolute;
+      inset-block-start: -4px;
+      inline-size: 6px;
+      block-size: 18px;
+      border-radius: 3px;
+      background: var(--text);
+      border: 1.5px solid var(--surface);
+      transform: translateX(-50%);
+    }
+
+    .llr-gauge-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .signoff-metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    /* Tab 2 Triage Summary Cards */
+    .triage-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin-block: 0.75rem 1rem;
+    }
+
+    .triage-mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    /* Tab 3 Single-Cell Split & Legends */
+    .viz-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1rem;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      margin-block-start: 0.55rem;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex: none;
     }
 
     /* Responsive Sticky Table */
@@ -379,19 +925,20 @@
       max-block-size: min(460px, 70vh);
       container-type: inline-size;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
     }
 
     table {
-      width: 100%;
+      inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.86rem;
+      line-height: 1.38;
     }
 
     caption {
       text-align: start;
-      padding: 0.6rem 0.8rem;
+      padding: 0.65rem 0.85rem;
       font-weight: 600;
       color: var(--muted);
     }
@@ -403,13 +950,14 @@
       background: var(--surface-alt);
       color: var(--text);
       text-align: start;
-      padding: 0.6rem 0.7rem;
+      padding: 0.62rem 0.75rem;
       border-block-end: 1px solid var(--border);
       white-space: nowrap;
+      text-wrap: balance;
     }
 
     tbody th, tbody td {
-      padding: 0.55rem 0.7rem;
+      padding: 0.56rem 0.75rem;
       border-block-end: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -423,7 +971,16 @@
       font-weight: 700;
     }
 
-    @container (width < 600px) {
+    tbody tr.clickable-row {
+      cursor: pointer;
+    }
+
+    tbody tr.clickable-row:hover td,
+    tbody tr.clickable-row:hover th {
+      background: var(--surface-alt);
+    }
+
+    @container (width < 620px) {
       table, thead, tbody, tr, th, td {
         display: block;
       }
@@ -431,9 +988,9 @@
         display: none;
       }
       tr {
-        margin-block-end: 1rem;
+        margin-block-end: 0.9rem;
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: var(--radius-sm);
         padding: 0.35rem;
       }
       tbody th {
@@ -454,7 +1011,16 @@
       padding-block-start: 1rem;
       border-block-start: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+    }
+
+    @media (forced-colors: active) {
+      .badge, .card, .signoff-card, .spotlight-btn, [role="tab"][aria-selected="true"]::after {
+        border-color: CanvasText;
+      }
+      [role="tab"][aria-selected="true"] {
+        color: Highlight;
+      }
     }
   </style>
 </head>
@@ -462,79 +1028,216 @@
   <div class="app-shell">
     <header class="site-header">
       <div class="brand">
-        <h1>clingen-omics v2.0 Clinical Genomics Studio</h1>
-        <p>100% Real ClinVar + UniProt + gnomAD + Meta ESM-2 650M + ClinGen SVI PP3/BP4 + NCBI GEO GSE96583 PBMC</p>
+        <div class="byline">TRANSLATIONAL GENOMICS &amp; SINGLE-CELL STUDIO &middot; BY SAQER AL-DATHAN</div>
+        <h1>clingen-omics v2.0 &mdash; Precision Molecular Genetics Board &amp; Lupus Single-Cell Atlas</h1>
+        <p class="brand-sub">
+          Leakage-proof clinical variant triage and donor-disjoint single-cell immunology built on 100% real NCBI ClinVar, UniProt, gnomAD v4, GPU Meta ESM-2 650M, ClinGen SVI PP3/BP4 calibration, and NCBI GEO GSE96583 PBMC data.
+        </p>
       </div>
-      <div class="badge badge-info" id="health-pill" role="status" aria-live="polite">Initializing...</div>
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme mode">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="theme-btn" data-theme-choice="light dark" aria-pressed="true" id="theme-auto-btn">Auto</button>
+        </div>
+        <div class="badge badge-info" id="health-pill" role="status" aria-live="polite">clingen-omics v2.0 &middot; Initializing...</div>
+      </div>
     </header>
 
     <section class="kpi-strip" aria-label="Cohort and Benchmark Summary">
       <article class="kpi-card">
-        <div class="kpi-label">Real ClinVar Cohort</div>
-        <div class="kpi-value" id="kpi-variants">—</div>
-        <div class="kpi-sub" id="kpi-genes-fam">—</div>
+        <div class="kpi-label">REAL CLINVAR COHORT</div>
+        <div class="kpi-value" id="kpi-variants">&mdash;</div>
+        <div class="kpi-sub" id="kpi-genes-fam">&mdash;</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Zero-Shot ESM-2 650M</div>
-        <div class="kpi-value" id="kpi-zs-auroc">—</div>
-        <div class="kpi-sub">Masked-marginal Delta-LLR AUROC</div>
+        <div class="kpi-label">ZERO-SHOT ESM-2 650M</div>
+        <div class="kpi-value" id="kpi-zs-auroc">&mdash;</div>
+        <div class="kpi-sub">Masked-marginal &Delta;LLR AUROC (no training labels)</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Paralog-Disjoint Ensemble</div>
-        <div class="kpi-value" id="kpi-disj-auroc">—</div>
-        <div class="kpi-sub" id="kpi-conformal-cov">—</div>
+        <div class="kpi-label">PARALOG-DISJOINT ENSEMBLE</div>
+        <div class="kpi-value" id="kpi-disj-auroc">&mdash;</div>
+        <div class="kpi-sub" id="kpi-conformal-cov">&mdash;</div>
       </article>
       <article class="kpi-card">
-        <div class="kpi-label">Real GSE96583 PBMC</div>
-        <div class="kpi-value" id="kpi-sc-pb">—</div>
-        <div class="kpi-sub" id="kpi-sc-sub">—</div>
+        <div class="kpi-label">GSE96583 LUPUS PBMC ATLAS</div>
+        <div class="kpi-value" id="kpi-sc-pb">&mdash;</div>
+        <div class="kpi-sub" id="kpi-sc-sub">&mdash;</div>
       </article>
     </section>
 
+    <section class="science-brief" aria-label="Methodological Rigor and Paralog Leakage Reality Check">
+      <div>
+        <h2>Why Standard Clinical Variant &amp; Single-Cell Models Overfit in Practice</h2>
+        <p>
+          <strong>Paralog leakage (+0.104 AUROC mirage):</strong> Random variant splits scatter homologous genes from the same paralog family (e.g. <em>SCN1A/SCN2A</em> or <em>TP53/TP63</em>) across train and test folds. Tabular constraint models memorize gene-level ClinVar priors via gnomAD LOEUF/pLI, inflating AUROC from <strong>0.659</strong> (honest paralog-disjoint) to <strong>0.763</strong> (leaky random split).
+        </p>
+        <p>
+          <strong>Donor pseudoreplication &amp; the benchtop fix:</strong> Random single-cell splits memorize subject-specific genetic fingerprints rather than interferon biology. This studio enforces strict <strong>paralog-disjoint</strong> and <strong>donor-disjoint</strong> firewalls, pairing zero-shot Meta <code>ESM-2 650M</code> protein physics (<strong>0.889 AUROC</strong>) with <strong>ClinGen SVI PP3/BP4</strong> likelihood ratios and <strong>Mondrian Conformal VUS abstention</strong>.
+        </p>
+      </div>
+      <aside class="leakage-widget" aria-label="Paralog Leakage Reality Check">
+        <div class="leakage-widget-head">
+          <span class="leakage-widget-title">Paralog Leakage Reality Check</span>
+          <span class="badge badge-path" id="leakage-delta-badge">&#9650; +0.104 AUROC inflation</span>
+        </div>
+        <div class="leak-bar-row">
+          <div class="leak-bar-meta">
+            <span>Random Split Tabular (Leaky)</span>
+            <span class="mono" id="leak-val-naive">0.763</span>
+          </div>
+          <div class="leak-track">
+            <div class="leak-fill" id="leak-bar-naive" style="inline-size: 76.3%; background: var(--warn-visual);"></div>
+          </div>
+        </div>
+        <div class="leak-bar-row">
+          <div class="leak-bar-meta">
+            <span>Paralog-Disjoint Tabular (Honest)</span>
+            <span class="mono" id="leak-val-disj">0.659</span>
+          </div>
+          <div class="leak-track">
+            <div class="leak-fill" id="leak-bar-disj" style="inline-size: 65.9%; background: var(--danger-visual);"></div>
+          </div>
+        </div>
+        <div class="leak-bar-row">
+          <div class="leak-bar-meta">
+            <span>Zero-Shot Meta ESM-2 650M</span>
+            <span class="mono" id="leak-val-esm">0.889</span>
+          </div>
+          <div class="leak-track">
+            <div class="leak-fill" id="leak-bar-esm" style="inline-size: 88.9%; background: var(--ok-visual);"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
     <nav aria-label="Studio Modules">
-      <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Clinical Genomics Studio Modules">
-        <button type="button" role="tab" id="tab-explorer" aria-selected="true" focusgroupstart>
-          Variant &amp; ESM-2 650M Explorer
+      <div class="tablist" role="tablist" aria-label="Clinical Genomics Studio Modules">
+        <button type="button" role="tab" id="tab-explorer" aria-selected="true">
+          Molecular Genetics Board &amp; ESM-2 650M
         </button>
         <button type="button" role="tab" id="tab-vcf" aria-selected="false">
           Live .vcf / HGVS Triage Workbench
         </button>
         <button type="button" role="tab" id="tab-singlecell" aria-selected="false">
-          Real GSE96583 Single-Cell &amp; Leakage Audit
+          GSE96583 Human Lupus PBMC Atlas
         </button>
       </div>
     </nav>
 
     <main class="panel-grid">
-      <!-- TAB 1: Variant & ESM-2 650M Protein Explorer -->
+      <!-- TAB 1: Molecular Genetics Board & ESM-2 650M -->
       <section role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" tabindex="0">
         <div class="panel-inner">
           <article class="card">
-            <h2>Meta ESM-2 650M Saturation Mutagenesis &amp; UniProt Domain Explorer</h2>
+            <h2>Guided Clinical Case Spotlights</h2>
             <p class="muted">
-              Select a gene to inspect UniProt functional domains, real ClinVar lollipop pins, and full 20&times;L ESM-2 650M &Delta;LLR landscapes (TP53, GJB2, PAH).
+              Jump directly to curated molecular genetics board cases. Spotlights automatically load the target protein, focus the saturation matrix on the hotspot neighborhood, and populate the clinical sign-off card.
             </p>
+            <div class="spotlight-grid" role="group" aria-label="Guided Clinical Case Spotlights">
+              <button type="button" class="spotlight-btn" data-spotlight="tp53-r175h" aria-pressed="true">
+                <span class="spotlight-title">TP53 p.Arg175His</span>
+                <span class="spotlight-desc">Li-Fraumeni Zinc-Binding Hotspot (&plusmn;35 aa zoom around codon 175)</span>
+              </button>
+              <button type="button" class="spotlight-btn" data-spotlight="tp53-p72r" aria-pressed="false">
+                <span class="spotlight-title">TP53 p.Pro72Arg</span>
+                <span class="spotlight-desc">Disordered-Region Polymorphism (immediate benign/tolerant contrast)</span>
+              </button>
+              <button type="button" class="spotlight-btn" data-spotlight="pah-r408w" aria-pressed="false">
+                <span class="spotlight-title">PAH p.Arg408Trp</span>
+                <span class="spotlight-desc">Classic Phenylketonuria Catalytic Core (codon 408)</span>
+              </button>
+              <button type="button" class="spotlight-btn" data-spotlight="gjb2-full" aria-pressed="false">
+                <span class="spotlight-title">GJB2 Connexin-26 Pore</span>
+                <span class="spotlight-desc">Full 226 aa transmembrane saturation landscape</span>
+              </button>
+            </div>
+
             <div class="controls-row">
               <div class="field">
-                <label for="protein-select">Target Human Gene</label>
+                <label for="protein-select">Target Human Gene (45-Gene Panel)</label>
                 <select id="protein-select" name="protein_gene"></select>
               </div>
-              <div id="protein-meta-summary" class="muted" style="margin:0;"></div>
+              <div id="protein-meta-summary" class="muted" style="margin: 0;"></div>
             </div>
 
             <h3>UniProt Domain Architecture &amp; ClinVar Missense Pins</h3>
-            <div class="canvas-box">
-              <svg id="domain-lollipop-svg" width="1100" height="150" viewBox="0 0 1100 150" role="img" aria-label="Protein domain architecture and ClinVar variant pins"></svg>
+            <div class="canvas-box" id="domain-canvas-box">
+              <canvas id="domain-lollipop-canvas" aria-label="UniProt protein domain architecture and interactive ClinVar variant pins"></canvas>
             </div>
 
-            <div id="heatmap-section" style="margin-top:0.85rem;">
-              <h3>20 &times; L ESM-2 650M Masked-Marginal &Delta;LLR Saturation Heatmap</h3>
-              <div class="canvas-box">
-                <canvas id="esm2-heatmap" width="1080" height="320" aria-label="20 by L ESM-2 saturation mutagenesis heatmap"></canvas>
+            <div class="board-split" id="heatmap-section">
+              <div>
+                <div class="toolbar-between">
+                  <h3 style="margin: 0;">20 &times; L ESM-2 650M Masked-Marginal &Delta;LLR Matrix</h3>
+                  <div class="segmented-group" role="group" aria-label="Heatmap zoom mode">
+                    <button type="button" class="seg-btn" id="zoom-full-btn" aria-pressed="false">Full Protein</button>
+                    <button type="button" class="seg-btn" id="zoom-hotspot-btn" aria-pressed="true">&plusmn;35 aa Hotspot Zoom</button>
+                  </div>
+                </div>
+                <div class="colorbar-wrap" aria-label="ESM-2 Delta-LLR Color Scale">
+                  <span>Forbidden (-14)</span>
+                  <div class="colorbar-gradient" aria-hidden="true"></div>
+                  <span>Neutral (0) &harr; Tolerated (+2)</span>
+                  <span id="zoom-window-label" class="mono" style="margin-inline-start: auto;"></span>
+                </div>
+                <div class="canvas-box" id="heatmap-canvas-box">
+                  <canvas id="esm2-heatmap" aria-label="20 by L ESM-2 saturation mutagenesis heatmap ordered by biochemical amino-acid class"></canvas>
+                </div>
+                <div id="heatmap-readout" class="readout-bar" role="status" aria-live="polite">
+                  Hover or click any residue substitution cell to inspect biochemical shift and ESM-2 &Delta;LLR.
+                </div>
               </div>
-              <div id="heatmap-readout" class="readout-bar" role="status" aria-live="polite">
-                Hover over the saturation matrix to inspect residue position, amino acid substitution, and ESM-2 &Delta;LLR.
-              </div>
+
+              <aside class="signoff-card" id="signoff-card" aria-label="Molecular Genetics Board Sign-Off Card">
+                <div class="signoff-head">
+                  <div>
+                    <h3 class="signoff-title" id="so-title">TP53 p.Arg175His</h3>
+                    <p class="signoff-sub" id="so-subtitle">Codon 175 &middot; Loading domain context...</p>
+                  </div>
+                  <span class="badge badge-path" id="so-conformal-badge">&#9650; Likely Pathogenic</span>
+                </div>
+
+                <div class="signoff-block">
+                  <div class="signoff-label">RESIDUE CHEMISTRY SHIFT</div>
+                  <div class="signoff-value" id="so-chemistry">&mdash;</div>
+                </div>
+
+                <div class="signoff-block">
+                  <div class="signoff-label">CLINVAR CONDITION &amp; REVIEW EVIDENCE</div>
+                  <div class="signoff-value" id="so-clinvar">&mdash;</div>
+                </div>
+
+                <div class="signoff-block">
+                  <div class="signoff-label">META ESM-2 650M &Delta;LLR PHYSICS GAUGE</div>
+                  <div class="signoff-value" id="so-dllr-headline">&mdash;</div>
+                  <div class="llr-gauge-track" aria-hidden="true">
+                    <div class="llr-gauge-marker" id="so-llr-marker" style="left: 50%;"></div>
+                  </div>
+                  <div class="llr-gauge-ticks">
+                    <span>-14 Forbidden</span>
+                    <span>0</span>
+                    <span>+2 Tolerated</span>
+                  </div>
+                  <div class="signoff-value muted" id="so-dllr-explain" style="margin: 0.35rem 0 0;">&mdash;</div>
+                </div>
+
+                <div class="signoff-metrics-row">
+                  <div class="signoff-block">
+                    <div class="signoff-label">CLINGEN SVI CODE</div>
+                    <div class="signoff-value" id="so-svi">&mdash;</div>
+                  </div>
+                  <div class="signoff-block">
+                    <div class="signoff-label">MONDRIAN CONFORMAL</div>
+                    <div class="signoff-value" id="so-mondrian">&mdash;</div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-sm" id="so-send-triage-btn">
+                  Send Variant to .vcf / HGVS Triage Workbench
+                </button>
+              </aside>
             </div>
           </article>
 
@@ -542,11 +1245,11 @@
             <h2>Real ClinVar + ESM-2 + ClinGen SVI Cohort Search</h2>
             <search>
               <form id="variant-search-form" action="/api/variants/search" method="GET" class="controls-row">
-                <div class="field" style="flex:1 1 280px;">
-                  <label for="variant-query">Filter by Gene, HGVS-p, ClinVar VCV ID, Family, or Trait</label>
-                  <input type="search" id="variant-query" name="q" placeholder="e.g. TP53, SCN1A, p.Arg175His, cardiomyopathy" autocorrect="off" autocapitalize="none" spellcheck="false">
+                <div class="field" style="flex: 1 1 280px;">
+                  <label for="variant-query">Filter by Gene, HGVS-p, ClinVar VCV ID, Family, or Disease Trait</label>
+                  <input type="search" id="variant-query" name="q" placeholder="e.g. TP53, Li-Fraumeni, PAH, p.Arg175Gly, cardiomyopathy" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
-                <div class="field" style="min-inline-size:120px;">
+                <div class="field" style="min-inline-size: 120px;">
                   <label for="variant-limit">Max Rows</label>
                   <select id="variant-limit" name="limit">
                     <option value="25">25</option>
@@ -588,11 +1291,11 @@
           <article class="card">
             <h2 id="vcf-form-heading">Live .vcf / HGVS-p Clinical Triage Workbench</h2>
             <p class="muted">
-              Submit HGVS-p strings (e.g. <code>TP53 p.Arg175His</code>) or GRCh38 coordinates/VCF lines (e.g. <code>chr17:7675089 C&gt;G</code>) for instant calibrated probability, Mondrian Conformal VUS set, and ClinGen SVI PP3/BP4 classification.
+              Submit HGVS-p strings (e.g. <code>TP53 p.Arg175His</code>) or GRCh38 coordinates/VCF lines (e.g. <code>chr17:7675089 C&gt;G</code>) for offline calibrated pathogenicity probability, Mondrian Conformal VUS abstention, and ClinGen SVI PP3/BP4 scoring.
             </p>
             <div class="pill-row" aria-label="Sample variant presets">
               <button type="button" class="btn preset-btn" data-sample="TP53 p.Arg175His&#10;TP53 p.Pro72Arg&#10;PAH p.Arg408Trp&#10;GJB2 p.Val37Ile">Load Classic Clinical Panel</button>
-              <button type="button" class="btn preset-btn" data-sample="TP53 p.Gly245Ser&#10;TP53 p.Arg248Trp&#10;PAH p.Phe39Leu&#10;GJB2 p.Met34Thr">Load Saturation Landscape Novel Probes</button>
+              <button type="button" class="btn preset-btn" data-sample="TP53 p.Gly245Ser&#10;TP53 p.Arg248Trp&#10;PAH p.Phe39Leu&#10;GJB2 p.Met34Thr">Load Saturation Landscape Probes</button>
               <button type="button" class="btn preset-btn" data-sample="chr17:7675089 C>G">Load GRCh38 Coordinate</button>
             </div>
             <form id="vcf-triage-form" action="/api/variants/triage-vcf" method="POST" aria-labelledby="vcf-form-heading">
@@ -603,11 +1306,13 @@ TP53 p.Pro72Arg
 PAH p.Arg408Trp
 GJB2 p.Val37Ile</textarea>
               </div>
-              <div style="margin-top:0.75rem;">
+              <div class="controls-row" style="margin-block-start: 0.75rem; margin-block-end: 0;">
                 <button type="submit" class="btn btn-primary" id="vcf-submit-btn">Run Clinical Triage</button>
+                <div id="vcf-status" class="muted" style="margin: 0;" role="status" aria-live="polite"></div>
               </div>
             </form>
-            <div id="vcf-status" class="muted" style="margin-top:0.75rem;" role="status" aria-live="polite"></div>
+
+            <div id="vcf-cards-container" class="triage-cards-grid" aria-label="Clinical triage summary cards"></div>
 
             <div tabindex="0" role="region" aria-labelledby="triage-table-caption" class="table-wrapper">
               <table>
@@ -632,42 +1337,52 @@ GJB2 p.Val37Ile</textarea>
         </div>
       </section>
 
-      <!-- TAB 3: Real GSE96583 Single-Cell & Leakage Audit -->
+      <!-- TAB 3: GSE96583 Human Lupus PBMC Atlas -->
       <section role="tabpanel" id="panel-singlecell" aria-labelledby="tab-singlecell" hidden="until-found">
         <div class="panel-inner">
+          <article class="card">
+            <h2>Donor-Disjoint Pseudobulk Lupus Interferon Study (GSE96583)</h2>
+            <p class="muted" style="margin-block-end: 0;">
+              Real peripheral blood mononuclear cells from <strong>8 human lupus subjects</strong> across <strong>16 paired samples</strong> (unstimulated control vs. IFN-&beta; stimulated; 2,783 QC singlets). Cell-level random splits leak donor identity (100% donor probe accuracy); aggregating per donor-condition into pseudobulk achieves <strong>AUROC 1.0000</strong> with zero subject overlap.
+            </p>
+          </article>
+
           <div class="viz-split">
             <article class="card">
-              <h2>Real GSE96583 PBMC t-SNE (2,783 QC Singlets, 8 Donors)</h2>
-              <div class="controls-row">
-                <div class="field">
-                  <label for="tsne-color-by">Color Cells By</label>
-                  <select id="tsne-color-by" name="color_by">
-                    <option value="cell_type" selected>Immune Lineage (Cell Type)</option>
-                    <option value="condition">Condition (Ctrl vs IFN-&beta; Stim)</option>
-                    <option value="donor_id">Human Donor ID (8 Subjects)</option>
-                    <option value="isg15_expr">ISG15 Expression (log CP10K)</option>
-                  </select>
+              <h2>PBMC t-SNE Embedding (2,783 QC Singlets)</h2>
+              <div class="toolbar-between">
+                <div class="segmented-group" role="group" aria-label="t-SNE coloring mode">
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="condition" aria-pressed="true">Control vs. IFN-&beta; Stimulated</button>
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="cell_type" aria-pressed="false">Immune Cell Lineage</button>
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="isg15_expr" aria-pressed="false">ISG15 Expression</button>
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="donor_id" aria-pressed="false">Donor ID</button>
                 </div>
               </div>
-              <div class="canvas-box">
-                <canvas id="tsne-canvas" width="540" height="380" aria-label="GSE96583 PBMC t-SNE scatter plot"></canvas>
+              <div class="canvas-box" id="tsne-canvas-box">
+                <canvas id="tsne-canvas" aria-label="GSE96583 PBMC t-SNE scatter plot"></canvas>
               </div>
-              <div id="tsne-readout" class="readout-bar" role="status" aria-live="polite">Hover over cells to inspect donor, condition, and lineage.</div>
+              <div id="tsne-legend" class="legend-row" aria-label="t-SNE color legend"></div>
+              <div id="tsne-readout" class="readout-bar" role="status" aria-live="polite">Hover over cells to inspect donor, condition, lineage, and ISG15 expression.</div>
             </article>
 
             <article class="card">
-              <h2>Interferon Volcano DE (IFN-&beta; Stim vs Ctrl, BH FDR)</h2>
-              <p class="muted">Welch t-test + Benjamini-Hochberg FDR across real QC cells; red points mark canonical Type-I IFN markers.</p>
-              <div class="canvas-box">
-                <canvas id="volcano-canvas" width="540" height="380" aria-label="Volcano differential expression plot"></canvas>
+              <h2>Interferon Volcano DE (IFN-&beta; Stim vs. Ctrl, BH FDR)</h2>
+              <p class="muted">Welch t-test + Benjamini-Hochberg FDR across QC singlets. Click or hover any dot to inspect fold change and CP10K counts; canonical Type-I IFN markers are directly labeled.</p>
+              <div class="canvas-box" id="volcano-canvas-box">
+                <canvas id="volcano-canvas" aria-label="Volcano differential expression plot"></canvas>
               </div>
-              <div id="volcano-readout" class="readout-bar" role="status" aria-live="polite">Hover over genes to inspect log2FC and -log10(FDR).</div>
+              <div class="legend-row" aria-label="Volcano plot legend">
+                <span class="legend-item"><span class="legend-swatch" style="background: #E11D48;"></span>Type-I Interferon Hit</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: #4338CA;"></span>Significant DE (FDR &lt; 1e-10)</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: #6B7280;"></span>Background Gene</span>
+              </div>
+              <div id="volcano-readout" class="readout-bar" role="status" aria-live="polite">Click or hover a gene point (e.g. ISG15, IFIT3, MX1, RSAD2) to inspect differential expression.</div>
             </article>
           </div>
 
           <article class="card">
             <h2>Cross-Module Biological Leakage Audit</h2>
-            <p class="muted">Comparing Naive Random Splits against strict Paralog-Disjoint and Donor-Disjoint Firewalls.</p>
+            <p class="muted">Empirical comparison of naive random splits against strict Paralog-Disjoint (Module A) and Donor-Disjoint (Module B) evaluation firewalls.</p>
             <div tabindex="0" role="region" aria-labelledby="audit-table-caption" class="table-wrapper">
               <table>
                 <caption id="audit-table-caption">Empirical Leakage Benchmark Summary (Real ClinVar + ESM-2 650M &amp; GSE96583)</caption>
@@ -690,31 +1405,92 @@ GJB2 p.Val37Ile</textarea>
     </main>
 
     <footer>
-      clingen-omics v2.0 &mdash; Leakage-Proof Clinical Variant Triage &amp; Donor-Disjoint Single-Cell Genomics. Zero synthetic data; all metrics measured on NCBI ClinVar, UniProt, gnomAD v4, Meta ESM-2 650M, and NCBI GEO GSE96583.
+      clingen-omics v2.0 &mdash; Precision Molecular Genetics Board &amp; Lupus Single-Cell Atlas, crafted by Saqer Al-Dathan. Zero synthetic data; all metrics measured on NCBI ClinVar, UniProt, gnomAD v4, Meta ESM-2 650M, and NCBI GEO GSE96583.
     </footer>
   </div>
 
   <script>
+    const BIOCHEM_AA_ORDER = [
+      "K", "R", "H",
+      "D", "E",
+      "S", "T", "N", "Q", "C",
+      "A", "V", "I", "L", "M",
+      "F", "Y", "W",
+      "P", "G",
+    ];
+
+    const AA_GROUPS = [
+      { label: "+CHG", start: 0, count: 3 },
+      { label: "-CHG", start: 3, count: 2 },
+      { label: "POLAR", start: 5, count: 5 },
+      { label: "HYDRO", start: 10, count: 5 },
+      { label: "AROM", start: 15, count: 3 },
+      { label: "SPEC", start: 18, count: 2 },
+    ];
+
+    const AA_INFO = {
+      K: { name: "Lysine", cls: "+ Charged", short: "basic" },
+      R: { name: "Arginine", cls: "+ Charged", short: "basic guanidinium" },
+      H: { name: "Histidine", cls: "+ Charged", short: "imidazole" },
+      D: { name: "Aspartate", cls: "- Charged", short: "acidic carboxylate" },
+      E: { name: "Glutamate", cls: "- Charged", short: "acidic carboxylate" },
+      S: { name: "Serine", cls: "Polar", short: "polar hydroxyl" },
+      T: { name: "Threonine", cls: "Polar", short: "polar hydroxyl" },
+      N: { name: "Asparagine", cls: "Polar", short: "polar amide" },
+      Q: { name: "Glutamine", cls: "Polar", short: "polar amide" },
+      C: { name: "Cysteine", cls: "Polar", short: "thiol" },
+      A: { name: "Alanine", cls: "Hydrophobic", short: "small aliphatic" },
+      V: { name: "Valine", cls: "Hydrophobic", short: "branched aliphatic" },
+      I: { name: "Isoleucine", cls: "Hydrophobic", short: "branched aliphatic" },
+      L: { name: "Leucine", cls: "Hydrophobic", short: "branched aliphatic" },
+      M: { name: "Methionine", cls: "Hydrophobic", short: "thioether" },
+      F: { name: "Phenylalanine", cls: "Aromatic", short: "aromatic phenyl" },
+      Y: { name: "Tyrosine", cls: "Aromatic", short: "phenolic aromatic" },
+      W: { name: "Tryptophan", cls: "Aromatic", short: "bulky indole" },
+      P: { name: "Proline", cls: "Special", short: "helix-breaking cyclic imino" },
+      G: { name: "Glycine", cls: "Special", short: "flexible achiral backbone" },
+    };
+
+    const AA1_TO_3 = {
+      A: "Ala", C: "Cys", D: "Asp", E: "Glu", F: "Phe",
+      G: "Gly", H: "His", I: "Ile", K: "Lys", L: "Leu",
+      M: "Met", N: "Asn", P: "Pro", Q: "Gln", R: "Arg",
+      S: "Ser", T: "Thr", V: "Val", W: "Trp", Y: "Tyr",
+    };
+
+    const LINEAGE_COLORS = {
+      CD4_T: "#4338CA",
+      CD14_Mono: "#E11D48",
+      B_cell: "#0D9488",
+      CD8_T: "#7C3AED",
+      NK: "#D97706",
+    };
+
+    const DONOR_COLORS = [
+      "#4338CA", "#E11D48", "#0D9488", "#D97706",
+      "#7C3AED", "#DB2777", "#0284C7", "#65A30D",
+    ];
+
+    const PRIORITY_IFN_LABELS = new Set(["ISG15", "IFIT3", "IFIT1", "IFI6", "MX1", "RSAD2", "OAS1"]);
+
     const state = {
       summary: null,
       scData: null,
       protein: null,
+      zoomMode: "hotspot",
+      focusPos: 175,
+      selectedCell: { pos: 175, alt: "H" },
+      activeSpotlight: "tp53-r175h",
       heatmapMeta: null,
-      tsneRendered: false,
+      domainMeta: null,
+      tsneColorBy: "condition",
+      tsneMeta: null,
+      volcanoMeta: null,
+      selectedVolcanoGene: "ISG15",
+      scRendered: false,
+      triageCache: new Map(),
+      signoffSeq: 0,
     };
-
-    const LINEAGE_COLORS = {
-      CD4_T: "#38bdf8",
-      CD14_Mono: "#f43f5e",
-      B_cell: "#10b981",
-      CD8_T: "#a78bfa",
-      NK: "#f59e0b",
-    };
-
-    const DONOR_COLORS = [
-      "#38bdf8", "#f43f5e", "#10b981", "#f59e0b",
-      "#a78bfa", "#ec4899", "#14b8a6", "#eab308",
-    ];
 
     function esc(s) {
       return String(s ?? "")
@@ -724,23 +1500,110 @@ GJB2 p.Val37Ile</textarea>
         .replace(/"/g, "&quot;");
     }
 
-    function tierBadgeClass(tier) {
-      if (String(tier).includes("Pathogenic") || String(tier).startsWith("PP3")) return "badge-path";
-      if (String(tier).includes("Benign") || String(tier).startsWith("BP4")) return "badge-ben";
-      if (String(tier).includes("VUS") || String(tier).includes("Abstain")) return "badge-vus";
-      return "badge-info";
+    function isDarkRendered() {
+      const metaContent = document.querySelector('meta[name="color-scheme"]')?.getAttribute("content") || "light dark";
+      if (metaContent === "dark") return true;
+      if (metaContent === "light") return false;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     }
 
-    // Accessible Tabs + Keyboard Navigation + hidden="until-found" sync
+    function themePalette() {
+      const dark = isDarkRendered();
+      return {
+        dark,
+        text: dark ? "#F1F3F7" : "#111318",
+        muted: dark ? "#A6AEBE" : "#4A5264",
+        surface: dark ? "#181A20" : "#FFFFFF",
+        surfaceAlt: dark ? "#20232B" : "#ECEFF5",
+        border: dark ? "#343946" : "#CFD6E3",
+        accent: dark ? "#818CF8" : "#4338CA",
+        danger: dark ? "#FB7185" : "#E11D48",
+        ok: dark ? "#2DD4BF" : "#0D9488",
+        warn: dark ? "#FBBF24" : "#D97706",
+      };
+    }
+
+    function setupHiDPICanvas(canvas, cssW, cssH) {
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      canvas.style.width = `${cssW}px`;
+      canvas.style.height = `${cssH}px`;
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, dpr, width: cssW, height: cssH };
+    }
+
+    function badgeInfoForTier(label) {
+      const s = String(label || "");
+      if (s.includes("Pathogenic") || s.startsWith("PP3")) {
+        return { cls: "badge-path", icon: "&#9650;" };
+      }
+      if (s.includes("Benign") || s.startsWith("BP4")) {
+        return { cls: "badge-ben", icon: "&#9679;" };
+      }
+      if (s.includes("VUS") || s.includes("Abstain") || s.includes("Indeterminate")) {
+        return { cls: "badge-vus", icon: "&#9670;" };
+      }
+      return { cls: "badge-info", icon: "&#9671;" };
+    }
+
+    function renderBadgeHtml(text, customLabel = null) {
+      const info = badgeInfoForTier(text);
+      return `<span class="badge ${info.cls}"><span aria-hidden="true">${info.icon}</span><span>${esc(customLabel ?? text)}</span></span>`;
+    }
+
+    // Theme switcher
+    function syncThemeButtons() {
+      const meta = document.querySelector('meta[name="color-scheme"]').getAttribute("content") || "light dark";
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const autoBtn = document.getElementById("theme-auto-btn");
+      if (autoBtn) autoBtn.textContent = `Auto (${sysDark ? "Dark" : "Light"})`;
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.themeChoice === meta ? "true" : "false");
+      });
+    }
+
+    function applyThemeChoice(choice) {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      meta.setAttribute("content", choice);
+      if (choice === "light dark") {
+        delete document.documentElement.dataset.theme;
+        try { localStorage.removeItem("clingen-theme"); } catch (_) {}
+      } else {
+        document.documentElement.dataset.theme = choice;
+        try { localStorage.setItem("clingen-theme", choice); } catch (_) {}
+      }
+      syncThemeButtons();
+      redrawVisibleCanvases();
+    }
+
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyThemeChoice(btn.dataset.themeChoice));
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        syncThemeButtons();
+        redrawVisibleCanvases();
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "clingen-theme") {
+        const val = e.newValue === "light" || e.newValue === "dark" ? e.newValue : "light dark";
+        applyThemeChoice(val);
+      }
+    });
+
+    // Accessible Tabs
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
     const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
     function activateTab(tab) {
       const targetPanelId = tab.id.replace("tab-", "panel-");
       for (const t of tabs) {
-        const active = t === tab;
-        t.setAttribute("aria-selected", active ? "true" : "false");
-        t.toggleAttribute("focusgroupstart", active);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
       }
       for (const p of panels) {
         const show = p.id === targetPanelId;
@@ -755,6 +1618,13 @@ GJB2 p.Val37Ile</textarea>
       tab.scrollIntoView({ block: "nearest", inline: "nearest" });
       if (targetPanelId === "panel-singlecell") {
         loadSingleCell();
+      } else if (targetPanelId === "panel-explorer" && state.protein) {
+        requestAnimationFrame(() => {
+          renderDomainLollipop(state.protein);
+          if (state.protein.has_saturation_landscape && state.protein.landscape) {
+            renderHeatmap(state.protein);
+          }
+        });
       }
     }
 
@@ -781,8 +1651,9 @@ GJB2 p.Val37Ile</textarea>
       });
     });
 
-    // Load global summary & KPIs
+    // Init Studio
     async function initStudio() {
+      syncThemeButtons();
       const [hResp, sResp] = await Promise.all([
         fetch("/healthz"),
         fetch("/api/variants/summary"),
@@ -791,20 +1662,32 @@ GJB2 p.Val37Ile</textarea>
       const summary = await sResp.json();
       state.summary = summary;
 
-      document.getElementById("health-pill").textContent =
-        `Online v${health.version} | ${health.n_variants} Real ClinVar | ${health.n_pbmc_cells} GSE96583 Cells`;
+      document.getElementById("health-pill").innerHTML =
+        `<span aria-hidden="true">&#9679;</span><span>clingen-omics v${esc(health.version)} &middot; ${health.n_variants} ClinVar &middot; ${health.n_pbmc_cells} PBMC</span>`;
 
       const ma = summary.benchmarks;
       const disj = ma.gene_family_disjoint_split;
       const zs = ma.zero_shot_esm2_650m;
+      const naiveTab = ma.naive_random_tabular_constraint;
+      const disjTab = ma.paralog_disjoint_tabular_constraint;
+      const deltaTab = ma.leakage_inflation?.tabular_constraint_auroc_delta ?? (naiveTab.auroc - disjTab.auroc);
 
       document.getElementById("kpi-variants").textContent = `${summary.n_variants.toLocaleString()}`;
       document.getElementById("kpi-genes-fam").textContent =
-        `${summary.n_genes} genes / ${summary.n_families} paralog families`;
-      document.getElementById("kpi-zs-auroc").textContent = zs.raw_auroc.toFixed(4);
-      document.getElementById("kpi-disj-auroc").textContent = disj.auroc.toFixed(4);
+        `${summary.n_genes} human genes / ${summary.n_families} paralog families`;
+      document.getElementById("kpi-zs-auroc").textContent = zs.raw_auroc.toFixed(3);
+      document.getElementById("kpi-disj-auroc").textContent = disj.auroc.toFixed(3);
       document.getElementById("kpi-conformal-cov").textContent =
-        `PathCov ${(disj.conformal.pathogenic_coverage * 100).toFixed(1)}% | SingAcc ${(disj.conformal.singleton_accuracy * 100).toFixed(1)}%`;
+        `PathCov ${(disj.conformal.pathogenic_coverage * 100).toFixed(1)}% · SingAcc ${(disj.conformal.singleton_accuracy * 100).toFixed(1)}%`;
+
+      document.getElementById("leak-val-naive").textContent = naiveTab.auroc.toFixed(3);
+      document.getElementById("leak-val-disj").textContent = disjTab.auroc.toFixed(3);
+      document.getElementById("leak-val-esm").textContent = zs.raw_auroc.toFixed(3);
+      document.getElementById("leak-bar-naive").style.inlineSize = `${(naiveTab.auroc * 100).toFixed(1)}%`;
+      document.getElementById("leak-bar-disj").style.inlineSize = `${(disjTab.auroc * 100).toFixed(1)}%`;
+      document.getElementById("leak-bar-esm").style.inlineSize = `${(zs.raw_auroc * 100).toFixed(1)}%`;
+      document.getElementById("leakage-delta-badge").innerHTML =
+        `<span aria-hidden="true">&#9650;</span><span>+${deltaTab.toFixed(3)} AUROC leakage mirage</span>`;
 
       const sel = document.getElementById("protein-select");
       const landscapeSet = new Set(summary.landscape_genes || []);
@@ -813,15 +1696,20 @@ GJB2 p.Val37Ile</textarea>
         ...summary.genes.filter((g) => !landscapeSet.has(g)),
       ];
       sel.innerHTML = orderedGenes
-        .map((g) => `<option value="${esc(g)}">${esc(g)}${landscapeSet.has(g) ? " (20xL ESM-2 Landscape)" : ""}</option>`)
+        .map((g) => `<option value="${esc(g)}">${esc(g)}${landscapeSet.has(g) ? " (20\u00d7L ESM-2 Landscape)" : ""}</option>`)
         .join("");
       sel.value = landscapeSet.has("TP53") ? "TP53" : orderedGenes[0];
-      sel.addEventListener("change", () => loadProtein(sel.value));
+      sel.addEventListener("change", () => {
+        state.activeSpotlight = "";
+        syncSpotlightButtons();
+        loadProtein(sel.value, { zoomMode: "full", focusPos: null, selectVariant: null });
+      });
 
       await Promise.all([
-        loadProtein(sel.value),
+        applySpotlight("tp53-r175h"),
         runVariantSearch("", 50),
         loadSingleCellSummaryForKPI(),
+        submitVcfForm(),
       ]);
     }
 
@@ -830,170 +1718,647 @@ GJB2 p.Val37Ile</textarea>
       const data = await r.json();
       state.scData = data;
       const pb = data.benchmarks.donor_disjoint_pseudobulk;
-      document.getElementById("kpi-sc-pb").textContent = `AUROC ${pb.auroc.toFixed(3)}`;
+      document.getElementById("kpi-sc-pb").textContent = `AUROC ${pb.auroc.toFixed(4)}`;
       document.getElementById("kpi-sc-sub").textContent =
-        `${data.n_donors} human donors (${data.n_samples} paired) | ${data.qc_summary.n_cells_kept} QC cells`;
+        `${data.n_donors} donors (${data.n_samples} paired samples) · ${data.qc_summary.n_cells_kept} QC cells`;
     }
 
-    async function loadProtein(gene) {
+    function syncSpotlightButtons() {
+      document.querySelectorAll(".spotlight-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.spotlight === state.activeSpotlight ? "true" : "false");
+      });
+    }
+
+    function syncZoomButtons() {
+      const fullBtn = document.getElementById("zoom-full-btn");
+      const hotBtn = document.getElementById("zoom-hotspot-btn");
+      fullBtn.setAttribute("aria-pressed", state.zoomMode === "full" ? "true" : "false");
+      hotBtn.setAttribute("aria-pressed", state.zoomMode === "hotspot" ? "true" : "false");
+    }
+
+    async function applySpotlight(key) {
+      state.activeSpotlight = key;
+      syncSpotlightButtons();
+      if (key === "tp53-r175h") {
+        await loadProtein("TP53", { zoomMode: "hotspot", focusPos: 175, selectVariant: { pos: 175, alt: "H" } });
+      } else if (key === "tp53-p72r") {
+        await loadProtein("TP53", { zoomMode: "hotspot", focusPos: 72, selectVariant: { pos: 72, alt: "R" } });
+      } else if (key === "pah-r408w") {
+        await loadProtein("PAH", { zoomMode: "hotspot", focusPos: 408, selectVariant: { pos: 408, alt: "W" } });
+      } else if (key === "gjb2-full") {
+        await loadProtein("GJB2", { zoomMode: "full", focusPos: 37, selectVariant: { pos: 37, alt: "I" } });
+      }
+    }
+
+    document.querySelectorAll(".spotlight-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applySpotlight(btn.dataset.spotlight));
+    });
+
+    document.getElementById("zoom-full-btn").addEventListener("click", () => {
+      state.zoomMode = "full";
+      syncZoomButtons();
+      if (state.protein && state.protein.has_saturation_landscape) renderHeatmap(state.protein);
+    });
+
+    document.getElementById("zoom-hotspot-btn").addEventListener("click", () => {
+      state.zoomMode = "hotspot";
+      syncZoomButtons();
+      if (state.protein && state.protein.has_saturation_landscape) renderHeatmap(state.protein);
+    });
+
+    async function loadProtein(gene, opts = {}) {
+      document.getElementById("protein-select").value = gene;
       const r = await fetch(`/api/variants/protein/${encodeURIComponent(gene)}`);
       const p = await r.json();
       state.protein = p;
 
       const gc = p.gnomad_constraint || {};
       document.getElementById("protein-meta-summary").textContent =
-        `${p.uniprot_acc} | ${p.protein_name} (${p.length} aa, ${p.gene_family}) | LOEUF=${gc.loeuf ?? "—"}, pLI=${gc.pli ?? "—"} | ${p.clinvar_variants.length} ClinVar variants`;
+        `${p.uniprot_acc} · ${p.protein_name} (${p.length} aa, ${p.gene_family}) · LOEUF=${gc.loeuf ?? "—"}, pLI=${gc.pli ?? "—"} · ${p.clinvar_variants.length} ClinVar variants`;
+
+      const defaultPin = p.clinvar_variants[0] || null;
+      if (opts.zoomMode) {
+        state.zoomMode = opts.zoomMode;
+      } else {
+        state.zoomMode = p.has_saturation_landscape ? "full" : "full";
+      }
+      syncZoomButtons();
+
+      if (opts.selectVariant) {
+        state.selectedCell = opts.selectVariant;
+        state.focusPos = opts.focusPos ?? opts.selectVariant.pos;
+      } else if (defaultPin) {
+        state.selectedCell = { pos: defaultPin.aa_pos, alt: defaultPin.alt_aa };
+        state.focusPos = defaultPin.aa_pos;
+      } else {
+        const mid = Math.max(1, Math.round(p.length / 2));
+        state.selectedCell = { pos: mid, alt: p.landscape ? p.landscape.sequence[mid - 1] : "A" };
+        state.focusPos = mid;
+      }
 
       renderDomainLollipop(p);
       const hmSec = document.getElementById("heatmap-section");
       if (p.has_saturation_landscape && p.landscape) {
         hmSec.hidden = false;
         renderHeatmap(p);
+        updateSignOffCard(p, state.selectedCell.pos, state.selectedCell.alt);
       } else {
-        hmSec.hidden = true;
+        hmSec.hidden = false;
+        // For proteins without 20xL saturation matrix, still show ClinVar-pin driven Sign-Off Card and explain
+        const hmBox = document.getElementById("heatmap-canvas-box");
+        const canvas = document.getElementById("esm2-heatmap");
+        const cssW = Math.max(460, hmBox.clientWidth - 20);
+        const { ctx } = setupHiDPICanvas(canvas, cssW, 180);
+        const pal = themePalette();
+        ctx.fillStyle = pal.surfaceAlt;
+        ctx.fillRect(0, 0, cssW, 180);
+        ctx.fillStyle = pal.text;
+        ctx.font = '600 13px "Space Grotesk", sans-serif';
+        ctx.fillText(`Full 20\u00d7L saturation matrix precomputed for TP53, PAH, GJB2.`, 20, 72);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Click any ClinVar pin on the UniProt domain track above to inspect ${p.gene_symbol} variants on the Sign-Off Card.`, 20, 98);
+        document.getElementById("zoom-window-label").textContent = `${p.gene_symbol}: ClinVar Pin Mode`;
+        state.heatmapMeta = null;
+        if (defaultPin) {
+          updateSignOffCard(p, defaultPin.aa_pos, defaultPin.alt_aa);
+        }
       }
     }
 
     function renderDomainLollipop(p) {
-      const svg = document.getElementById("domain-lollipop-svg");
-      const W = 1100, padL = 45, padR = 25;
-      const span = W - padL - padR;
+      const box = document.getElementById("domain-canvas-box");
+      const canvas = document.getElementById("domain-lollipop-canvas");
+      const cssW = Math.max(540, box.clientWidth - 20);
+      const cssH = 164;
+      const { ctx } = setupHiDPICanvas(canvas, cssW, cssH);
+      const pal = themePalette();
+
+      const padL = 42, padR = 26;
+      const span = cssW - padL - padR;
       const L = Math.max(1, p.length);
       const xOf = (pos) => padL + ((pos - 1) / Math.max(1, L - 1)) * span;
 
-      let out = `<rect x="${padL}" y="96" width="${span}" height="12" rx="6" fill="#64748b" fill-opacity="0.35"/>`;
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Legend header inside canvas
+      ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = "left";
+      ctx.fillStyle = pal.danger;
+      ctx.fillRect(padL, 10, 8, 8);
+      ctx.fillText("Pathogenic / LP", padL + 13, 18);
+
+      ctx.fillStyle = pal.ok;
+      ctx.fillRect(padL + 125, 10, 8, 8);
+      ctx.fillText("Benign / LB", padL + 138, 18);
+
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(padL + 225, 10, 12, 8);
+      ctx.fillText("UniProt Domain", padL + 242, 18);
+
+      // Highlight hotspot window if zoomed
+      if (state.zoomMode === "hotspot" && p.has_saturation_landscape) {
+        const wStart = Math.max(1, state.focusPos - 35);
+        const wEnd = Math.min(L, state.focusPos + 35);
+        const x1 = xOf(wStart);
+        const x2 = xOf(wEnd);
+        ctx.fillStyle = pal.dark ? "rgba(129, 140, 248, 0.14)" : "rgba(67, 56, 202, 0.09)";
+        ctx.fillRect(x1, 28, Math.max(6, x2 - x1), 104);
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.strokeRect(x1, 28, Math.max(6, x2 - x1), 104);
+        ctx.setLineDash([]);
+      }
+
+      // Backbone track
+      ctx.fillStyle = pal.dark ? "rgba(166, 174, 190, 0.25)" : "rgba(113, 122, 142, 0.26)";
+      ctx.beginPath();
+      ctx.roundRect(padL, 106, span, 12, 6);
+      ctx.fill();
+
+      // UniProt domains
+      const domainHits = [];
       (p.domains || []).slice(0, 18).forEach((d, i) => {
         const x1 = xOf(d.start);
-        const w = Math.max(4, xOf(d.end) - x1);
-        const col = i % 2 === 0 ? "#0ea5e9" : "#8b5cf6";
-        out += `<rect x="${x1.toFixed(1)}" y="92" width="${w.toFixed(1)}" height="20" rx="4" fill="${col}" fill-opacity="0.78"><title>${esc(d.type)}: ${esc(d.description)} (${d.start}-${d.end})</title></rect>`;
+        const w = Math.max(5, xOf(d.end) - x1);
+        ctx.fillStyle = i % 2 === 0 ? pal.accent : (pal.dark ? "#A78BFA" : "#6D28D9");
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.roundRect(x1, 101, w, 22, 4);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        domainHits.push({ x1, x2: x1 + w, y1: 101, y2: 123, domain: d });
       });
 
+      // ClinVar pins
+      const pinHits = [];
       (p.clinvar_variants || []).forEach((v) => {
         const x = xOf(v.aa_pos);
         const isPath = v.clinvar_label === 1;
-        const yPin = isPath ? 32 : 52;
-        const col = isPath ? "#f43f5e" : "#10b981";
-        out += `<line x1="${x.toFixed(1)}" y1="92" x2="${x.toFixed(1)}" y2="${yPin}" stroke="${col}" stroke-width="1.3" stroke-opacity="0.7"/>`;
-        out += `<circle cx="${x.toFixed(1)}" cy="${yPin}" r="4.5" fill="${col}"><title>${esc(v.hgvs_p)} | ${esc(v.clinical_significance)} | dLLR=${v.esm2_delta_llr} | ${esc(v.svi_code)}</title></circle>`;
+        const yPin = isPath ? 42 : 66;
+        const col = isPath ? pal.danger : pal.ok;
+        const isSelected = state.selectedCell && state.selectedCell.pos === v.aa_pos && state.selectedCell.alt === v.alt_aa;
+
+        ctx.strokeStyle = col;
+        ctx.lineWidth = isSelected ? 2.2 : 1.3;
+        ctx.globalAlpha = isSelected ? 1 : 0.72;
+        ctx.beginPath();
+        ctx.moveTo(x, 101);
+        ctx.lineTo(x, yPin);
+        ctx.stroke();
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(x, yPin, isSelected ? 6.2 : 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isSelected) {
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x, yPin, 8.2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        pinHits.push({ x, y: yPin, variant: v });
       });
 
-      out += `<text x="${padL}" y="136" fill="currentColor" font-size="11">1</text>`;
-      out += `<text x="${W - padR}" y="136" text-anchor="end" fill="currentColor" font-size="11">${L} aa</text>`;
-      out += `<text x="${padL}" y="18" fill="#f43f5e" font-size="11" font-weight="700">● Pathogenic/LP</text>`;
-      out += `<text x="${padL + 125}" y="18" fill="#10b981" font-size="11" font-weight="700">● Benign/LB</text>`;
-      out += `<text x="${padL + 225}" y="18" fill="#0ea5e9" font-size="11" font-weight="700">■ UniProt Functional Domains</text>`;
-      svg.innerHTML = out;
+      // Selected focus cursor
+      if (state.selectedCell) {
+        const sx = xOf(state.selectedCell.pos);
+        ctx.strokeStyle = pal.text;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, 28);
+        ctx.lineTo(sx, 134);
+        ctx.stroke();
+      }
+
+      // Axis labels
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      ctx.fillText("1 aa", padL, 150);
+      ctx.textAlign = "right";
+      ctx.fillText(`${L} aa`, padL + span, 150);
+
+      state.domainMeta = { cssW, cssH, padL, padR, span, L, pinHits, domainHits };
     }
 
+    document.getElementById("domain-lollipop-canvas").addEventListener("click", (e) => {
+      const meta = state.domainMeta;
+      const p = state.protein;
+      if (!meta || !p) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      let bestPin = null;
+      let bestDist = 14;
+      for (const hit of meta.pinHits) {
+        const d = Math.hypot(hit.x - x, hit.y - y);
+        if (d < bestDist) {
+          bestDist = d;
+          bestPin = hit.variant;
+        }
+      }
+
+      if (bestPin) {
+        state.activeSpotlight = "";
+        syncSpotlightButtons();
+        state.focusPos = bestPin.aa_pos;
+        state.selectedCell = { pos: bestPin.aa_pos, alt: bestPin.alt_aa };
+        renderDomainLollipop(p);
+        if (p.has_saturation_landscape) renderHeatmap(p);
+        updateSignOffCard(p, bestPin.aa_pos, bestPin.alt_aa);
+        return;
+      }
+
+      // Click along track centers hotspot
+      if (x >= meta.padL && x <= meta.padL + meta.span && p.has_saturation_landscape) {
+        const pos = Math.max(1, Math.min(meta.L, Math.round(1 + ((x - meta.padL) / meta.span) * (meta.L - 1))));
+        const wt = p.landscape.sequence[pos - 1];
+        state.activeSpotlight = "";
+        syncSpotlightButtons();
+        state.focusPos = pos;
+        state.selectedCell = { pos, alt: wt };
+        renderDomainLollipop(p);
+        renderHeatmap(p);
+        updateSignOffCard(p, pos, wt);
+      }
+    });
+
     function llrColor(val) {
-      // Diverging scale: deleterious (-12 -> red) .. neutral (0 -> light neutral) .. favorable (+4 -> blue)
-      const clamped = Math.max(-12, Math.min(4, val));
+      const clamped = Math.max(-14, Math.min(2, val));
       if (clamped < 0) {
-        const t = Math.abs(clamped) / 12.0;
-        const r = Math.round(240 - 20 * t);
-        const g = Math.round(240 - 195 * t);
-        const b = Math.round(240 - 180 * t);
+        const t = Math.abs(clamped) / 14.0;
+        if (t < 0.72) {
+          const u = t / 0.72;
+          const r = Math.round(230 - 5 * u);
+          const g = Math.round(234 - 205 * u);
+          const b = Math.round(242 - 170 * u);
+          return `rgb(${r},${g},${b})`;
+        }
+        const u = (t - 0.72) / 0.28;
+        const r = Math.round(225 - 66 * u);
+        const g = Math.round(29 - 11 * u);
+        const b = Math.round(72 - 15 * u);
         return `rgb(${r},${g},${b})`;
       }
-      const t = clamped / 4.0;
-      const r = Math.round(240 - 195 * t);
-      const g = Math.round(240 - 110 * t);
-      const b = Math.round(240 + 10 * t);
+      const t = clamped / 2.0;
+      const r = Math.round(230 - 217 * t);
+      const g = Math.round(234 - 86 * t);
+      const b = Math.round(242 - 106 * t);
       return `rgb(${r},${g},${b})`;
     }
 
     function renderHeatmap(p) {
+      const box = document.getElementById("heatmap-canvas-box");
       const canvas = document.getElementById("esm2-heatmap");
-      const ctx = canvas.getContext("2d");
       const land = p.landscape;
-      const aas = land.amino_acids;
       const L = p.length;
-      const padL = 28, padT = 12, padB = 22, padR = 10;
-      const plotW = canvas.width - padL - padR;
-      const plotH = canvas.height - padT - padB;
-      const cellW = plotW / L;
-      const cellH = plotH / aas.length;
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let r = 0; r < aas.length; r++) {
-        for (let c = 0; c < L; c++) {
-          ctx.fillStyle = llrColor(land.delta_llr[r][c]);
-          ctx.fillRect(padL + c * cellW, padT + r * cellH, Math.ceil(cellW), Math.ceil(cellH));
+      let startPos = 1;
+      let endPos = L;
+      if (state.zoomMode === "hotspot" && L > 75) {
+        const center = Math.max(1, Math.min(L, state.focusPos || 1));
+        startPos = Math.max(1, center - 35);
+        endPos = Math.min(L, center + 35);
+        if (endPos - startPos < 70) {
+          if (startPos === 1) endPos = Math.min(L, 71);
+          else startPos = Math.max(1, endPos - 70);
         }
-        ctx.fillStyle = getComputedStyle(document.body).color;
-        ctx.font = "11px ui-monospace, monospace";
-        ctx.textAlign = "right";
-        ctx.fillText(aas[r], padL - 5, padT + (r + 0.75) * cellH);
       }
+      const nCols = endPos - startPos + 1;
+      document.getElementById("zoom-window-label").textContent =
+        state.zoomMode === "hotspot"
+          ? `Window: aa ${startPos}\u2013${endPos} (${nCols} residues)`
+          : `Full protein: aa 1\u2013${L}`;
 
-      ctx.textAlign = "left";
-      ctx.fillText("1", padL, canvas.height - 5);
-      ctx.textAlign = "right";
-      ctx.fillText(`${L}`, padL + plotW, canvas.height - 5);
+      const cssW = Math.max(520, box.clientWidth - 20);
+      const cssH = 380;
+      const { ctx } = setupHiDPICanvas(canvas, cssW, cssH);
+      const pal = themePalette();
+
+      const padL = 74, padT = 14, padB = 28, padR = 12;
+      const plotW = cssW - padL - padR;
+      const plotH = cssH - padT - padB;
+      const cellW = plotW / nCols;
+      const cellH = plotH / BIOCHEM_AA_ORDER.length;
+
+      const aaRowIndex = new Map();
+      land.amino_acids.forEach((aa, idx) => aaRowIndex.set(aa, idx));
 
       const clinvarByKey = new Map();
       for (const v of p.clinvar_variants) {
         clinvarByKey.set(`${v.aa_pos}:${v.alt_aa}`, v);
       }
 
-      state.heatmapMeta = { padL, padT, cellW, cellH, L, aas, land, clinvarByKey, gene: p.gene_symbol };
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      // Draw matrix cells in biochemical AA order
+      for (let r = 0; r < BIOCHEM_AA_ORDER.length; r++) {
+        const aa = BIOCHEM_AA_ORDER[r];
+        const srcRow = aaRowIndex.get(aa);
+        const y = padT + r * cellH;
+        for (let c = 0; c < nCols; c++) {
+          const pos = startPos + c;
+          const colIdx = pos - 1;
+          const x = padL + c * cellW;
+          const val = srcRow !== undefined ? land.delta_llr[srcRow][colIdx] : 0;
+          ctx.fillStyle = llrColor(val);
+          ctx.fillRect(x, y, Math.ceil(cellW) + 0.3, Math.ceil(cellH) + 0.3);
+
+          // WT residue dot
+          if (land.sequence[colIdx] === aa && cellW >= 3) {
+            ctx.fillStyle = "rgba(17, 19, 24, 0.55)";
+            ctx.beginPath();
+            ctx.arc(x + cellW / 2, y + cellH / 2, Math.min(2.4, cellW * 0.22), 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // ClinVar marker ring
+          const cv = clinvarByKey.get(`${pos}:${aa}`);
+          if (cv && cellW >= 4) {
+            ctx.strokeStyle = cv.clinvar_label === 1 ? "#111318" : "#0F766E";
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(x + 1, y + 1, Math.max(2, cellW - 2), Math.max(2, cellH - 2));
+          }
+
+          // Active selected cell highlight
+          if (state.selectedCell && state.selectedCell.pos === pos && state.selectedCell.alt === aa) {
+            ctx.strokeStyle = pal.text;
+            ctx.lineWidth = 2.4;
+            ctx.strokeRect(x + 0.5, y + 0.5, Math.max(3, cellW - 1), Math.max(3, cellH - 1));
+          }
+        }
+
+        // AA letter label
+        ctx.fillStyle = pal.text;
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.textAlign = "right";
+        ctx.fillText(aa, padL - 8, y + cellH * 0.72);
+      }
+
+      // Group divider lines & biochemical class labels
+      ctx.font = '700 9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      AA_GROUPS.forEach((grp, idx) => {
+        const gy = padT + grp.start * cellH;
+        const gh = grp.count * cellH;
+        ctx.fillStyle = pal.muted;
+        ctx.fillText(grp.label, 6, gy + gh * 0.5 + 3);
+        if (idx > 0) {
+          ctx.strokeStyle = pal.dark ? "rgba(255,255,255,0.28)" : "rgba(17,19,24,0.26)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL - 22, gy);
+          ctx.lineTo(padL + plotW, gy);
+          ctx.stroke();
+        }
+      });
+
+      // X-axis residue ticks
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      ctx.fillText(`${startPos}`, padL, cssH - 8);
+      const midPos = Math.round((startPos + endPos) / 2);
+      ctx.textAlign = "center";
+      ctx.fillText(`${midPos}`, padL + plotW / 2, cssH - 8);
+      ctx.textAlign = "right";
+      ctx.fillText(`${endPos}`, padL + plotW, cssH - 8);
+
+      state.heatmapMeta = {
+        padL, padT, cellW, cellH, startPos, endPos, nCols,
+        land, aaRowIndex, clinvarByKey, gene: p.gene_symbol,
+      };
+    }
+
+    function cellFromHeatmapEvent(e) {
+      const meta = state.heatmapMeta;
+      if (!meta) return null;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      const col = Math.floor((sx - meta.padL) / meta.cellW);
+      const row = Math.floor((sy - meta.padT) / meta.cellH);
+      if (col < 0 || col >= meta.nCols || row < 0 || row >= BIOCHEM_AA_ORDER.length) return null;
+      const pos = meta.startPos + col;
+      const alt = BIOCHEM_AA_ORDER[row];
+      const wt = meta.land.sequence[pos - 1];
+      const srcRow = meta.aaRowIndex.get(alt);
+      const dllr = srcRow !== undefined ? meta.land.delta_llr[srcRow][pos - 1] : 0;
+      const ent = meta.land.site_entropy[pos - 1];
+      const cv = meta.clinvarByKey.get(`${pos}:${alt}`);
+      return { pos, wt, alt, dllr, ent, cv, meta };
     }
 
     document.getElementById("esm2-heatmap").addEventListener("mousemove", (e) => {
-      const meta = state.heatmapMeta;
-      if (!meta) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const sx = (e.clientX - rect.left) * (e.currentTarget.width / rect.width);
-      const sy = (e.clientY - rect.top) * (e.currentTarget.height / rect.height);
-      const col = Math.floor((sx - meta.padL) / meta.cellW);
-      const row = Math.floor((sy - meta.padT) / meta.cellH);
-      if (col < 0 || col >= meta.L || row < 0 || row >= meta.aas.length) return;
-
-      const pos = col + 1;
-      const wt = meta.land.sequence[col];
-      const alt = meta.aas[row];
-      const dllr = meta.land.delta_llr[row][col];
-      const ent = meta.land.site_entropy[col];
-      const cv = meta.clinvarByKey.get(`${pos}:${alt}`);
-      const cvStr = cv ? ` | ClinVar: ${cv.clinical_significance} (${cv.svi_code})` : "";
+      const hit = cellFromHeatmapEvent(e);
+      if (!hit) return;
+      const cvStr = hit.cv ? ` · ClinVar: ${hit.cv.clinical_significance} (${hit.cv.svi_code})` : "";
       document.getElementById("heatmap-readout").textContent =
-        `${meta.gene} ${wt}${pos}${alt} | ESM-2 dLLR=${dllr.toFixed(3)} | SiteEntropy=${ent.toFixed(2)} bits${cvStr}`;
+        `${hit.meta.gene} p.${AA1_TO_3[hit.wt] || hit.wt}${hit.pos}${AA1_TO_3[hit.alt] || hit.alt} (${hit.wt}${hit.pos}${hit.alt}) | ESM-2 \u0394LLR=${hit.dllr.toFixed(3)} | SiteEntropy=${hit.ent.toFixed(2)} bits${cvStr}`;
+    });
+
+    document.getElementById("esm2-heatmap").addEventListener("click", (e) => {
+      const hit = cellFromHeatmapEvent(e);
+      if (!hit || !state.protein) return;
+      state.activeSpotlight = "";
+      syncSpotlightButtons();
+      state.selectedCell = { pos: hit.pos, alt: hit.alt };
+      state.focusPos = hit.pos;
+      renderDomainLollipop(state.protein);
+      renderHeatmap(state.protein);
+      updateSignOffCard(state.protein, hit.pos, hit.alt);
+    });
+
+    function describeChemistryShift(wt, alt, pos, domainText) {
+      const wInfo = AA_INFO[wt] || { name: wt, cls: "Residue", short: "" };
+      const aInfo = AA_INFO[alt] || { name: alt, cls: "Residue", short: "" };
+      if (wt === alt) {
+        return `Wild-type ${wInfo.cls} ${wInfo.name} (${wt}) retained at codon ${pos} (${domainText}).`;
+      }
+      return `${wInfo.cls} ${wInfo.name} (${wt}) \u2192 ${aInfo.cls} ${aInfo.name} (${alt}) at codon ${pos} in ${domainText}.`;
+    }
+
+    function explainDeltaLlr(dllr, ent) {
+      if (dllr <= -5.0) {
+        return `Strongly depleted (\u0394LLR ${dllr.toFixed(2)}) at a constrained site (${ent.toFixed(2)} bits): ESM-2 650M flags this substitution as evolutionarily forbidden.`;
+      }
+      if (dllr <= -2.5) {
+        return `Moderate evolutionary penalty (\u0394LLR ${dllr.toFixed(2)}, site entropy ${ent.toFixed(2)} bits): context-dependent effect requiring ClinGen SVI calibration.`;
+      }
+      return `Tolerated substitution (\u0394LLR ${dllr.toFixed(2)}, site entropy ${ent.toFixed(2)} bits): consistent with evolutionary plasticity at this residue.`;
+    }
+
+    async function updateSignOffCard(p, pos, alt) {
+      const seqId = ++state.signoffSeq;
+      const land = p.landscape;
+      const wt = land ? land.sequence[pos - 1] : ((p.clinvar_variants.find((v) => v.aa_pos === pos) || {}).ref_aa || "X");
+      const hgvsP = `p.${AA1_TO_3[wt] || wt}${pos}${AA1_TO_3[alt] || alt}`;
+
+      const domainObj = (p.domains || []).find((d) => pos >= d.start && pos <= d.end);
+      const pinMatch = (p.clinvar_variants || []).find((v) => v.aa_pos === pos && v.alt_aa === alt);
+      const codonPins = (p.clinvar_variants || []).filter((v) => v.aa_pos === pos);
+      const domainLabel = (pinMatch && pinMatch.domain_name && pinMatch.domain_name !== "None")
+        ? pinMatch.domain_name
+        : (domainObj ? domainObj.description : "outside annotated functional domain");
+
+      document.getElementById("so-title").textContent = `${p.gene_symbol} ${hgvsP}`;
+      document.getElementById("so-subtitle").textContent = `${p.uniprot_acc} · Codon ${pos} of ${p.length} · ${p.gene_family}`;
+      document.getElementById("so-chemistry").textContent = describeChemistryShift(wt, alt, pos, domainLabel);
+
+      let dllr = pinMatch ? Number(pinMatch.esm2_delta_llr) : 0;
+      let ent = pinMatch ? Number(pinMatch.esm2_site_entropy) : 0;
+      if (land) {
+        const rIdx = land.amino_acids.indexOf(alt);
+        if (rIdx >= 0) dllr = land.delta_llr[rIdx][pos - 1];
+        ent = land.site_entropy[pos - 1];
+      }
+
+      const gaugePct = Math.max(0, Math.min(100, ((Math.max(-14, Math.min(2, dllr)) + 14) / 16) * 100));
+      document.getElementById("so-llr-marker").style.left = `${gaugePct.toFixed(1)}%`;
+      document.getElementById("so-dllr-headline").innerHTML =
+        `<span class="mono"><strong>\u0394LLR = ${dllr.toFixed(3)}</strong></span> &middot; Site Entropy <span class="mono">${ent.toFixed(2)} bits</span>`;
+      document.getElementById("so-dllr-explain").textContent = explainDeltaLlr(dllr, ent);
+
+      if (pinMatch) {
+        const stars = "\u2605".repeat(pinMatch.review_stars) + "\u2606".repeat(Math.max(0, 4 - pinMatch.review_stars));
+        const trait = pinMatch.trait_name || "ClinVar condition reported";
+        document.getElementById("so-clinvar").innerHTML =
+          `${renderBadgeHtml(pinMatch.clinical_significance)} <span class="mono">${esc(pinMatch.variant_id)}</span> (${stars})<br><strong>Condition:</strong> ${esc(trait)}`;
+        document.getElementById("so-conformal-badge").outerHTML =
+          renderBadgeHtml(pinMatch.triage_tier).replace('class="badge ', 'id="so-conformal-badge" class="badge ');
+        document.getElementById("so-svi").innerHTML =
+          `${renderBadgeHtml(pinMatch.svi_code)}<div class="mono" style="margin-top:0.28rem;font-size:0.78rem;">Local LR+ = ${Number(pinMatch.local_lr_plus).toFixed(2)}</div>`;
+        document.getElementById("so-mondrian").innerHTML =
+          `<strong>${esc(pinMatch.triage_tier)}</strong><div class="mono" style="margin-top:0.2rem;font-size:0.78rem;">P(Path) = ${Number(pinMatch.prob_pathogenic).toFixed(3)}</div>`;
+        return;
+      }
+
+      // Not directly in the 1,840 ClinVar subset (e.g. TP53 R175H, P72R, PAH R408W): query /api/variants/triage-vcf
+      let clinvarContextHtml = "";
+      if (codonPins.length > 0) {
+        const refPin = codonPins[0];
+        const stars = "\u2605".repeat(refPin.review_stars);
+        clinvarContextHtml = `ESM-2 Saturation Probe &middot; Same-codon ClinVar ref: <span class="mono">${esc(refPin.hgvs_p)}</span> (${esc(refPin.clinical_significance)} ${stars})<br><strong>Trait:</strong> ${esc(refPin.trait_name || "Reported")}`;
+      } else {
+        const topTrait = (p.clinvar_variants.find((v) => v.trait_name) || {}).trait_name;
+        clinvarContextHtml = `ESM-2 650M Saturation Probe (novel to 1,840-variant ClinVar split)${topTrait ? `<br><strong>Gene ClinVar Trait:</strong> ${esc(topTrait)}` : ""}`;
+      }
+      document.getElementById("so-clinvar").innerHTML = clinvarContextHtml;
+
+      const cacheKey = `${p.gene_symbol} ${hgvsP}`;
+      let triageRes = state.triageCache.get(cacheKey);
+      if (!triageRes && wt !== alt) {
+        try {
+          const resp = await fetch("/api/variants/triage-vcf", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: cacheKey }),
+          });
+          if (resp.ok) {
+            const payload = await resp.json();
+            triageRes = payload.results && payload.results[0];
+            if (triageRes) state.triageCache.set(cacheKey, triageRes);
+          }
+        } catch (_) {}
+      }
+
+      if (seqId !== state.signoffSeq) return;
+
+      if (triageRes) {
+        const badgeEl = document.getElementById("so-conformal-badge");
+        badgeEl.outerHTML = renderBadgeHtml(triageRes.triage_tier).replace('class="badge ', 'id="so-conformal-badge" class="badge ');
+        const ptsStr = `${triageRes.acmg_points >= 0 ? "+" : ""}${triageRes.acmg_points} ACMG pts`;
+        document.getElementById("so-svi").innerHTML =
+          `${renderBadgeHtml(triageRes.svi_code)}<div class="mono" style="margin-top:0.28rem;font-size:0.78rem;">LR+ = ${Number(triageRes.local_lr_plus).toFixed(2)} (${ptsStr})</div>`;
+        const cset = (triageRes.conformal_set || []).join(", ");
+        document.getElementById("so-mondrian").innerHTML =
+          `<strong>${esc(triageRes.triage_tier)}</strong><div class="mono" style="margin-top:0.2rem;font-size:0.78rem;">Set: {${esc(cset)}} &middot; P=${Number(triageRes.prob_pathogenic).toFixed(3)}</div>`;
+        if (triageRes.clinvar_match && triageRes.clinvar_match.trait_name) {
+          const stars = "\u2605".repeat(triageRes.clinvar_match.review_stars || 0);
+          document.getElementById("so-clinvar").innerHTML =
+            `${renderBadgeHtml(triageRes.clinvar_match.clinical_significance)} <span class="mono">${esc(triageRes.clinvar_match.variant_id)}</span> (${stars})<br><strong>Condition:</strong> ${esc(triageRes.clinvar_match.trait_name)}`;
+        }
+      } else {
+        document.getElementById("so-conformal-badge").outerHTML =
+          renderBadgeHtml("Wild-Type").replace('class="badge ', 'id="so-conformal-badge" class="badge ');
+        document.getElementById("so-svi").textContent = "Synonymous / WT reference";
+        document.getElementById("so-mondrian").textContent = "Reference residue (select a non-WT substitution)";
+      }
+    }
+
+    document.getElementById("so-send-triage-btn").addEventListener("click", () => {
+      const p = state.protein;
+      if (!p || !state.selectedCell) return;
+      const pos = state.selectedCell.pos;
+      const alt = state.selectedCell.alt;
+      const wt = p.landscape ? p.landscape.sequence[pos - 1] : ((p.clinvar_variants.find((v) => v.aa_pos === pos) || {}).ref_aa || "R");
+      if (wt === alt) return;
+      const hgvs = `${p.gene_symbol} p.${AA1_TO_3[wt] || wt}${pos}${AA1_TO_3[alt] || alt}`;
+      document.getElementById("vcf-input").value = hgvs;
+      activateTab(document.getElementById("tab-vcf"));
+      submitVcfForm();
     });
 
     async function runVariantSearch(q, limit) {
       const r = await fetch(`/api/variants/search?q=${encodeURIComponent(q)}&limit=${limit}`);
       const data = await r.json();
       document.getElementById("search-status").textContent =
-        `Showing ${data.returned} of ${data.total_matches} matching real ClinVar variants.`;
+        `Showing ${data.returned} of ${data.total_matches} matching real ClinVar variants (click any row to inspect on the Board).`;
       const tbody = document.getElementById("variants-tbody");
       tbody.innerHTML = data.variants.map((v) => `
-        <tr>
+        <tr class="clickable-row" data-gene="${esc(v.gene_symbol)}" data-pos="${v.aa_pos}" data-hgvs="${esc(v.hgvs_p)}">
           <th scope="row">${esc(v.gene_symbol)}</th>
-          <td data-label="HGVS-p">${esc(v.hgvs_p)}</td>
-          <td data-label="ClinVar ID">${esc(v.variant_id)}</td>
-          <td data-label="ClinVar Class"><span class="badge ${v.clinvar_label === 1 ? "badge-path" : "badge-ben"}">${esc(v.clinical_significance)}</span></td>
-          <td data-label="Stars">${"★".repeat(v.review_stars)}</td>
-          <td data-label="Domain">${v.in_functional_domain ? esc(v.domain_name) : "—"}</td>
-          <td data-label="ESM-2 dLLR">${Number(v.esm2_delta_llr).toFixed(3)}</td>
-          <td data-label="Prob(Path)">${Number(v.prob_pathogenic).toFixed(3)}</td>
-          <td data-label="Conformal Tier"><span class="badge ${tierBadgeClass(v.triage_tier)}">${esc(v.triage_tier)}</span></td>
-          <td data-label="SVI Code"><span class="badge ${tierBadgeClass(v.svi_code)}">${esc(v.svi_code)} (${v.local_lr_plus})</span></td>
+          <td data-label="HGVS-p" class="mono">${esc(v.hgvs_p)}</td>
+          <td data-label="ClinVar ID" class="mono">${esc(v.variant_id)}</td>
+          <td data-label="ClinVar Class">${renderBadgeHtml(v.clinical_significance)}</td>
+          <td data-label="Stars">${"\u2605".repeat(v.review_stars)}</td>
+          <td data-label="Domain">${v.in_functional_domain ? esc(v.domain_name) : "\u2014"}</td>
+          <td data-label="ESM-2 \u0394LLR" class="mono">${Number(v.esm2_delta_llr).toFixed(3)}</td>
+          <td data-label="Prob(Path)" class="mono">${Number(v.prob_pathogenic).toFixed(3)}</td>
+          <td data-label="Conformal Tier">${renderBadgeHtml(v.triage_tier)}</td>
+          <td data-label="SVI Code">${renderBadgeHtml(v.svi_code, `${v.svi_code} (${v.local_lr_plus})`)}</td>
         </tr>
       `).join("");
     }
 
-    document.getElementById("variant-search-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = document.getElementById("variant-query").value;
-      const limit = document.getElementById("variant-limit").value;
-      runVariantSearch(q, limit);
+    document.getElementById("variants-tbody").addEventListener("click", (e) => {
+      const row = e.target.closest("tr.clickable-row");
+      if (!row) return;
+      const gene = row.dataset.gene;
+      const pos = Number(row.dataset.pos);
+      state.activeSpotlight = "";
+      syncSpotlightButtons();
+      loadProtein(gene, { zoomMode: "hotspot", focusPos: pos }).then(() => {
+        const pin = (state.protein?.clinvar_variants || []).find((v) => v.aa_pos === pos && v.hgvs_p === row.dataset.hgvs);
+        if (pin) {
+          state.selectedCell = { pos: pin.aa_pos, alt: pin.alt_aa };
+          renderDomainLollipop(state.protein);
+          if (state.protein.has_saturation_landscape) renderHeatmap(state.protein);
+          updateSignOffCard(state.protein, pin.aa_pos, pin.alt_aa);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
 
-    // Tab 2: Live VCF/HGVS Workbench
+    document.getElementById("variant-search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runVariantSearch(
+        document.getElementById("variant-query").value,
+        document.getElementById("variant-limit").value
+      );
+    });
+
+    // Tab 2: Live VCF / HGVS Triage
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.getElementById("vcf-input").value = btn.dataset.sample;
+        submitVcfForm();
       });
     });
 
@@ -1002,7 +2367,7 @@ GJB2 p.Val37Ile</textarea>
       const status = document.getElementById("vcf-status");
       const text = document.getElementById("vcf-input").value;
       btn.disabled = true;
-      status.textContent = "Scoring variants with ESM-2 + Biophysics + Mondrian Conformal + ClinGen SVI...";
+      status.textContent = "Scoring variants offline with ESM-2 650M + Biophysics + Mondrian Conformal + ClinGen SVI...";
       try {
         const resp = await fetch("/api/variants/triage-vcf", {
           method: "POST",
@@ -1014,21 +2379,38 @@ GJB2 p.Val37Ile</textarea>
           status.textContent = `Error: ${data.detail || "Invalid submission"}`;
           return;
         }
-        status.textContent = `Scored ${data.count} variant(s) offline.`;
+        status.textContent = `Scored ${data.count} variant(s) offline via calibrated ClinGen SVI & Mondrian Conformal pipeline.`;
+
+        document.getElementById("vcf-cards-container").innerHTML = data.results.map((r) => `
+          <article class="triage-mini-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+              <strong class="mono">${esc(r.gene_symbol)} ${esc(r.hgvs_p)}</strong>
+              ${renderBadgeHtml(r.triage_tier)}
+            </div>
+            <div class="muted" style="margin:0;font-size:0.8rem;">
+              ${r.in_functional_domain ? esc(r.domain_name) : "Outside annotated domain"}
+            </div>
+            <div class="mono" style="font-size:0.79rem;">
+              \u0394LLR ${Number(r.esm2_delta_llr).toFixed(2)} &middot; Prob ${Number(r.prob_pathogenic).toFixed(3)} &middot; LR+ ${r.local_lr_plus}
+            </div>
+            <div>${renderBadgeHtml(r.svi_code, `${r.svi_code} (${r.acmg_points >= 0 ? "+" : ""}${r.acmg_points} pts)`)}</div>
+          </article>
+        `).join("");
+
         document.getElementById("vcf-tbody").innerHTML = data.results.map((r) => {
           const cv = r.clinvar_match
-            ? `${esc(r.clinvar_match.clinical_significance)} (${"★".repeat(r.clinvar_match.review_stars)})`
-            : "Novel / Not in ClinVar panel";
+            ? `${esc(r.clinvar_match.clinical_significance)} (${"\u2605".repeat(r.clinvar_match.review_stars)}${r.clinvar_match.trait_name ? " · " + esc(r.clinvar_match.trait_name) : ""})`
+            : "Saturation Probe / Novel";
           return `
             <tr>
               <th scope="row">${esc(r.gene_symbol)}</th>
-              <td data-label="HGVS-p">${esc(r.hgvs_p)}</td>
+              <td data-label="HGVS-p" class="mono">${esc(r.hgvs_p)}</td>
               <td data-label="Domain">${r.in_functional_domain ? esc(r.domain_name) : "Outside domain"}</td>
-              <td data-label="BLOSUM62 / Grantham">${r.blosum62} / ${r.grantham}</td>
-              <td data-label="ESM-2 dLLR">${Number(r.esm2_delta_llr).toFixed(3)} (${esc(r.esm2_source)})</td>
-              <td data-label="Prob(Path)">${Number(r.prob_pathogenic).toFixed(4)}</td>
-              <td data-label="Mondrian Tier"><span class="badge ${tierBadgeClass(r.triage_tier)}">${esc(r.triage_tier)}</span></td>
-              <td data-label="SVI Code"><span class="badge ${tierBadgeClass(r.svi_code)}">${esc(r.svi_code)} (LR+=${r.local_lr_plus}, ${r.acmg_points >= 0 ? "+" : ""}${r.acmg_points} pts)</span></td>
+              <td data-label="BLOSUM62 / Grantham" class="mono">${r.blosum62} / ${r.grantham}</td>
+              <td data-label="ESM-2 \u0394LLR" class="mono">${Number(r.esm2_delta_llr).toFixed(3)} (${esc(r.esm2_source)})</td>
+              <td data-label="Prob(Path)" class="mono">${Number(r.prob_pathogenic).toFixed(4)}</td>
+              <td data-label="Mondrian Tier">${renderBadgeHtml(r.triage_tier)}</td>
+              <td data-label="SVI Code">${renderBadgeHtml(r.svi_code, `${r.svi_code} (LR+=${r.local_lr_plus}, ${r.acmg_points >= 0 ? "+" : ""}${r.acmg_points} pts)`)}</td>
               <td data-label="ClinVar Match">${cv}</td>
             </tr>
           `;
@@ -1043,28 +2425,39 @@ GJB2 p.Val37Ile</textarea>
       submitVcfForm();
     });
 
-    // Tab 3: Real GSE96583 Single-Cell + Audit
+    // Tab 3: GSE96583 Human Lupus PBMC Atlas
     async function loadSingleCell() {
       if (!state.scData) await loadSingleCellSummaryForKPI();
-      if (!state.tsneRendered) {
+      if (!state.scRendered) {
         renderTsne();
         renderVolcano();
         renderAuditTable();
-        state.tsneRendered = true;
+        state.scRendered = true;
       }
     }
 
-    document.getElementById("tsne-color-by").addEventListener("change", () => {
-      if (state.scData) renderTsne();
+    document.querySelectorAll(".tsne-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tsneColorBy = btn.dataset.colorMode;
+        document.querySelectorAll(".tsne-mode-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        if (state.scData) renderTsne();
+      });
     });
 
     function renderTsne() {
       const data = state.scData;
       const pts = data.tsne_points;
-      const colorBy = document.getElementById("tsne-color-by").value;
+      const colorBy = state.tsneColorBy;
+      const box = document.getElementById("tsne-canvas-box");
       const canvas = document.getElementById("tsne-canvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cssW = Math.max(360, box.clientWidth - 20);
+      const cssH = 380;
+      const { ctx } = setupHiDPICanvas(canvas, cssW, cssH);
+      const pal = themePalette();
+
+      ctx.clearRect(0, 0, cssW, cssH);
 
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       for (const p of pts) {
@@ -1074,73 +2467,236 @@ GJB2 p.Val37Ile</textarea>
         if (p.tsne2 > maxY) maxY = p.tsne2;
       }
       const pad = 28;
-      const xOf = (x) => pad + ((x - minX) / Math.max(1e-6, maxX - minX)) * (canvas.width - 2 * pad);
-      const yOf = (y) => canvas.height - pad - ((y - minY) / Math.max(1e-6, maxY - minY)) * (canvas.height - 2 * pad);
+      const xOf = (x) => pad + ((x - minX) / Math.max(1e-6, maxX - minX)) * (cssW - 2 * pad);
+      const yOf = (y) => cssH - pad - ((y - minY) / Math.max(1e-6, maxY - minY)) * (cssH - 2 * pad);
       const donorIdx = Object.fromEntries(data.donor_ids.map((d, i) => [d, i]));
 
+      const screenPts = [];
       for (const p of pts) {
-        let col = "#38bdf8";
-        if (colorBy === "cell_type") col = LINEAGE_COLORS[p.cell_type] || "#94a3b8";
-        else if (colorBy === "condition") col = p.condition === "stim" ? "#f43f5e" : "#0ea5e9";
+        let col = pal.accent;
+        if (colorBy === "cell_type") col = LINEAGE_COLORS[p.cell_type] || "#9CA3AF";
+        else if (colorBy === "condition") col = p.condition === "stim" ? pal.danger : pal.ok;
         else if (colorBy === "donor_id") col = DONOR_COLORS[(donorIdx[p.donor_id] || 0) % DONOR_COLORS.length];
         else if (colorBy === "isg15_expr") {
           const t = Math.min(1, (p.isg15_expr || 0) / 5.5);
-          col = `rgb(${Math.round(60 + 190 * t)}, ${Math.round(130 - 70 * t)}, ${Math.round(220 - 150 * t)})`;
+          const r = Math.round(70 + 165 * t);
+          const g = Math.round(115 - 86 * t);
+          const b = Math.round(205 - 133 * t);
+          col = `rgb(${r},${g},${b})`;
         }
+        const px = xOf(p.tsne1);
+        const py = yOf(p.tsne2);
         ctx.fillStyle = col;
-        ctx.globalAlpha = 0.72;
+        ctx.globalAlpha = 0.78;
         ctx.beginPath();
-        ctx.arc(xOf(p.tsne1), yOf(p.tsne2), 2.3, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
         ctx.fill();
+        screenPts.push({ px, py, pt: p });
       }
       ctx.globalAlpha = 1.0;
 
-      // Legend
-      ctx.font = "11px Inter, sans-serif";
-      ctx.fillStyle = getComputedStyle(document.body).color;
-      ctx.fillText(`Color: ${colorBy} (${pts.length} QC cells)`, 12, 16);
+      ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = pal.muted;
+      ctx.fillText(`t-SNE (${pts.length} QC singlets · 8 human donors)`, 12, 16);
+
+      // Update Legend
+      const legendEl = document.getElementById("tsne-legend");
+      if (colorBy === "condition") {
+        legendEl.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:${pal.ok};"></span>Control (Unstimulated)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:${pal.danger};"></span>IFN-&beta; Stimulated</span>
+        `;
+      } else if (colorBy === "cell_type") {
+        legendEl.innerHTML = Object.entries(LINEAGE_COLORS)
+          .map(([k, c]) => `<span class="legend-item"><span class="legend-swatch" style="background:${c};"></span>${esc(k)}</span>`)
+          .join("");
+      } else if (colorBy === "donor_id") {
+        legendEl.innerHTML = data.donor_ids
+          .map((d, i) => `<span class="legend-item"><span class="legend-swatch" style="background:${DONOR_COLORS[i % DONOR_COLORS.length]};"></span>${esc(d)}</span>`)
+          .join("");
+      } else {
+        legendEl.innerHTML = `
+          <span class="legend-item">ISG15 log CP10K: 0.0</span>
+          <span style="display:inline-block;inline-size:110px;block-size:10px;border-radius:999px;background:linear-gradient(90deg, rgb(70,115,205), rgb(235,29,72));vertical-align:middle;"></span>
+          <span class="legend-item">5.5+ (IFN-induced)</span>
+        `;
+      }
+
+      state.tsneMeta = { screenPts };
     }
+
+    document.getElementById("tsne-canvas").addEventListener("mousemove", (e) => {
+      if (!state.tsneMeta) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      let best = null;
+      let bestD = 12;
+      for (const sp of state.tsneMeta.screenPts) {
+        const d = Math.hypot(sp.px - x, sp.py - y);
+        if (d < bestD) {
+          bestD = d;
+          best = sp.pt;
+        }
+      }
+      if (best) {
+        document.getElementById("tsne-readout").textContent =
+          `Cell ${best.cell_id} | Donor ${best.donor_id} | ${best.condition === "stim" ? "IFN-\u03b2 Stimulated" : "Control"} | ${best.cell_type} | ISG15=${best.isg15_expr ?? 0} log CP10K`;
+      }
+    });
 
     function renderVolcano() {
       const genes = state.scData.volcano_genes;
+      const box = document.getElementById("volcano-canvas-box");
       const canvas = document.getElementById("volcano-canvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const cssW = Math.max(360, box.clientWidth - 20);
+      const cssH = 380;
+      const { ctx } = setupHiDPICanvas(canvas, cssW, cssH);
+      const pal = themePalette();
 
-      let minX = -3, maxX = 6, maxY = 305;
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      let minX = -2.5, maxX = 5.5, maxY = 305;
       for (const g of genes) {
         if (g.log2_fc < minX) minX = g.log2_fc;
         if (g.log2_fc > maxX) maxX = g.log2_fc;
       }
-      const pad = 36;
-      const xOf = (v) => pad + ((v - minX) / Math.max(1e-6, maxX - minX)) * (canvas.width - 2 * pad);
-      const yOf = (v) => canvas.height - pad - (v / maxY) * (canvas.height - 2 * pad);
+      const padL = 46, padR = 24, padT = 26, padB = 38;
+      const xOf = (v) => padL + ((v - minX) / Math.max(1e-6, maxX - minX)) * (cssW - padL - padR);
+      const yOf = (v) => cssH - padB - (v / maxY) * (cssH - padT - padB);
 
-      ctx.strokeStyle = "#64748b";
+      // Threshold lines
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(xOf(0), pad);
-      ctx.lineTo(xOf(0), canvas.height - pad);
+      ctx.moveTo(xOf(0), padT);
+      ctx.lineTo(xOf(0), cssH - padB);
+      ctx.moveTo(padL, yOf(10));
+      ctx.lineTo(cssW - padR, yOf(10));
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const textCol = getComputedStyle(document.body).color;
-      ctx.font = "10.5px Inter, sans-serif";
+      // Axes
+      ctx.strokeStyle = pal.muted;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, cssH - padB);
+      ctx.lineTo(cssW - padR, cssH - padB);
+      ctx.stroke();
+
+      const screenGenes = [];
+      const placedBoxes = [];
+      const toLabel = [];
+
       for (const g of genes) {
-        const px = xOf(g.log2_fc), py = yOf(g.neg_log10_fdr);
-        ctx.fillStyle = g.is_interferon ? "#f43f5e" : (g.neg_log10_fdr > 10 && Math.abs(g.log2_fc) > 1 ? "#0ea5e9" : "#64748b");
+        const px = xOf(g.log2_fc);
+        const py = yOf(g.neg_log10_fdr);
+        const isSel = state.selectedVolcanoGene === g.gene;
+        ctx.fillStyle = g.is_interferon
+          ? pal.danger
+          : (g.neg_log10_fdr > 10 && Math.abs(g.log2_fc) > 1 ? pal.accent : pal.muted);
+        ctx.globalAlpha = g.is_interferon ? 0.95 : 0.72;
         ctx.beginPath();
-        ctx.arc(px, py, g.is_interferon ? 4.2 : 2.5, 0, Math.PI * 2);
+        ctx.arc(px, py, isSel ? 6.5 : (g.is_interferon ? 4.4 : 2.6), 0, Math.PI * 2);
         ctx.fill();
-        if (g.is_interferon && g.neg_log10_fdr > 80) {
-          ctx.fillStyle = textCol;
-          ctx.fillText(g.gene, px + 5, py + 3);
+        ctx.globalAlpha = 1;
+
+        if (isSel) {
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(px, py, 8.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        screenGenes.push({ px, py, g });
+        if (PRIORITY_IFN_LABELS.has(g.gene)) {
+          toLabel.push({ px, py, gene: g.gene });
         }
       }
-      ctx.fillStyle = textCol;
-      ctx.fillText("log2 Fold Change (Stim / Ctrl)", canvas.width / 2 - 75, canvas.height - 10);
-      ctx.fillText("-log10 FDR", 8, 18);
+
+      // Direct non-overlapping labels for canonical IFN markers
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.textAlign = "left";
+      toLabel.sort((a, b) => a.py - b.py);
+      for (const item of toLabel) {
+        const w = ctx.measureText(item.gene).width + 6;
+        const h = 14;
+        const offsets = [
+          [7, -4], [-w - 6, -4], [7, 13], [-w - 6, 13], [7, -18], [-w - 6, -18], [10, 26],
+        ];
+        let lx = item.px + 7;
+        let ly = item.py + 3;
+        for (const [dx, dy] of offsets) {
+          const candX = Math.max(padL + 2, Math.min(cssW - padR - w, item.px + dx));
+          const candY = Math.max(padT + 12, Math.min(cssH - padB - 4, item.py + dy));
+          const box = { x1: candX - 2, y1: candY - h + 2, x2: candX + w, y2: candY + 3 };
+          const overlaps = placedBoxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
+          if (!overlaps) {
+            lx = candX;
+            ly = candY;
+            placedBoxes.push(box);
+            break;
+          }
+        }
+        ctx.strokeStyle = pal.muted;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(item.px, item.py);
+        ctx.lineTo(lx, ly - 3);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.surface;
+        ctx.fillRect(lx - 2, ly - 10, w - 2, 13);
+        ctx.fillStyle = pal.text;
+        ctx.fillText(item.gene, lx, ly);
+      }
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText("log2 Fold Change (IFN-\u03b2 Stim / Ctrl)", (padL + cssW - padR) / 2, cssH - 10);
+      ctx.textAlign = "left";
+      ctx.fillText("-log10 FDR", 8, 16);
+
+      state.volcanoMeta = { screenGenes };
+      if (state.selectedVolcanoGene) {
+        const selG = genes.find((x) => x.gene === state.selectedVolcanoGene);
+        if (selG) updateVolcanoReadout(selG);
+      }
     }
+
+    function updateVolcanoReadout(g) {
+      document.getElementById("volcano-readout").textContent =
+        `${g.gene} | log2FC=${Number(g.log2_fc).toFixed(2)} | -log10(FDR)=${Number(g.neg_log10_fdr).toFixed(1)} | Ctrl=${Number(g.mean_ctrl_cp10k).toFixed(2)} -> Stim=${Number(g.mean_stim_cp10k).toFixed(2)} CP10K | ${g.is_interferon ? "Canonical Type-I IFN Marker" : "DE Gene"}`;
+    }
+
+    function handleVolcanoPointer(e, isClick) {
+      if (!state.volcanoMeta) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      let best = null;
+      let bestD = 14;
+      for (const sg of state.volcanoMeta.screenGenes) {
+        const d = Math.hypot(sg.px - x, sg.py - y);
+        if (d < bestD) {
+          bestD = d;
+          best = sg.g;
+        }
+      }
+      if (best) {
+        updateVolcanoReadout(best);
+        if (isClick) {
+          state.selectedVolcanoGene = best.gene;
+          renderVolcano();
+        }
+      }
+    }
+
+    document.getElementById("volcano-canvas").addEventListener("mousemove", (e) => handleVolcanoPointer(e, false));
+    document.getElementById("volcano-canvas").addEventListener("click", (e) => handleVolcanoPointer(e, true));
 
     function renderAuditTable() {
       const ma = state.summary.benchmarks;
@@ -1148,10 +2704,10 @@ GJB2 p.Val37Ile</textarea>
       const rows = [
         ["Naive Random Split (Tabular + gnomAD)", "Module A (ClinVar)", ma.naive_random_tabular_constraint.auroc, ma.naive_random_tabular_constraint.auprc, ma.naive_random_tabular_constraint.accuracy, "Memorizes gene-level ClinVar prior via LOEUF/pLI"],
         ["Paralog-Disjoint Split (Tabular + gnomAD)", "Module A (ClinVar)", ma.paralog_disjoint_tabular_constraint.auroc, ma.paralog_disjoint_tabular_constraint.auprc, ma.paralog_disjoint_tabular_constraint.accuracy, `Leakage drop: -${ma.leakage_inflation.tabular_constraint_auroc_delta.toFixed(4)} AUROC`],
-        ["Zero-Shot Meta ESM-2 650M dLLR", "Module A (ClinVar)", ma.zero_shot_esm2_650m.raw_auroc, ma.zero_shot_esm2_650m.raw_auprc, ma.zero_shot_esm2_650m.accuracy, "Pure masked-marginal PLM without training labels"],
+        ["Zero-Shot Meta ESM-2 650M \u0394LLR", "Module A (ClinVar)", ma.zero_shot_esm2_650m.raw_auroc, ma.zero_shot_esm2_650m.raw_auprc, ma.zero_shot_esm2_650m.accuracy, "Pure masked-marginal PLM without training labels"],
         ["Paralog-Disjoint ESM-2 + Domain + Biophysics", "Module A (ClinVar)", ma.gene_family_disjoint_split.auroc, ma.gene_family_disjoint_split.auprc, ma.gene_family_disjoint_split.accuracy, `PathCov ${(ma.gene_family_disjoint_split.conformal.pathogenic_coverage * 100).toFixed(1)}% | ECE=${ma.gene_family_disjoint_split.ece.toFixed(4)}`],
-        ["Naive Cell Split (Global HVGs)", "Module B (GSE96583)", mb.naive_cell_split_leaky.cell_level_auroc, "—", mb.naive_cell_split_leaky.cell_level_accuracy, `Donor probe acc ${(mb.batch_confounding.donor_identifiability_acc * 100).toFixed(1)}%`],
-        ["Donor-Disjoint Cell Split (Fold-Isolated HVGs)", "Module B (GSE96583)", mb.donor_disjoint_cell_level.cell_level_auroc, "—", mb.donor_disjoint_cell_level.cell_level_accuracy, "Zero cross-condition donor leakage"],
+        ["Naive Cell Split (Global HVGs)", "Module B (GSE96583)", mb.naive_cell_split_leaky.cell_level_auroc, "\u2014", mb.naive_cell_split_leaky.cell_level_accuracy, `Donor probe acc ${(mb.batch_confounding.donor_identifiability_acc * 100).toFixed(1)}%`],
+        ["Donor-Disjoint Cell Split (Fold-Isolated HVGs)", "Module B (GSE96583)", mb.donor_disjoint_cell_level.cell_level_auroc, "\u2014", mb.donor_disjoint_cell_level.cell_level_accuracy, "Zero cross-condition donor leakage"],
         ["Donor-Disjoint Pseudobulk (L1/L2 + HistGBDT)", "Module B (GSE96583)", mb.donor_disjoint_pseudobulk.auroc, mb.donor_disjoint_pseudobulk.auprc, mb.donor_disjoint_pseudobulk.accuracy, `Top markers: ${mb.top_disease_markers.slice(0, 4).map((m) => m.gene).join(", ")}`],
       ];
 
@@ -1159,13 +2715,34 @@ GJB2 p.Val37Ile</textarea>
         <tr>
           <th scope="row">${esc(proto)}</th>
           <td data-label="Domain">${esc(dom)}</td>
-          <td data-label="AUROC">${typeof auc === "number" ? auc.toFixed(4) : auc}</td>
-          <td data-label="AUPRC">${typeof prc === "number" ? prc.toFixed(4) : prc}</td>
-          <td data-label="Accuracy">${typeof acc === "number" ? acc.toFixed(4) : acc}</td>
+          <td data-label="AUROC" class="mono">${typeof auc === "number" ? auc.toFixed(4) : auc}</td>
+          <td data-label="AUPRC" class="mono">${typeof prc === "number" ? prc.toFixed(4) : prc}</td>
+          <td data-label="Accuracy" class="mono">${typeof acc === "number" ? acc.toFixed(4) : acc}</td>
           <td data-label="Key Finding">${esc(note)}</td>
         </tr>
       `).join("");
     }
+
+    function redrawVisibleCanvases() {
+      const explorerVisible = !document.getElementById("panel-explorer").hidden;
+      const scVisible = !document.getElementById("panel-singlecell").hidden;
+      if (explorerVisible && state.protein) {
+        renderDomainLollipop(state.protein);
+        if (state.protein.has_saturation_landscape && state.protein.landscape) {
+          renderHeatmap(state.protein);
+        }
+      }
+      if (scVisible && state.scData) {
+        renderTsne();
+        renderVolcano();
+      }
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(redrawVisibleCanvases, 120);
+    });
 
     initStudio();
   </script>

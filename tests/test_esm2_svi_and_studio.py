@@ -158,6 +158,7 @@ def test_studio_service_and_fastapi_endpoints() -> None:
     assert tp53["has_saturation_landscape"] is True
     assert len(tp53["landscape"]["delta_llr"]) == 20
     assert len(tp53["landscape"]["delta_llr"][0]) == 393
+    assert "trait_name" in tp53["clinvar_variants"][0]
 
     sc = svc.singlecell_summary()
     assert sc["n_donors"] == 8

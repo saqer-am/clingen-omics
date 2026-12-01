@@ -152,6 +152,7 @@ class StudioService:
                 "clinvar_label",
                 "clinical_significance",
                 "review_stars",
+                "trait_name",
                 "in_functional_domain",
                 "domain_name",
                 "esm2_delta_llr",
