@@ -21,6 +21,7 @@ from clingen_omics.variants.esm2_scorer import (
     load_saturation_landscape,
     load_uniprot_metadata,
 )
+from clingen_omics.variants.live_lookup import fetch_live_gene_panel
 from clingen_omics.variants.vcf_annotator import ClinicalVariantAnnotator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -186,6 +187,14 @@ class StudioService:
             }
         return payload
 
+    def live_gene_detail(self, gene: str) -> dict[str, Any]:
+        g = gene.strip().upper()
+        if g in self.uniprot_meta:
+            payload = self.protein_detail(g)
+            payload["source"] = "local_esm2_cohort"
+            return payload
+        return fetch_live_gene_panel(g)
+
     def triage_vcf(self, text: str) -> dict[str, Any]:
         results = self.annotator.score_text(text)
         return {"count": len(results), "results": results}
@@ -293,6 +302,13 @@ def create_app() -> Any:
         try:
             return get_studio_service().protein_detail(gene)
         except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @app.get("/api/variants/live-gene/{gene}")
+    def live_gene_detail(gene: str) -> dict[str, Any]:
+        try:
+            return get_studio_service().live_gene_detail(gene)
+        except (KeyError, LookupError, ValueError, RuntimeError, OSError) as exc:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     @app.post("/api/variants/triage-vcf")

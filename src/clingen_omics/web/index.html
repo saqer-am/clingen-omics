@@ -13,7 +13,7 @@
       }
     } catch (_) {}
   </script>
-  <title>clingen-omics v2.0 | Precision Molecular Genetics Board &amp; Lupus Single-Cell Atlas</title>
+  <title>clingen-omics v2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
     :root {
       color-scheme: light dark;
 
-      /* Benchtop Alabaster (Light) */
+      /* Light */
       --bg-light: #F6F7FA;
       --surface-light: #FFFFFF;
       --surface-alt-light: #ECEFF5;
@@ -44,7 +44,7 @@
       --scroll-track-light: #E4E8F0;
       --scroll-thumb-light: #6B7280;
 
-      /* Carbon-Graphite (Dark) — zero navy */
+      /* Dark */
       --bg-dark: #101114;
       --surface-dark: #181A20;
       --surface-alt-dark: #20232B;
@@ -94,9 +94,9 @@
       --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
       --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
+      --radius-lg: 12px;
+      --radius-md: 9px;
+      --radius-sm: 7px;
     }
 
     :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -197,8 +197,8 @@
     body {
       margin: 0;
       font-family: var(--font-sans);
-      font-size: 1rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.48;
       text-align: start;
       background: var(--bg);
       color: var(--text);
@@ -215,69 +215,109 @@
       font-family: var(--font-mono);
     }
 
-    p {
-      text-wrap: pretty;
-    }
-
     .app-shell {
       max-inline-size: 1420px;
       margin-inline: auto;
-      padding: 1.15rem 1.25rem 2.75rem;
+      padding: 0.9rem 1.2rem 2.2rem;
     }
 
-    /* Header */
+    /* Compact Top Bar */
     header.site-header {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 1.25rem 1.45rem;
-      margin-block-end: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem 1.5rem;
-    }
-
-    .brand {
-      flex: 1 1 520px;
-    }
-
-    .byline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
-      border-radius: 999px;
-      padding: 0.25rem 0.7rem;
-      margin-block-end: 0.55rem;
-    }
-
-    .brand h1 {
-      margin: 0 0 0.35rem;
-      font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.95rem);
-      letter-spacing: -0.025em;
-    }
-
-    .brand-sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-      max-inline-size: 76ch;
-    }
-
-    .header-actions {
+      padding: 0.8rem 1.1rem;
+      margin-block-end: 0.65rem;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 0.65rem;
-      flex: 0 1 auto;
+      gap: 0.55rem;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.15rem;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .gene-jump-form {
+      display: flex;
+      flex: 1 1 320px;
+      max-inline-size: 460px;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .gene-jump-form input {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      min-block-size: 38px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .gene-jump-form button {
+      min-block-size: 38px;
+      padding: 0.35rem 0.9rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-inline-start: auto;
+      flex-wrap: wrap;
+    }
+
+    .header-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .quick-pill {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.24rem 0.62rem;
+      min-block-size: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quick-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quick-pill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .jump-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-inline-start: 0.25rem;
+    }
+
+    .jump-status.error {
+      color: var(--danger);
     }
 
     .theme-switcher {
@@ -286,19 +326,19 @@
       background: var(--surface-alt);
       border: 1px solid var(--control-border);
       border-radius: var(--radius-sm);
-      padding: 0.2rem;
-      gap: 0.2rem;
+      padding: 0.16rem;
+      gap: 0.16rem;
     }
 
     .theme-btn {
       font: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       line-height: 1.2;
-      min-block-size: 34px;
-      padding: 0.35rem 0.7rem;
+      min-block-size: 30px;
+      padding: 0.25rem 0.62rem;
       border: 0;
-      border-radius: 6px;
+      border-radius: 5px;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
@@ -311,24 +351,546 @@
       border: 1px solid var(--border);
     }
 
-    /* KPI Strip */
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 0.85rem;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.25rem;
+      scroll-snap-type: inline proximity;
+    }
+
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 0.62rem 1rem;
+      min-block-size: 42px;
+      cursor: pointer;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 2.5px solid var(--accent);
+    }
+
+    [role="tab"]:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    .table-wrapper:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    [role="tabpanel"] {
+      grid-area: 1 / 1;
+      z-index: 1;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: none;
+      pointer-events: none;
+    }
+
+    .panel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.06rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.38rem;
+      font-size: 0.94rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.87rem;
+      margin: 0 0 0.6rem;
+    }
+
+    /* Protein Header */
+    .protein-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      margin-block-end: 0.55rem;
+    }
+
+    .protein-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .protein-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .protein-panel-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .protein-panel-picker label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .protein-panel-picker select {
+      min-block-size: 36px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .live-note-bar {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.7rem;
+      margin-block-end: 0.65rem;
+    }
+
+    /* Controls & Forms */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 0.9rem;
+      align-items: flex-end;
+      margin-block-end: 0.7rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 180px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    input[type="search"],
+    input[type="text"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      padding: 0.45rem 0.7rem;
+      min-block-size: 40px;
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    textarea {
+      inline-size: 100%;
+      min-block-size: 112px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    button.btn {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.3;
+      min-block-size: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--control-border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button.btn-sm {
+      min-block-size: 34px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    button.btn-primary {
+      background: var(--accent-btn);
+      color: var(--accent-fg);
+      border-color: var(--accent-btn);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-block: 0.45rem 0.7rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.25;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+
+    .badge-path { color: var(--danger); background: var(--danger-soft); }
+    .badge-ben { color: var(--ok); background: var(--ok-soft); }
+    .badge-vus { color: var(--warn); background: var(--warn-soft); }
+    .badge-info { color: var(--accent); background: var(--accent-soft); }
+
+    /* Explorer Split: Heatmap + Variant Details */
+    .board-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+      gap: 0.95rem;
+      align-items: start;
+      margin-block-start: 0.8rem;
+    }
+
+    @media (max-width: 1020px) {
+      .board-split {
+        grid-template-columns: 1fr;
+      }
+      .header-right {
+        margin-inline-start: 0;
+      }
+    }
+
+    .toolbar-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.55rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--control-border);
+      border-radius: var(--radius-sm);
+      padding: 0.18rem;
+    }
+
+    .tsne-toolbar {
+      display: flex;
+      overflow-x: auto;
+      margin-block-end: 0.55rem;
+    }
+
+    .tsne-toolbar .segmented-group {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .seg-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.25;
+      min-block-size: 32px;
+      padding: 0.3rem 0.66rem;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--accent-btn);
+      color: var(--accent-fg);
+    }
+
+    .colorbar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-block: 0.3rem 0.5rem;
+    }
+
+    .colorbar-gradient {
+      inline-size: 180px;
+      block-size: 11px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: linear-gradient(90deg, #9F1239 0%, #E11D48 28%, #E6EAF2 84%, #0D9488 100%);
+    }
+
+    .canvas-box {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.55rem;
+      overflow-x: auto;
+    }
+
+    canvas {
+      display: block;
+      max-inline-size: 100%;
+      cursor: crosshair;
+    }
+
+    .readout-bar {
+      margin-block-start: 0.45rem;
+      padding: 0.48rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      line-height: 1.38;
+      font-family: var(--font-mono);
+      min-block-size: 2.25rem;
+    }
+
+    /* Variant Details Side Panel */
+    .signoff-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.68rem;
+    }
+
+    .signoff-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      padding-block-end: 0.55rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .signoff-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 0 0 0.15rem;
+    }
+
+    .signoff-title {
+      font-family: var(--font-mono);
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .signoff-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0.12rem 0 0;
+    }
+
+    .signoff-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+    }
+
+    .signoff-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-block-end: 0.22rem;
+    }
+
+    .signoff-value {
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .llr-gauge-track {
+      position: relative;
+      block-size: 11px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: linear-gradient(90deg, #9F1239 0%, #E11D48 35%, #E5E7EB 86%, #0D9488 100%);
+      margin-block: 0.4rem 0.3rem;
+    }
+
+    .llr-gauge-marker {
+      position: absolute;
+      inset-block-start: -4px;
+      inline-size: 6px;
+      block-size: 17px;
+      border-radius: 3px;
+      background: var(--text);
+      border: 1.5px solid var(--surface);
+      transform: translateX(-50%);
+    }
+
+    .llr-gauge-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .signoff-metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* Tab 2 Triage Summary Cards */
+    .triage-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.7rem;
+      margin-block: 0.7rem 0.9rem;
+    }
+
+    .triage-mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+    }
+
+    /* Tab 3 Single-Cell Metadata Bar & Split */
+    .sc-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .viz-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      margin-block-start: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-weight: 600;
+    }
+
+    .legend-swatch {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      flex: none;
+    }
+
+    /* Tab 4 Benchmarks */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.75rem;
-      margin-block-end: 1rem;
     }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 0.9rem 1.05rem;
-      min-block-size: 5.2rem;
+      padding: 0.85rem 1rem;
     }
 
     .kpi-label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       letter-spacing: 0.04em;
       font-weight: 700;
@@ -336,64 +898,27 @@
 
     .kpi-value {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       line-height: 1.25;
-      margin-block: 0.2rem;
+      margin-block: 0.18rem;
       font-variant-numeric: tabular-nums;
     }
 
     .kpi-sub {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.35;
-    }
-
-    /* Narrative + Paralog Leakage Reality Check Banner */
-    .science-brief {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
-      gap: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem 1.35rem;
-      margin-block-end: 1.1rem;
-    }
-
-    @media (max-width: 960px) {
-      .science-brief {
-        grid-template-columns: 1fr;
-      }
-      .header-actions {
-        align-items: flex-start;
-      }
-    }
-
-    .science-brief h2 {
-      margin: 0 0 0.45rem;
-      font-size: 1.08rem;
-    }
-
-    .science-brief p {
-      margin: 0 0 0.55rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-inline-size: 72ch;
-    }
-
-    .science-brief p:last-child {
-      margin-block-end: 0;
     }
 
     .leakage-widget {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .leakage-widget-head {
@@ -406,14 +931,14 @@
 
     .leakage-widget-title {
       font-family: var(--font-display);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
     }
 
     .leak-bar-row {
       display: flex;
       flex-direction: column;
-      gap: 0.24rem;
+      gap: 0.22rem;
     }
 
     .leak-bar-meta {
@@ -439,490 +964,11 @@
       transition: inline-size 0.35s ease;
     }
 
-    /* Accessible Tablist */
-    .tablist {
-      display: flex;
-      overflow-x: auto;
-      gap: 0.35rem;
-      border-block-end: 1px solid var(--border);
-      margin-block-end: 1rem;
-      scroll-snap-type: inline proximity;
-    }
-
-    [role="tab"] {
-      position: relative;
-      flex: none;
-      scroll-snap-align: start;
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      font-family: var(--font-display);
-      font-size: 0.96rem;
-      font-weight: 600;
-      line-height: 1.3;
-      padding: 0.75rem 1.15rem;
-      min-block-size: 48px;
-      cursor: pointer;
-    }
-
-    [role="tab"][aria-selected="true"] {
-      color: var(--accent);
-    }
-
-    [role="tab"][aria-selected="true"]::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      border-block-end: 3px solid var(--accent);
-    }
-
-    [role="tab"]:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible,
-    .table-wrapper:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .panel-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    [role="tabpanel"] {
-      grid-area: 1 / 1;
-      z-index: 1;
-    }
-
-    [role="tabpanel"][hidden] {
-      display: none;
-      pointer-events: none;
-    }
-
-    .panel-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.15rem 1.3rem;
-    }
-
-    .card h2 {
-      margin: 0 0 0.45rem;
-      font-size: 1.12rem;
-    }
-
-    .card h3 {
-      margin: 0 0 0.4rem;
-      font-size: 0.98rem;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.89rem;
-      margin: 0 0 0.75rem;
-      max-inline-size: 76ch;
-    }
-
-    /* Guided Clinical Case Spotlights */
-    .spotlight-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.65rem;
-      margin-block: 0.5rem 1rem;
-    }
-
-    .spotlight-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: start;
-      gap: 0.3rem;
-      font: inherit;
-      padding: 0.8rem 0.95rem;
-      min-block-size: 84px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--control-border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .spotlight-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .spotlight-btn[aria-pressed="true"] {
-      background: var(--accent-soft);
-      border: 2px solid var(--accent);
-    }
-
-    .spotlight-title {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .spotlight-desc {
-      font-size: 0.81rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    /* Controls & Forms */
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1rem;
-      align-items: flex-end;
-      margin-block-end: 0.8rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-      min-inline-size: 190px;
-    }
-
-    .field label {
-      font-size: 0.83rem;
-      font-weight: 600;
-    }
-
-    input[type="search"],
-    input[type="text"],
-    select,
-    textarea {
-      font: inherit;
-      font-size: max(1rem, 1em);
-      line-height: 1.4;
-      padding: 0.55rem 0.75rem;
-      min-block-size: 44px;
-      border: 1px solid var(--control-border);
-      border-radius: var(--radius-sm);
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-
-    textarea {
-      inline-size: 100%;
-      min-block-size: 124px;
-      resize: vertical;
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    button.btn {
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.3;
-      min-block-size: 44px;
-      padding: 0.55rem 1rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--control-border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    button.btn-sm {
-      min-block-size: 36px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.82rem;
-    }
-
-    button.btn-primary {
-      background: var(--accent-btn);
-      color: var(--accent-fg);
-      border-color: var(--accent-btn);
-    }
-
-    button.btn-active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block: 0.5rem 0.75rem;
-    }
-
-    /* Icon + Text Badges (never color alone) */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.25;
-      border: 1px solid currentColor;
-      white-space: nowrap;
-    }
-
-    .badge-path { color: var(--danger); background: var(--danger-soft); }
-    .badge-ben { color: var(--ok); background: var(--ok-soft); }
-    .badge-vus { color: var(--warn); background: var(--warn-soft); }
-    .badge-info { color: var(--accent); background: var(--accent-soft); }
-
-    /* Explorer Split: Heatmap + Sign-Off Board */
-    .board-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
-      gap: 1rem;
-      align-items: start;
-      margin-block-start: 0.9rem;
-    }
-
-    @media (max-width: 1040px) {
-      .board-split {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .toolbar-between {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.65rem;
-      margin-block-end: 0.55rem;
-    }
-
-    .segmented-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--control-border);
-      border-radius: var(--radius-sm);
-      padding: 0.2rem;
-    }
-
-    .seg-btn {
-      font: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      line-height: 1.25;
-      min-block-size: 34px;
-      padding: 0.35rem 0.72rem;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .seg-btn[aria-pressed="true"] {
-      background: var(--accent-btn);
-      color: var(--accent-fg);
-    }
-
-    .colorbar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-block: 0.35rem 0.55rem;
-    }
-
-    .colorbar-gradient {
-      inline-size: 190px;
-      block-size: 12px;
-      border-radius: 999px;
-      border: 1px solid var(--control-border);
-      background: linear-gradient(90deg, #9F1239 0%, #E11D48 28%, #E6EAF2 84%, #0D9488 100%);
-    }
-
-    .canvas-box {
-      position: relative;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.6rem;
-      overflow-x: auto;
-    }
-
-    canvas {
-      display: block;
-      max-inline-size: 100%;
-      cursor: crosshair;
-    }
-
-    .readout-bar {
-      margin-block-start: 0.5rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: var(--radius-sm);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.83rem;
-      line-height: 1.4;
-      font-family: var(--font-mono);
-      min-block-size: 2.5rem;
-    }
-
-    /* Molecular Genetics Board Sign-Off Card */
-    .signoff-card {
-      background: var(--surface-alt);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.78rem;
-    }
-
-    .signoff-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      padding-block-end: 0.6rem;
-      border-block-end: 1px solid var(--border);
-    }
-
-    .signoff-title {
-      font-family: var(--font-mono);
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .signoff-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin: 0.15rem 0 0;
-    }
-
-    .signoff-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.68rem 0.8rem;
-    }
-
-    .signoff-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-block-end: 0.25rem;
-    }
-
-    .signoff-value {
-      font-size: 0.88rem;
-      line-height: 1.42;
-    }
-
-    .llr-gauge-track {
-      position: relative;
-      block-size: 12px;
-      border-radius: 999px;
-      border: 1px solid var(--control-border);
-      background: linear-gradient(90deg, #9F1239 0%, #E11D48 35%, #E5E7EB 86%, #0D9488 100%);
-      margin-block: 0.45rem 0.35rem;
-    }
-
-    .llr-gauge-marker {
-      position: absolute;
-      inset-block-start: -4px;
-      inline-size: 6px;
-      block-size: 18px;
-      border-radius: 3px;
-      background: var(--text);
-      border: 1.5px solid var(--surface);
-      transform: translateX(-50%);
-    }
-
-    .llr-gauge-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .signoff-metrics-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.55rem;
-    }
-
-    /* Tab 2 Triage Summary Cards */
-    .triage-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.75rem;
-      margin-block: 0.75rem 1rem;
-    }
-
-    .triage-mini-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.8rem 0.95rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-
-    /* Tab 3 Single-Cell Split & Legends */
-    .viz-split {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 1rem;
-    }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.85rem;
-      margin-block-start: 0.55rem;
-      font-size: 0.79rem;
-      color: var(--muted);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-weight: 600;
-    }
-
-    .legend-swatch {
-      inline-size: 10px;
-      block-size: 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-      flex: none;
-    }
-
     /* Responsive Sticky Table */
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(460px, 70vh);
+      max-block-size: min(440px, 68vh);
       container-type: inline-size;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -932,14 +978,15 @@
       inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.86rem;
-      line-height: 1.38;
+      font-size: 0.85rem;
+      line-height: 1.36;
     }
 
     caption {
       text-align: start;
-      padding: 0.65rem 0.85rem;
+      padding: 0.55rem 0.8rem;
       font-weight: 600;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -950,14 +997,14 @@
       background: var(--surface-alt);
       color: var(--text);
       text-align: start;
-      padding: 0.62rem 0.75rem;
+      padding: 0.56rem 0.72rem;
       border-block-end: 1px solid var(--border);
       white-space: nowrap;
       text-wrap: balance;
     }
 
     tbody th, tbody td {
-      padding: 0.56rem 0.75rem;
+      padding: 0.5rem 0.72rem;
       border-block-end: 1px solid var(--border);
       white-space: nowrap;
     }
@@ -976,7 +1023,9 @@
     }
 
     tbody tr.clickable-row:hover td,
-    tbody tr.clickable-row:hover th {
+    tbody tr.clickable-row:hover th,
+    tbody tr.clickable-row.selected-row td,
+    tbody tr.clickable-row.selected-row th {
       background: var(--surface-alt);
     }
 
@@ -988,7 +1037,7 @@
         display: none;
       }
       tr {
-        margin-block-end: 0.9rem;
+        margin-block-end: 0.8rem;
         border: 1px solid var(--border);
         border-radius: var(--radius-sm);
         padding: 0.35rem;
@@ -1007,15 +1056,16 @@
     }
 
     footer {
-      margin-block-start: 1.75rem;
-      padding-block-start: 1rem;
+      margin-block-start: 1.5rem;
+      padding-block-start: 0.85rem;
       border-block-start: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
     }
 
     @media (forced-colors: active) {
-      .badge, .card, .signoff-card, .spotlight-btn, [role="tab"][aria-selected="true"]::after {
+      .badge, .card, .signoff-card, .quick-pill, [role="tab"][aria-selected="true"]::after {
         border-color: CanvasText;
       }
       [role="tab"][aria-selected="true"] {
@@ -1027,243 +1077,194 @@
 <body>
   <div class="app-shell">
     <header class="site-header">
-      <div class="brand">
-        <div class="byline">TRANSLATIONAL GENOMICS &amp; SINGLE-CELL STUDIO &middot; BY SAQER AL-DATHAN</div>
-        <h1>clingen-omics v2.0 &mdash; Precision Molecular Genetics Board &amp; Lupus Single-Cell Atlas</h1>
-        <p class="brand-sub">
-          Leakage-proof clinical variant triage and donor-disjoint single-cell immunology built on 100% real NCBI ClinVar, UniProt, gnomAD v4, GPU Meta ESM-2 650M, ClinGen SVI PP3/BP4 calibration, and NCBI GEO GSE96583 PBMC data.
-        </p>
-      </div>
-      <div class="header-actions">
-        <div class="theme-switcher" role="group" aria-label="Color theme mode">
-          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Light</button>
-          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
-          <button type="button" class="theme-btn" data-theme-choice="light dark" aria-pressed="true" id="theme-auto-btn">Auto</button>
+      <div class="header-top-row">
+        <h1 class="brand-title">clingen-omics</h1>
+
+        <form id="gene-jump-form" class="gene-jump-form" role="search" aria-label="Jump to gene or HGVS variant">
+          <input
+            type="search"
+            id="gene-jump-input"
+            placeholder="Gene / HGVS — e.g. TP53, MYH7, BRCA1, PAH"
+            aria-label="Gene or HGVS variant"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+          <button type="submit" class="btn btn-primary" id="gene-jump-btn">Go</button>
+        </form>
+
+        <div class="header-right">
+          <span class="badge badge-info" id="health-pill" role="status" aria-live="polite">Initializing...</span>
+          <div class="theme-switcher" role="group" aria-label="Color theme">
+            <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
         </div>
-        <div class="badge badge-info" id="health-pill" role="status" aria-live="polite">clingen-omics v2.0 &middot; Initializing...</div>
+      </div>
+
+      <div class="header-pills-row" role="group" aria-label="Quick gene jumps">
+        <button type="button" class="quick-pill" data-spotlight="tp53-r175h" aria-pressed="true">TP53 R175H</button>
+        <button type="button" class="quick-pill" data-spotlight="tp53-p72r" aria-pressed="false">TP53 P72R</button>
+        <button type="button" class="quick-pill" data-spotlight="pah-r408w" aria-pressed="false">PAH R408W</button>
+        <button type="button" class="quick-pill" data-spotlight="gjb2-full" aria-pressed="false">GJB2</button>
+        <button type="button" class="quick-pill" data-spotlight="myh7-live" aria-pressed="false">MYH7 (Live)</button>
+        <span id="jump-status" class="jump-status" role="status" aria-live="polite"></span>
       </div>
     </header>
 
-    <section class="kpi-strip" aria-label="Cohort and Benchmark Summary">
-      <article class="kpi-card">
-        <div class="kpi-label">REAL CLINVAR COHORT</div>
-        <div class="kpi-value" id="kpi-variants">&mdash;</div>
-        <div class="kpi-sub" id="kpi-genes-fam">&mdash;</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">ZERO-SHOT ESM-2 650M</div>
-        <div class="kpi-value" id="kpi-zs-auroc">&mdash;</div>
-        <div class="kpi-sub">Masked-marginal &Delta;LLR AUROC (no training labels)</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">PARALOG-DISJOINT ENSEMBLE</div>
-        <div class="kpi-value" id="kpi-disj-auroc">&mdash;</div>
-        <div class="kpi-sub" id="kpi-conformal-cov">&mdash;</div>
-      </article>
-      <article class="kpi-card">
-        <div class="kpi-label">GSE96583 LUPUS PBMC ATLAS</div>
-        <div class="kpi-value" id="kpi-sc-pb">&mdash;</div>
-        <div class="kpi-sub" id="kpi-sc-sub">&mdash;</div>
-      </article>
-    </section>
-
-    <section class="science-brief" aria-label="Methodological Rigor and Paralog Leakage Reality Check">
-      <div>
-        <h2>Why Standard Clinical Variant &amp; Single-Cell Models Overfit in Practice</h2>
-        <p>
-          <strong>Paralog leakage (+0.104 AUROC mirage):</strong> Random variant splits scatter homologous genes from the same paralog family (e.g. <em>SCN1A/SCN2A</em> or <em>TP53/TP63</em>) across train and test folds. Tabular constraint models memorize gene-level ClinVar priors via gnomAD LOEUF/pLI, inflating AUROC from <strong>0.659</strong> (honest paralog-disjoint) to <strong>0.763</strong> (leaky random split).
-        </p>
-        <p>
-          <strong>Donor pseudoreplication &amp; the benchtop fix:</strong> Random single-cell splits memorize subject-specific genetic fingerprints rather than interferon biology. This studio enforces strict <strong>paralog-disjoint</strong> and <strong>donor-disjoint</strong> firewalls, pairing zero-shot Meta <code>ESM-2 650M</code> protein physics (<strong>0.889 AUROC</strong>) with <strong>ClinGen SVI PP3/BP4</strong> likelihood ratios and <strong>Mondrian Conformal VUS abstention</strong>.
-        </p>
-      </div>
-      <aside class="leakage-widget" aria-label="Paralog Leakage Reality Check">
-        <div class="leakage-widget-head">
-          <span class="leakage-widget-title">Paralog Leakage Reality Check</span>
-          <span class="badge badge-path" id="leakage-delta-badge">&#9650; +0.104 AUROC inflation</span>
-        </div>
-        <div class="leak-bar-row">
-          <div class="leak-bar-meta">
-            <span>Random Split Tabular (Leaky)</span>
-            <span class="mono" id="leak-val-naive">0.763</span>
-          </div>
-          <div class="leak-track">
-            <div class="leak-fill" id="leak-bar-naive" style="inline-size: 76.3%; background: var(--warn-visual);"></div>
-          </div>
-        </div>
-        <div class="leak-bar-row">
-          <div class="leak-bar-meta">
-            <span>Paralog-Disjoint Tabular (Honest)</span>
-            <span class="mono" id="leak-val-disj">0.659</span>
-          </div>
-          <div class="leak-track">
-            <div class="leak-fill" id="leak-bar-disj" style="inline-size: 65.9%; background: var(--danger-visual);"></div>
-          </div>
-        </div>
-        <div class="leak-bar-row">
-          <div class="leak-bar-meta">
-            <span>Zero-Shot Meta ESM-2 650M</span>
-            <span class="mono" id="leak-val-esm">0.889</span>
-          </div>
-          <div class="leak-track">
-            <div class="leak-fill" id="leak-bar-esm" style="inline-size: 88.9%; background: var(--ok-visual);"></div>
-          </div>
-        </div>
-      </aside>
-    </section>
-
-    <nav aria-label="Studio Modules">
-      <div class="tablist" role="tablist" aria-label="Clinical Genomics Studio Modules">
-        <button type="button" role="tab" id="tab-explorer" aria-selected="true">
-          Molecular Genetics Board &amp; ESM-2 650M
-        </button>
-        <button type="button" role="tab" id="tab-vcf" aria-selected="false">
-          Live .vcf / HGVS Triage Workbench
-        </button>
-        <button type="button" role="tab" id="tab-singlecell" aria-selected="false">
-          GSE96583 Human Lupus PBMC Atlas
-        </button>
+    <nav class="nav-bar" aria-label="Workspace modules">
+      <div class="tablist" role="tablist" aria-label="clingen-omics modules">
+        <button type="button" role="tab" id="tab-explorer" aria-selected="true">Variants</button>
+        <button type="button" role="tab" id="tab-vcf" aria-selected="false">VCF Triage</button>
+        <button type="button" role="tab" id="tab-singlecell" aria-selected="false">GSE96583 PBMC</button>
+        <button type="button" role="tab" id="tab-benchmarks" aria-selected="false">Benchmarks</button>
       </div>
     </nav>
 
     <main class="panel-grid">
-      <!-- TAB 1: Molecular Genetics Board & ESM-2 650M -->
+      <!-- TAB 1: Variants -->
       <section role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" tabindex="0">
         <div class="panel-inner">
           <article class="card">
-            <h2>Guided Clinical Case Spotlights</h2>
-            <p class="muted">
-              Jump directly to curated molecular genetics board cases. Spotlights automatically load the target protein, focus the saturation matrix on the hotspot neighborhood, and populate the clinical sign-off card.
-            </p>
-            <div class="spotlight-grid" role="group" aria-label="Guided Clinical Case Spotlights">
-              <button type="button" class="spotlight-btn" data-spotlight="tp53-r175h" aria-pressed="true">
-                <span class="spotlight-title">TP53 p.Arg175His</span>
-                <span class="spotlight-desc">Li-Fraumeni Zinc-Binding Hotspot (&plusmn;35 aa zoom around codon 175)</span>
-              </button>
-              <button type="button" class="spotlight-btn" data-spotlight="tp53-p72r" aria-pressed="false">
-                <span class="spotlight-title">TP53 p.Pro72Arg</span>
-                <span class="spotlight-desc">Disordered-Region Polymorphism (immediate benign/tolerant contrast)</span>
-              </button>
-              <button type="button" class="spotlight-btn" data-spotlight="pah-r408w" aria-pressed="false">
-                <span class="spotlight-title">PAH p.Arg408Trp</span>
-                <span class="spotlight-desc">Classic Phenylketonuria Catalytic Core (codon 408)</span>
-              </button>
-              <button type="button" class="spotlight-btn" data-spotlight="gjb2-full" aria-pressed="false">
-                <span class="spotlight-title">GJB2 Connexin-26 Pore</span>
-                <span class="spotlight-desc">Full 226 aa transmembrane saturation landscape</span>
-              </button>
-            </div>
-
-            <div class="controls-row">
-              <div class="field">
-                <label for="protein-select">Target Human Gene (45-Gene Panel)</label>
+            <div class="protein-header-bar">
+              <div class="protein-title-wrap">
+                <h2 class="protein-title" id="protein-header-title">TP53 &middot; P04637 &middot; 393 aa</h2>
+                <span class="badge badge-info" id="protein-source-badge" hidden>Live UniProt + ClinVar</span>
+              </div>
+              <div class="protein-panel-picker">
+                <label for="protein-select">Panel</label>
                 <select id="protein-select" name="protein_gene"></select>
               </div>
-              <div id="protein-meta-summary" class="muted" style="margin: 0;"></div>
             </div>
 
-            <h3>UniProt Domain Architecture &amp; ClinVar Missense Pins</h3>
+            <div class="live-note-bar" id="live-gene-note" hidden></div>
+
             <div class="canvas-box" id="domain-canvas-box">
-              <canvas id="domain-lollipop-canvas" aria-label="UniProt protein domain architecture and interactive ClinVar variant pins"></canvas>
+              <canvas id="domain-lollipop-canvas" aria-label="UniProt protein domain architecture and ClinVar missense pins"></canvas>
             </div>
 
             <div class="board-split" id="heatmap-section">
               <div>
-                <div class="toolbar-between">
-                  <h3 style="margin: 0;">20 &times; L ESM-2 650M Masked-Marginal &Delta;LLR Matrix</h3>
-                  <div class="segmented-group" role="group" aria-label="Heatmap zoom mode">
-                    <button type="button" class="seg-btn" id="zoom-full-btn" aria-pressed="false">Full Protein</button>
-                    <button type="button" class="seg-btn" id="zoom-hotspot-btn" aria-pressed="true">&plusmn;35 aa Hotspot Zoom</button>
+                <div id="heatmap-wrap">
+                  <div class="toolbar-between">
+                    <h3 style="margin: 0;">ESM-2 650M &Delta;LLR</h3>
+                    <div class="segmented-group" role="group" aria-label="Heatmap zoom mode">
+                      <button type="button" class="seg-btn" id="zoom-full-btn" aria-pressed="false">Full</button>
+                      <button type="button" class="seg-btn" id="zoom-hotspot-btn" aria-pressed="true">&plusmn;35 aa</button>
+                    </div>
+                  </div>
+                  <div class="colorbar-wrap" aria-label="ESM-2 Delta-LLR Color Scale">
+                    <span>-14</span>
+                    <div class="colorbar-gradient" aria-hidden="true"></div>
+                    <span>0 / +2</span>
+                    <span id="zoom-window-label" class="mono" style="margin-inline-start: auto;"></span>
+                  </div>
+                  <div class="canvas-box" id="heatmap-canvas-box">
+                    <canvas id="esm2-heatmap" aria-label="20 by L ESM-2 saturation mutagenesis heatmap"></canvas>
+                  </div>
+                  <div id="heatmap-readout" class="readout-bar" role="status" aria-live="polite">
+                    Hover or click a cell to inspect substitution &Delta;LLR.
                   </div>
                 </div>
-                <div class="colorbar-wrap" aria-label="ESM-2 Delta-LLR Color Scale">
-                  <span>Forbidden (-14)</span>
-                  <div class="colorbar-gradient" aria-hidden="true"></div>
-                  <span>Neutral (0) &harr; Tolerated (+2)</span>
-                  <span id="zoom-window-label" class="mono" style="margin-inline-start: auto;"></span>
-                </div>
-                <div class="canvas-box" id="heatmap-canvas-box">
-                  <canvas id="esm2-heatmap" aria-label="20 by L ESM-2 saturation mutagenesis heatmap ordered by biochemical amino-acid class"></canvas>
-                </div>
-                <div id="heatmap-readout" class="readout-bar" role="status" aria-live="polite">
-                  Hover or click any residue substitution cell to inspect biochemical shift and ESM-2 &Delta;LLR.
+
+                <div id="gene-variants-wrap" hidden>
+                  <div class="toolbar-between">
+                    <h3 style="margin: 0;" id="gene-variants-heading">ClinVar Missense Variants</h3>
+                    <span class="mono muted" style="margin: 0; font-size: 0.78rem;" id="gene-variants-count"></span>
+                  </div>
+                  <div tabindex="0" role="region" aria-labelledby="gene-variants-caption" class="table-wrapper" style="max-block-size: 400px;">
+                    <table>
+                      <caption id="gene-variants-caption">ClinVar missense variants mapped to UniProt coordinates</caption>
+                      <thead>
+                        <tr>
+                          <th>HGVS-p</th>
+                          <th>ClinVar ID</th>
+                          <th>Classification</th>
+                          <th>Stars</th>
+                          <th>Domain</th>
+                          <th>Condition</th>
+                        </tr>
+                      </thead>
+                      <tbody id="gene-variants-tbody"></tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
 
-              <aside class="signoff-card" id="signoff-card" aria-label="Molecular Genetics Board Sign-Off Card">
+              <aside class="signoff-card" id="signoff-card" aria-label="Variant details">
                 <div class="signoff-head">
                   <div>
+                    <div class="signoff-kicker">Variant details</div>
                     <h3 class="signoff-title" id="so-title">TP53 p.Arg175His</h3>
-                    <p class="signoff-sub" id="so-subtitle">Codon 175 &middot; Loading domain context...</p>
+                    <p class="signoff-sub" id="so-subtitle">P04637 &middot; Codon 175 / 393</p>
                   </div>
                   <span class="badge badge-path" id="so-conformal-badge">&#9650; Likely Pathogenic</span>
                 </div>
 
                 <div class="signoff-block">
-                  <div class="signoff-label">RESIDUE CHEMISTRY SHIFT</div>
+                  <div class="signoff-label">SUBSTITUTION</div>
                   <div class="signoff-value" id="so-chemistry">&mdash;</div>
                 </div>
 
                 <div class="signoff-block">
-                  <div class="signoff-label">CLINVAR CONDITION &amp; REVIEW EVIDENCE</div>
+                  <div class="signoff-label">CLINVAR</div>
                   <div class="signoff-value" id="so-clinvar">&mdash;</div>
                 </div>
 
-                <div class="signoff-block">
-                  <div class="signoff-label">META ESM-2 650M &Delta;LLR PHYSICS GAUGE</div>
+                <div class="signoff-block" id="so-esm2-block">
+                  <div class="signoff-label">ESM-2 650M &Delta;LLR</div>
                   <div class="signoff-value" id="so-dllr-headline">&mdash;</div>
-                  <div class="llr-gauge-track" aria-hidden="true">
+                  <div class="llr-gauge-track" id="so-llr-track" aria-hidden="true">
                     <div class="llr-gauge-marker" id="so-llr-marker" style="left: 50%;"></div>
                   </div>
-                  <div class="llr-gauge-ticks">
-                    <span>-14 Forbidden</span>
+                  <div class="llr-gauge-ticks" id="so-llr-ticks">
+                    <span>-14</span>
                     <span>0</span>
-                    <span>+2 Tolerated</span>
+                    <span>+2</span>
                   </div>
-                  <div class="signoff-value muted" id="so-dllr-explain" style="margin: 0.35rem 0 0;">&mdash;</div>
                 </div>
 
                 <div class="signoff-metrics-row">
                   <div class="signoff-block">
-                    <div class="signoff-label">CLINGEN SVI CODE</div>
+                    <div class="signoff-label">CLINGEN SVI</div>
                     <div class="signoff-value" id="so-svi">&mdash;</div>
                   </div>
                   <div class="signoff-block">
-                    <div class="signoff-label">MONDRIAN CONFORMAL</div>
+                    <div class="signoff-label">CONFORMAL TIER</div>
                     <div class="signoff-value" id="so-mondrian">&mdash;</div>
                   </div>
                 </div>
 
                 <button type="button" class="btn btn-primary btn-sm" id="so-send-triage-btn">
-                  Send Variant to .vcf / HGVS Triage Workbench
+                  Send to VCF Triage
                 </button>
               </aside>
             </div>
           </article>
 
           <article class="card">
-            <h2>Real ClinVar + ESM-2 + ClinGen SVI Cohort Search</h2>
+            <h2>Cohort Variant Search</h2>
             <search>
               <form id="variant-search-form" action="/api/variants/search" method="GET" class="controls-row">
-                <div class="field" style="flex: 1 1 280px;">
-                  <label for="variant-query">Filter by Gene, HGVS-p, ClinVar VCV ID, Family, or Disease Trait</label>
-                  <input type="search" id="variant-query" name="q" placeholder="e.g. TP53, Li-Fraumeni, PAH, p.Arg175Gly, cardiomyopathy" autocorrect="off" autocapitalize="none" spellcheck="false">
+                <div class="field" style="flex: 1 1 260px;">
+                  <label for="variant-query">Gene, HGVS-p, ClinVar VCV, family, or trait</label>
+                  <input type="search" id="variant-query" name="q" placeholder="e.g. TP53, Li-Fraumeni, PAH, p.Arg175Gly" autocorrect="off" autocapitalize="none" spellcheck="false">
                 </div>
-                <div class="field" style="min-inline-size: 120px;">
-                  <label for="variant-limit">Max Rows</label>
+                <div class="field" style="min-inline-size: 110px;">
+                  <label for="variant-limit">Rows</label>
                   <select id="variant-limit" name="limit">
                     <option value="25">25</option>
                     <option value="50" selected>50</option>
                     <option value="100">100</option>
                   </select>
                 </div>
-                <button type="submit" class="btn btn-primary">Search Variants</button>
+                <button type="submit" class="btn btn-primary">Search</button>
               </form>
             </search>
             <p class="muted" id="search-status" role="status" aria-live="polite">Loading variants...</p>
             <div tabindex="0" role="region" aria-labelledby="variants-table-caption" class="table-wrapper">
               <table>
-                <caption id="variants-table-caption">Real ClinVar Missense Variants with ESM-2 650M, Mondrian Conformal &amp; ClinGen SVI Evidence</caption>
+                <caption id="variants-table-caption">ClinVar missense cohort with ESM-2 650M, Conformal, and ClinGen SVI annotations</caption>
                 <thead>
                   <tr>
                     <th>Gene</th>
@@ -1285,47 +1286,47 @@
         </div>
       </section>
 
-      <!-- TAB 2: Live .vcf / HGVS Clinical Triage Workbench -->
+      <!-- TAB 2: VCF Triage -->
       <section role="tabpanel" id="panel-vcf" aria-labelledby="tab-vcf" hidden="until-found">
         <div class="panel-inner">
           <article class="card">
-            <h2 id="vcf-form-heading">Live .vcf / HGVS-p Clinical Triage Workbench</h2>
+            <h2 id="vcf-form-heading">VCF / HGVS Triage</h2>
             <p class="muted">
-              Submit HGVS-p strings (e.g. <code>TP53 p.Arg175His</code>) or GRCh38 coordinates/VCF lines (e.g. <code>chr17:7675089 C&gt;G</code>) for offline calibrated pathogenicity probability, Mondrian Conformal VUS abstention, and ClinGen SVI PP3/BP4 scoring.
+              HGVS-p (<code>TP53 p.Arg175His</code>) or GRCh38 coordinate/VCF (<code>chr17:7675089 C&gt;G</code>), one per line.
             </p>
-            <div class="pill-row" aria-label="Sample variant presets">
-              <button type="button" class="btn preset-btn" data-sample="TP53 p.Arg175His&#10;TP53 p.Pro72Arg&#10;PAH p.Arg408Trp&#10;GJB2 p.Val37Ile">Load Classic Clinical Panel</button>
-              <button type="button" class="btn preset-btn" data-sample="TP53 p.Gly245Ser&#10;TP53 p.Arg248Trp&#10;PAH p.Phe39Leu&#10;GJB2 p.Met34Thr">Load Saturation Landscape Probes</button>
-              <button type="button" class="btn preset-btn" data-sample="chr17:7675089 C>G">Load GRCh38 Coordinate</button>
+            <div class="pill-row" aria-label="Sample presets">
+              <button type="button" class="btn btn-sm preset-btn" data-sample="TP53 p.Arg175His&#10;TP53 p.Pro72Arg&#10;PAH p.Arg408Trp&#10;GJB2 p.Val37Ile">Classic panel</button>
+              <button type="button" class="btn btn-sm preset-btn" data-sample="TP53 p.Gly245Ser&#10;TP53 p.Arg248Trp&#10;PAH p.Phe39Leu&#10;GJB2 p.Met34Thr">Landscape probes</button>
+              <button type="button" class="btn btn-sm preset-btn" data-sample="chr17:7675089 C>G">GRCh38 coord</button>
             </div>
             <form id="vcf-triage-form" action="/api/variants/triage-vcf" method="POST" aria-labelledby="vcf-form-heading">
               <div class="field">
-                <label for="vcf-input">Variant Lines (HGVS-p or GRCh38 VCF, one per line)</label>
+                <label for="vcf-input">Variants</label>
                 <textarea id="vcf-input" name="text" required autocorrect="off" autocapitalize="none" spellcheck="false">TP53 p.Arg175His
 TP53 p.Pro72Arg
 PAH p.Arg408Trp
 GJB2 p.Val37Ile</textarea>
               </div>
-              <div class="controls-row" style="margin-block-start: 0.75rem; margin-block-end: 0;">
-                <button type="submit" class="btn btn-primary" id="vcf-submit-btn">Run Clinical Triage</button>
+              <div class="controls-row" style="margin-block-start: 0.65rem; margin-block-end: 0;">
+                <button type="submit" class="btn btn-primary" id="vcf-submit-btn">Run triage</button>
                 <div id="vcf-status" class="muted" style="margin: 0;" role="status" aria-live="polite"></div>
               </div>
             </form>
 
-            <div id="vcf-cards-container" class="triage-cards-grid" aria-label="Clinical triage summary cards"></div>
+            <div id="vcf-cards-container" class="triage-cards-grid" aria-label="Triage summary cards"></div>
 
             <div tabindex="0" role="region" aria-labelledby="triage-table-caption" class="table-wrapper">
               <table>
-                <caption id="triage-table-caption">Annotated Variant Triage, Mondrian Conformal Set &amp; ClinGen SVI PP3/BP4 Results</caption>
+                <caption id="triage-table-caption">Variant triage results</caption>
                 <thead>
                   <tr>
                     <th>Gene</th>
                     <th>HGVS-p</th>
                     <th>Domain</th>
                     <th>BLOSUM62 / Grantham</th>
-                    <th>ESM-2 &Delta;LLR (Source)</th>
+                    <th>ESM-2 &Delta;LLR</th>
                     <th>Prob(Path)</th>
-                    <th>Mondrian Triage Tier</th>
+                    <th>Conformal Tier</th>
                     <th>SVI Code (LR+ / Pts)</th>
                     <th>ClinVar Match</th>
                   </tr>
@@ -1337,25 +1338,22 @@ GJB2 p.Val37Ile</textarea>
         </div>
       </section>
 
-      <!-- TAB 3: GSE96583 Human Lupus PBMC Atlas -->
+      <!-- TAB 3: GSE96583 PBMC -->
       <section role="tabpanel" id="panel-singlecell" aria-labelledby="tab-singlecell" hidden="until-found">
         <div class="panel-inner">
-          <article class="card">
-            <h2>Donor-Disjoint Pseudobulk Lupus Interferon Study (GSE96583)</h2>
-            <p class="muted" style="margin-block-end: 0;">
-              Real peripheral blood mononuclear cells from <strong>8 human lupus subjects</strong> across <strong>16 paired samples</strong> (unstimulated control vs. IFN-&beta; stimulated; 2,783 QC singlets). Cell-level random splits leak donor identity (100% donor probe accuracy); aggregating per donor-condition into pseudobulk achieves <strong>AUROC 1.0000</strong> with zero subject overlap.
-            </p>
-          </article>
+          <div class="sc-meta-bar" id="sc-meta-bar">
+            <span>8 lupus donors &middot; 16 paired Ctrl / IFN-&beta; samples &middot; 2,783 QC singlets &middot; Pseudobulk AUROC 1.000</span>
+          </div>
 
           <div class="viz-split">
             <article class="card">
-              <h2>PBMC t-SNE Embedding (2,783 QC Singlets)</h2>
-              <div class="toolbar-between">
-                <div class="segmented-group" role="group" aria-label="t-SNE coloring mode">
-                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="condition" aria-pressed="true">Control vs. IFN-&beta; Stimulated</button>
-                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="cell_type" aria-pressed="false">Immune Cell Lineage</button>
-                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="isg15_expr" aria-pressed="false">ISG15 Expression</button>
-                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="donor_id" aria-pressed="false">Donor ID</button>
+              <h2>PBMC t-SNE</h2>
+              <div class="tsne-toolbar">
+                <div class="segmented-group" role="group" aria-label="t-SNE color mode">
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="condition" aria-pressed="true">IFN-&beta; vs Ctrl</button>
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="cell_type" aria-pressed="false">Cell type</button>
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="isg15_expr" aria-pressed="false">ISG15</button>
+                  <button type="button" class="seg-btn tsne-mode-btn" data-color-mode="donor_id" aria-pressed="false">Donor</button>
                 </div>
               </div>
               <div class="canvas-box" id="tsne-canvas-box">
@@ -1366,26 +1364,89 @@ GJB2 p.Val37Ile</textarea>
             </article>
 
             <article class="card">
-              <h2>Interferon Volcano DE (IFN-&beta; Stim vs. Ctrl, BH FDR)</h2>
-              <p class="muted">Welch t-test + Benjamini-Hochberg FDR across QC singlets. Click or hover any dot to inspect fold change and CP10K counts; canonical Type-I IFN markers are directly labeled.</p>
+              <h2>Volcano DE (IFN-&beta; vs Ctrl)</h2>
+              <p class="muted">Welch t-test &middot; BH FDR &middot; hover or click any gene</p>
               <div class="canvas-box" id="volcano-canvas-box">
                 <canvas id="volcano-canvas" aria-label="Volcano differential expression plot"></canvas>
               </div>
               <div class="legend-row" aria-label="Volcano plot legend">
-                <span class="legend-item"><span class="legend-swatch" style="background: #E11D48;"></span>Type-I Interferon Hit</span>
-                <span class="legend-item"><span class="legend-swatch" style="background: #4338CA;"></span>Significant DE (FDR &lt; 1e-10)</span>
-                <span class="legend-item"><span class="legend-swatch" style="background: #6B7280;"></span>Background Gene</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: #E11D48;"></span>Type-I IFN</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: #4338CA;"></span>FDR &lt; 1e-10</span>
+                <span class="legend-item"><span class="legend-swatch" style="background: #6B7280;"></span>Background</span>
               </div>
-              <div id="volcano-readout" class="readout-bar" role="status" aria-live="polite">Click or hover a gene point (e.g. ISG15, IFIT3, MX1, RSAD2) to inspect differential expression.</div>
+              <div id="volcano-readout" class="readout-bar" role="status" aria-live="polite">Hover or click a gene (e.g. ISG15, IFIT3, MX1, RSAD2) to inspect DE metrics.</div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Benchmarks -->
+      <section role="tabpanel" id="panel-benchmarks" aria-labelledby="tab-benchmarks" hidden="until-found">
+        <div class="panel-inner">
+          <section class="kpi-strip" aria-label="Cohort and Benchmark Summary">
+            <article class="kpi-card">
+              <div class="kpi-label">CLINVAR COHORT</div>
+              <div class="kpi-value" id="kpi-variants">&mdash;</div>
+              <div class="kpi-sub" id="kpi-genes-fam">&mdash;</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">ZERO-SHOT ESM-2 650M</div>
+              <div class="kpi-value" id="kpi-zs-auroc">&mdash;</div>
+              <div class="kpi-sub">Masked-marginal &Delta;LLR AUROC</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">PARALOG-DISJOINT ENSEMBLE</div>
+              <div class="kpi-value" id="kpi-disj-auroc">&mdash;</div>
+              <div class="kpi-sub" id="kpi-conformal-cov">&mdash;</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-label">GSE96583 PBMC</div>
+              <div class="kpi-value" id="kpi-sc-pb">&mdash;</div>
+              <div class="kpi-sub" id="kpi-sc-sub">&mdash;</div>
+            </article>
+          </section>
 
           <article class="card">
-            <h2>Cross-Module Biological Leakage Audit</h2>
-            <p class="muted">Empirical comparison of naive random splits against strict Paralog-Disjoint (Module A) and Donor-Disjoint (Module B) evaluation firewalls.</p>
+            <div class="leakage-widget">
+              <div class="leakage-widget-head">
+                <span class="leakage-widget-title">Paralog-disjoint vs. random split</span>
+                <span class="badge badge-path" id="leakage-delta-badge">&#9650; +0.104 AUROC inflation</span>
+              </div>
+              <div class="leak-bar-row">
+                <div class="leak-bar-meta">
+                  <span>Random Split Tabular (Leaky)</span>
+                  <span class="mono" id="leak-val-naive">0.763</span>
+                </div>
+                <div class="leak-track">
+                  <div class="leak-fill" id="leak-bar-naive" style="inline-size: 76.3%; background: var(--warn-visual);"></div>
+                </div>
+              </div>
+              <div class="leak-bar-row">
+                <div class="leak-bar-meta">
+                  <span>Paralog-Disjoint Tabular (Honest)</span>
+                  <span class="mono" id="leak-val-disj">0.659</span>
+                </div>
+                <div class="leak-track">
+                  <div class="leak-fill" id="leak-bar-disj" style="inline-size: 65.9%; background: var(--danger-visual);"></div>
+                </div>
+              </div>
+              <div class="leak-bar-row">
+                <div class="leak-bar-meta">
+                  <span>Zero-Shot Meta ESM-2 650M</span>
+                  <span class="mono" id="leak-val-esm">0.889</span>
+                </div>
+                <div class="leak-track">
+                  <div class="leak-fill" id="leak-bar-esm" style="inline-size: 88.9%; background: var(--ok-visual);"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Split Leakage Audit</h2>
             <div tabindex="0" role="region" aria-labelledby="audit-table-caption" class="table-wrapper">
               <table>
-                <caption id="audit-table-caption">Empirical Leakage Benchmark Summary (Real ClinVar + ESM-2 650M &amp; GSE96583)</caption>
+                <caption id="audit-table-caption">Empirical split benchmarks (ClinVar + ESM-2 650M &amp; GSE96583)</caption>
                 <thead>
                   <tr>
                     <th>Benchmark Protocol</th>
@@ -1393,7 +1454,7 @@ GJB2 p.Val37Ile</textarea>
                     <th>AUROC</th>
                     <th>AUPRC</th>
                     <th>Accuracy</th>
-                    <th>Key Clinical / Biological Finding</th>
+                    <th>Finding</th>
                   </tr>
                 </thead>
                 <tbody id="audit-tbody"></tbody>
@@ -1405,7 +1466,7 @@ GJB2 p.Val37Ile</textarea>
     </main>
 
     <footer>
-      clingen-omics v2.0 &mdash; Precision Molecular Genetics Board &amp; Lupus Single-Cell Atlas, crafted by Saqer Al-Dathan. Zero synthetic data; all metrics measured on NCBI ClinVar, UniProt, gnomAD v4, Meta ESM-2 650M, and NCBI GEO GSE96583.
+      clingen-omics v2.0 &middot; NCBI ClinVar &middot; UniProt &middot; gnomAD v4 &middot; Meta ESM-2 650M &middot; GEO GSE96583
     </footer>
   </div>
 
@@ -1429,26 +1490,26 @@ GJB2 p.Val37Ile</textarea>
     ];
 
     const AA_INFO = {
-      K: { name: "Lysine", cls: "+ Charged", short: "basic" },
-      R: { name: "Arginine", cls: "+ Charged", short: "basic guanidinium" },
-      H: { name: "Histidine", cls: "+ Charged", short: "imidazole" },
-      D: { name: "Aspartate", cls: "- Charged", short: "acidic carboxylate" },
-      E: { name: "Glutamate", cls: "- Charged", short: "acidic carboxylate" },
-      S: { name: "Serine", cls: "Polar", short: "polar hydroxyl" },
-      T: { name: "Threonine", cls: "Polar", short: "polar hydroxyl" },
-      N: { name: "Asparagine", cls: "Polar", short: "polar amide" },
-      Q: { name: "Glutamine", cls: "Polar", short: "polar amide" },
-      C: { name: "Cysteine", cls: "Polar", short: "thiol" },
-      A: { name: "Alanine", cls: "Hydrophobic", short: "small aliphatic" },
-      V: { name: "Valine", cls: "Hydrophobic", short: "branched aliphatic" },
-      I: { name: "Isoleucine", cls: "Hydrophobic", short: "branched aliphatic" },
-      L: { name: "Leucine", cls: "Hydrophobic", short: "branched aliphatic" },
-      M: { name: "Methionine", cls: "Hydrophobic", short: "thioether" },
-      F: { name: "Phenylalanine", cls: "Aromatic", short: "aromatic phenyl" },
-      Y: { name: "Tyrosine", cls: "Aromatic", short: "phenolic aromatic" },
-      W: { name: "Tryptophan", cls: "Aromatic", short: "bulky indole" },
-      P: { name: "Proline", cls: "Special", short: "helix-breaking cyclic imino" },
-      G: { name: "Glycine", cls: "Special", short: "flexible achiral backbone" },
+      K: { name: "Lysine", cls: "+ Charged" },
+      R: { name: "Arginine", cls: "+ Charged" },
+      H: { name: "Histidine", cls: "+ Charged" },
+      D: { name: "Aspartate", cls: "- Charged" },
+      E: { name: "Glutamate", cls: "- Charged" },
+      S: { name: "Serine", cls: "Polar" },
+      T: { name: "Threonine", cls: "Polar" },
+      N: { name: "Asparagine", cls: "Polar" },
+      Q: { name: "Glutamine", cls: "Polar" },
+      C: { name: "Cysteine", cls: "Polar" },
+      A: { name: "Alanine", cls: "Hydrophobic" },
+      V: { name: "Valine", cls: "Hydrophobic" },
+      I: { name: "Isoleucine", cls: "Hydrophobic" },
+      L: { name: "Leucine", cls: "Hydrophobic" },
+      M: { name: "Methionine", cls: "Hydrophobic" },
+      F: { name: "Phenylalanine", cls: "Aromatic" },
+      Y: { name: "Tyrosine", cls: "Aromatic" },
+      W: { name: "Tryptophan", cls: "Aromatic" },
+      P: { name: "Proline", cls: "Special" },
+      G: { name: "Glycine", cls: "Special" },
     };
 
     const AA1_TO_3 = {
@@ -1457,6 +1518,10 @@ GJB2 p.Val37Ile</textarea>
       M: "Met", N: "Asn", P: "Pro", Q: "Gln", R: "Arg",
       S: "Ser", T: "Thr", V: "Val", W: "Trp", Y: "Tyr",
     };
+
+    const AA3_TO_1 = Object.fromEntries(
+      Object.entries(AA1_TO_3).map(([k, v]) => [v.toLowerCase(), k])
+    );
 
     const LINEAGE_COLORS = {
       CD4_T: "#4338CA",
@@ -1542,7 +1607,7 @@ GJB2 p.Val37Ile</textarea>
       if (s.includes("Benign") || s.startsWith("BP4")) {
         return { cls: "badge-ben", icon: "&#9679;" };
       }
-      if (s.includes("VUS") || s.includes("Abstain") || s.includes("Indeterminate")) {
+      if (s.includes("VUS") || s.includes("Abstain") || s.includes("Indeterminate") || s.includes("Uncertain") || s.includes("Conflicting")) {
         return { cls: "badge-vus", icon: "&#9670;" };
       }
       return { cls: "badge-info", icon: "&#9671;" };
@@ -1555,12 +1620,10 @@ GJB2 p.Val37Ile</textarea>
 
     // Theme switcher
     function syncThemeButtons() {
-      const meta = document.querySelector('meta[name="color-scheme"]').getAttribute("content") || "light dark";
-      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const autoBtn = document.getElementById("theme-auto-btn");
-      if (autoBtn) autoBtn.textContent = `Auto (${sysDark ? "Dark" : "Light"})`;
+      const darkActive = isDarkRendered();
       document.querySelectorAll(".theme-btn").forEach((btn) => {
-        btn.setAttribute("aria-pressed", btn.dataset.themeChoice === meta ? "true" : "false");
+        const isDarkBtn = btn.dataset.themeChoice === "dark";
+        btn.setAttribute("aria-pressed", (isDarkBtn === darkActive) ? "true" : "false");
       });
     }
 
@@ -1616,8 +1679,8 @@ GJB2 p.Val37Ile</textarea>
         }
       }
       tab.scrollIntoView({ block: "nearest", inline: "nearest" });
-      if (targetPanelId === "panel-singlecell") {
-        loadSingleCell();
+      if (targetPanelId === "panel-singlecell" || targetPanelId === "panel-benchmarks") {
+        loadSingleCell(targetPanelId === "panel-singlecell");
       } else if (targetPanelId === "panel-explorer" && state.protein) {
         requestAnimationFrame(() => {
           renderDomainLollipop(state.protein);
@@ -1663,7 +1726,7 @@ GJB2 p.Val37Ile</textarea>
       state.summary = summary;
 
       document.getElementById("health-pill").innerHTML =
-        `<span aria-hidden="true">&#9679;</span><span>clingen-omics v${esc(health.version)} &middot; ${health.n_variants} ClinVar &middot; ${health.n_pbmc_cells} PBMC</span>`;
+        `<span aria-hidden="true">&#9679;</span><span>${health.n_variants.toLocaleString()} ClinVar &middot; ${health.n_genes} genes &middot; ${health.n_pbmc_cells.toLocaleString()} PBMC</span>`;
 
       const ma = summary.benchmarks;
       const disj = ma.gene_family_disjoint_split;
@@ -1674,7 +1737,7 @@ GJB2 p.Val37Ile</textarea>
 
       document.getElementById("kpi-variants").textContent = `${summary.n_variants.toLocaleString()}`;
       document.getElementById("kpi-genes-fam").textContent =
-        `${summary.n_genes} human genes / ${summary.n_families} paralog families`;
+        `${summary.n_genes} genes / ${summary.n_families} paralog families`;
       document.getElementById("kpi-zs-auroc").textContent = zs.raw_auroc.toFixed(3);
       document.getElementById("kpi-disj-auroc").textContent = disj.auroc.toFixed(3);
       document.getElementById("kpi-conformal-cov").textContent =
@@ -1687,7 +1750,7 @@ GJB2 p.Val37Ile</textarea>
       document.getElementById("leak-bar-disj").style.inlineSize = `${(disjTab.auroc * 100).toFixed(1)}%`;
       document.getElementById("leak-bar-esm").style.inlineSize = `${(zs.raw_auroc * 100).toFixed(1)}%`;
       document.getElementById("leakage-delta-badge").innerHTML =
-        `<span aria-hidden="true">&#9650;</span><span>+${deltaTab.toFixed(3)} AUROC leakage mirage</span>`;
+        `<span aria-hidden="true">&#9650;</span><span>+${deltaTab.toFixed(3)} AUROC inflation</span>`;
 
       const sel = document.getElementById("protein-select");
       const landscapeSet = new Set(summary.landscape_genes || []);
@@ -1696,7 +1759,7 @@ GJB2 p.Val37Ile</textarea>
         ...summary.genes.filter((g) => !landscapeSet.has(g)),
       ];
       sel.innerHTML = orderedGenes
-        .map((g) => `<option value="${esc(g)}">${esc(g)}${landscapeSet.has(g) ? " (20\u00d7L ESM-2 Landscape)" : ""}</option>`)
+        .map((g) => `<option value="${esc(g)}">${esc(g)}${landscapeSet.has(g) ? " (20\u00d7L ESM-2)" : ""}</option>`)
         .join("");
       sel.value = landscapeSet.has("TP53") ? "TP53" : orderedGenes[0];
       sel.addEventListener("change", () => {
@@ -1720,11 +1783,14 @@ GJB2 p.Val37Ile</textarea>
       const pb = data.benchmarks.donor_disjoint_pseudobulk;
       document.getElementById("kpi-sc-pb").textContent = `AUROC ${pb.auroc.toFixed(4)}`;
       document.getElementById("kpi-sc-sub").textContent =
-        `${data.n_donors} donors (${data.n_samples} paired samples) · ${data.qc_summary.n_cells_kept} QC cells`;
+        `${data.n_donors} donors (${data.n_samples} samples) · ${data.qc_summary.n_cells_kept} QC singlets`;
+      document.getElementById("sc-meta-bar").innerHTML =
+        `<span>${data.n_donors} lupus donors &middot; ${data.n_samples} paired Ctrl / IFN-&beta; samples &middot; ${data.qc_summary.n_cells_kept.toLocaleString()} QC singlets &middot; Pseudobulk AUROC ${pb.auroc.toFixed(3)}</span>`;
+      renderAuditTable();
     }
 
     function syncSpotlightButtons() {
-      document.querySelectorAll(".spotlight-btn").forEach((btn) => {
+      document.querySelectorAll(".quick-pill").forEach((btn) => {
         btn.setAttribute("aria-pressed", btn.dataset.spotlight === state.activeSpotlight ? "true" : "false");
       });
     }
@@ -1747,11 +1813,54 @@ GJB2 p.Val37Ile</textarea>
         await loadProtein("PAH", { zoomMode: "hotspot", focusPos: 408, selectVariant: { pos: 408, alt: "W" } });
       } else if (key === "gjb2-full") {
         await loadProtein("GJB2", { zoomMode: "full", focusPos: 37, selectVariant: { pos: 37, alt: "I" } });
+      } else if (key === "myh7-live") {
+        await loadProtein("MYH7", { zoomMode: "full", focusPos: null, selectVariant: null });
       }
     }
 
-    document.querySelectorAll(".spotlight-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applySpotlight(btn.dataset.spotlight));
+    document.querySelectorAll(".quick-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateTab(document.getElementById("tab-explorer"));
+        applySpotlight(btn.dataset.spotlight);
+      });
+    });
+
+    function parseJumpQuery(raw) {
+      const text = String(raw || "").trim();
+      if (!text) return null;
+      const m3 = text.match(/^([A-Za-z0-9_-]+)\s*[:\s]\s*(?:p\.)?([A-Za-z]{3})(\d+)([A-Za-z]{3})$/);
+      if (m3) {
+        const alt = AA3_TO_1[m3[4].toLowerCase()];
+        return { gene: m3[1].toUpperCase(), pos: Number(m3[3]), alt: alt || null };
+      }
+      const m1 = text.match(/^([A-Za-z0-9_-]+)\s*[:\s]\s*(?:p\.)?([ACDEFGHIKLMNPQRSTVWY])(\d+)([ACDEFGHIKLMNPQRSTVWY])$/i);
+      if (m1) {
+        return { gene: m1[1].toUpperCase(), pos: Number(m1[3]), alt: m1[4].toUpperCase() };
+      }
+      const mg = text.match(/^([A-Za-z0-9_-]+)$/);
+      if (mg) {
+        return { gene: mg[1].toUpperCase(), pos: null, alt: null };
+      }
+      return null;
+    }
+
+    document.getElementById("gene-jump-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("gene-jump-input").value;
+      const parsed = parseJumpQuery(raw);
+      const jumpStatus = document.getElementById("jump-status");
+      if (!parsed) {
+        jumpStatus.textContent = "Enter a gene symbol (e.g. MYH7) or HGVS-p (e.g. TP53 R175H).";
+        jumpStatus.classList.add("error");
+        return;
+      }
+      state.activeSpotlight = "";
+      syncSpotlightButtons();
+      activateTab(document.getElementById("tab-explorer"));
+      const opts = parsed.pos
+        ? { zoomMode: "hotspot", focusPos: parsed.pos, selectVariant: parsed.alt ? { pos: parsed.pos, alt: parsed.alt } : null }
+        : { zoomMode: "full", focusPos: null, selectVariant: null };
+      await loadProtein(parsed.gene, opts);
     });
 
     document.getElementById("zoom-full-btn").addEventListener("click", () => {
@@ -1766,27 +1875,96 @@ GJB2 p.Val37Ile</textarea>
       if (state.protein && state.protein.has_saturation_landscape) renderHeatmap(state.protein);
     });
 
+    function renderGeneVariantsTable(p) {
+      const tbody = document.getElementById("gene-variants-tbody");
+      const countEl = document.getElementById("gene-variants-count");
+      const vars = p.clinvar_variants || [];
+      countEl.textContent = `${vars.length} variants`;
+      if (vars.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">No missense ClinVar variants returned for ${esc(p.gene_symbol)}.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = vars.map((v) => {
+        const isSel = state.selectedCell && state.selectedCell.pos === v.aa_pos && state.selectedCell.alt === v.alt_aa;
+        return `
+          <tr class="clickable-row${isSel ? " selected-row" : ""}" data-pos="${v.aa_pos}" data-alt="${esc(v.alt_aa)}">
+            <th scope="row" class="mono">${esc(v.hgvs_p)}</th>
+            <td data-label="ClinVar ID" class="mono">${esc(v.variant_id)}</td>
+            <td data-label="Classification">${renderBadgeHtml(v.clinical_significance)}</td>
+            <td data-label="Stars">${"\u2605".repeat(v.review_stars || 0)}</td>
+            <td data-label="Domain">${v.in_functional_domain ? esc(v.domain_name) : "\u2014"}</td>
+            <td data-label="Condition">${esc(v.trait_name || "\u2014")}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("gene-variants-tbody").addEventListener("click", (e) => {
+      const row = e.target.closest("tr.clickable-row");
+      if (!row || !state.protein) return;
+      const pos = Number(row.dataset.pos);
+      const alt = row.dataset.alt;
+      state.activeSpotlight = "";
+      syncSpotlightButtons();
+      state.focusPos = pos;
+      state.selectedCell = { pos, alt };
+      renderDomainLollipop(state.protein);
+      renderGeneVariantsTable(state.protein);
+      updateSignOffCard(state.protein, pos, alt);
+    });
+
     async function loadProtein(gene, opts = {}) {
-      document.getElementById("protein-select").value = gene;
-      const r = await fetch(`/api/variants/protein/${encodeURIComponent(gene)}`);
+      const jumpStatus = document.getElementById("jump-status");
+      jumpStatus.classList.remove("error");
+      jumpStatus.textContent = `Loading ${gene}...`;
+
+      const r = await fetch(`/api/variants/live-gene/${encodeURIComponent(gene)}`);
       const p = await r.json();
+      if (!r.ok) {
+        jumpStatus.textContent = p.detail || `Gene ${gene} not found or offline.`;
+        jumpStatus.classList.add("error");
+        return;
+      }
+      jumpStatus.textContent = "";
       state.protein = p;
 
+      const sel = document.getElementById("protein-select");
+      if (Array.from(sel.options).some((o) => o.value === p.gene_symbol)) {
+        sel.value = p.gene_symbol;
+      }
+
       const gc = p.gnomad_constraint || {};
-      document.getElementById("protein-meta-summary").textContent =
-        `${p.uniprot_acc} · ${p.protein_name} (${p.length} aa, ${p.gene_family}) · LOEUF=${gc.loeuf ?? "—"}, pLI=${gc.pli ?? "—"} · ${p.clinvar_variants.length} ClinVar variants`;
+      const loeufStr = gc.loeuf != null ? ` \u00b7 LOEUF ${gc.loeuf}` : "";
+      document.getElementById("protein-header-title").textContent =
+        `${p.gene_symbol} \u00b7 ${p.uniprot_acc} \u00b7 ${p.length} aa${loeufStr}`;
+
+      const isLive = p.source === "live_uniprot_clinvar";
+      const srcBadge = document.getElementById("protein-source-badge");
+      srcBadge.hidden = !isLive;
+
+      const noteEl = document.getElementById("live-gene-note");
+      if (!p.has_saturation_landscape) {
+        noteEl.hidden = false;
+        noteEl.textContent = isLive
+          ? `Live UniProt + ClinVar lookup (${p.protein_name}; ${p.clinvar_variants.length} missense variants). Full 20\u00d7L ESM-2 heatmaps are precomputed on TP53, GJB2, PAH.`
+          : `${p.protein_name} (${p.clinvar_variants.length} ClinVar variants). Full 20\u00d7L ESM-2 heatmaps are precomputed on TP53, GJB2, PAH.`;
+      } else {
+        noteEl.hidden = true;
+      }
 
       const defaultPin = p.clinvar_variants[0] || null;
-      if (opts.zoomMode) {
-        state.zoomMode = opts.zoomMode;
-      } else {
-        state.zoomMode = p.has_saturation_landscape ? "full" : "full";
-      }
+      state.zoomMode = opts.zoomMode || "full";
       syncZoomButtons();
 
       if (opts.selectVariant) {
         state.selectedCell = opts.selectVariant;
         state.focusPos = opts.focusPos ?? opts.selectVariant.pos;
+      } else if (opts.focusPos) {
+        const pinAtPos = p.clinvar_variants.find((v) => v.aa_pos === opts.focusPos);
+        state.focusPos = opts.focusPos;
+        state.selectedCell = pinAtPos
+          ? { pos: pinAtPos.aa_pos, alt: pinAtPos.alt_aa }
+          : { pos: opts.focusPos, alt: p.landscape ? p.landscape.sequence[opts.focusPos - 1] : "A" };
       } else if (defaultPin) {
         state.selectedCell = { pos: defaultPin.aa_pos, alt: defaultPin.alt_aa };
         state.focusPos = defaultPin.aa_pos;
@@ -1797,31 +1975,23 @@ GJB2 p.Val37Ile</textarea>
       }
 
       renderDomainLollipop(p);
-      const hmSec = document.getElementById("heatmap-section");
+      const hmWrap = document.getElementById("heatmap-wrap");
+      const gvWrap = document.getElementById("gene-variants-wrap");
+      const sendBtn = document.getElementById("so-send-triage-btn");
+      sendBtn.hidden = isLive;
+
       if (p.has_saturation_landscape && p.landscape) {
-        hmSec.hidden = false;
+        hmWrap.hidden = false;
+        gvWrap.hidden = true;
         renderHeatmap(p);
         updateSignOffCard(p, state.selectedCell.pos, state.selectedCell.alt);
       } else {
-        hmSec.hidden = false;
-        // For proteins without 20xL saturation matrix, still show ClinVar-pin driven Sign-Off Card and explain
-        const hmBox = document.getElementById("heatmap-canvas-box");
-        const canvas = document.getElementById("esm2-heatmap");
-        const cssW = Math.max(460, hmBox.clientWidth - 20);
-        const { ctx } = setupHiDPICanvas(canvas, cssW, 180);
-        const pal = themePalette();
-        ctx.fillStyle = pal.surfaceAlt;
-        ctx.fillRect(0, 0, cssW, 180);
-        ctx.fillStyle = pal.text;
-        ctx.font = '600 13px "Space Grotesk", sans-serif';
-        ctx.fillText(`Full 20\u00d7L saturation matrix precomputed for TP53, PAH, GJB2.`, 20, 72);
-        ctx.fillStyle = pal.muted;
-        ctx.font = '12px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`Click any ClinVar pin on the UniProt domain track above to inspect ${p.gene_symbol} variants on the Sign-Off Card.`, 20, 98);
-        document.getElementById("zoom-window-label").textContent = `${p.gene_symbol}: ClinVar Pin Mode`;
+        hmWrap.hidden = true;
+        gvWrap.hidden = false;
         state.heatmapMeta = null;
-        if (defaultPin) {
-          updateSignOffCard(p, defaultPin.aa_pos, defaultPin.alt_aa);
+        renderGeneVariantsTable(p);
+        if (state.selectedCell) {
+          updateSignOffCard(p, state.selectedCell.pos, state.selectedCell.alt);
         }
       }
     }
@@ -1830,7 +2000,7 @@ GJB2 p.Val37Ile</textarea>
       const box = document.getElementById("domain-canvas-box");
       const canvas = document.getElementById("domain-lollipop-canvas");
       const cssW = Math.max(540, box.clientWidth - 20);
-      const cssH = 164;
+      const cssH = 152;
       const { ctx } = setupHiDPICanvas(canvas, cssW, cssH);
       const pal = themePalette();
 
@@ -1841,7 +2011,7 @@ GJB2 p.Val37Ile</textarea>
 
       ctx.clearRect(0, 0, cssW, cssH);
 
-      // Legend header inside canvas
+      // Legend header
       ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = "left";
       ctx.fillStyle = pal.danger;
@@ -1849,46 +2019,49 @@ GJB2 p.Val37Ile</textarea>
       ctx.fillText("Pathogenic / LP", padL + 13, 18);
 
       ctx.fillStyle = pal.ok;
-      ctx.fillRect(padL + 125, 10, 8, 8);
-      ctx.fillText("Benign / LB", padL + 138, 18);
+      ctx.fillRect(padL + 122, 10, 8, 8);
+      ctx.fillText("Benign / LB", padL + 135, 18);
+
+      ctx.fillStyle = pal.warn;
+      ctx.fillRect(padL + 216, 10, 8, 8);
+      ctx.fillText("VUS / Conflicting", padL + 229, 18);
 
       ctx.fillStyle = pal.accent;
-      ctx.fillRect(padL + 225, 10, 12, 8);
-      ctx.fillText("UniProt Domain", padL + 242, 18);
+      ctx.fillRect(padL + 338, 10, 12, 8);
+      ctx.fillText("UniProt Domain", padL + 355, 18);
 
-      // Highlight hotspot window if zoomed
       if (state.zoomMode === "hotspot" && p.has_saturation_landscape) {
         const wStart = Math.max(1, state.focusPos - 35);
         const wEnd = Math.min(L, state.focusPos + 35);
         const x1 = xOf(wStart);
         const x2 = xOf(wEnd);
         ctx.fillStyle = pal.dark ? "rgba(129, 140, 248, 0.14)" : "rgba(67, 56, 202, 0.09)";
-        ctx.fillRect(x1, 28, Math.max(6, x2 - x1), 104);
+        ctx.fillRect(x1, 26, Math.max(6, x2 - x1), 98);
         ctx.strokeStyle = pal.accent;
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 3]);
-        ctx.strokeRect(x1, 28, Math.max(6, x2 - x1), 104);
+        ctx.strokeRect(x1, 26, Math.max(6, x2 - x1), 98);
         ctx.setLineDash([]);
       }
 
       // Backbone track
       ctx.fillStyle = pal.dark ? "rgba(166, 174, 190, 0.25)" : "rgba(113, 122, 142, 0.26)";
       ctx.beginPath();
-      ctx.roundRect(padL, 106, span, 12, 6);
+      ctx.roundRect(padL, 98, span, 12, 6);
       ctx.fill();
 
       // UniProt domains
       const domainHits = [];
-      (p.domains || []).slice(0, 18).forEach((d, i) => {
+      (p.domains || []).slice(0, 24).forEach((d, i) => {
         const x1 = xOf(d.start);
         const w = Math.max(5, xOf(d.end) - x1);
         ctx.fillStyle = i % 2 === 0 ? pal.accent : (pal.dark ? "#A78BFA" : "#6D28D9");
         ctx.globalAlpha = 0.85;
         ctx.beginPath();
-        ctx.roundRect(x1, 101, w, 22, 4);
+        ctx.roundRect(x1, 93, w, 22, 4);
         ctx.fill();
         ctx.globalAlpha = 1;
-        domainHits.push({ x1, x2: x1 + w, y1: 101, y2: 123, domain: d });
+        domainHits.push({ x1, x2: x1 + w, y1: 93, y2: 115, domain: d });
       });
 
       // ClinVar pins
@@ -1896,52 +2069,51 @@ GJB2 p.Val37Ile</textarea>
       (p.clinvar_variants || []).forEach((v) => {
         const x = xOf(v.aa_pos);
         const isPath = v.clinvar_label === 1;
-        const yPin = isPath ? 42 : 66;
-        const col = isPath ? pal.danger : pal.ok;
+        const isBen = v.clinvar_label === 0;
+        const yPin = isPath ? 38 : (isBen ? 68 : 53);
+        const col = isPath ? pal.danger : (isBen ? pal.ok : pal.warn);
         const isSelected = state.selectedCell && state.selectedCell.pos === v.aa_pos && state.selectedCell.alt === v.alt_aa;
 
         ctx.strokeStyle = col;
         ctx.lineWidth = isSelected ? 2.2 : 1.3;
-        ctx.globalAlpha = isSelected ? 1 : 0.72;
+        ctx.globalAlpha = isSelected ? 1 : 0.74;
         ctx.beginPath();
-        ctx.moveTo(x, 101);
+        ctx.moveTo(x, 93);
         ctx.lineTo(x, yPin);
         ctx.stroke();
 
         ctx.globalAlpha = 1;
         ctx.fillStyle = col;
         ctx.beginPath();
-        ctx.arc(x, yPin, isSelected ? 6.2 : 4.2, 0, Math.PI * 2);
+        ctx.arc(x, yPin, isSelected ? 6.0 : 4.1, 0, Math.PI * 2);
         ctx.fill();
 
         if (isSelected) {
           ctx.strokeStyle = pal.text;
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(x, yPin, 8.2, 0, Math.PI * 2);
+          ctx.arc(x, yPin, 8.0, 0, Math.PI * 2);
           ctx.stroke();
         }
         pinHits.push({ x, y: yPin, variant: v });
       });
 
-      // Selected focus cursor
       if (state.selectedCell) {
         const sx = xOf(state.selectedCell.pos);
         ctx.strokeStyle = pal.text;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(sx, 28);
-        ctx.lineTo(sx, 134);
+        ctx.moveTo(sx, 26);
+        ctx.lineTo(sx, 124);
         ctx.stroke();
       }
 
-      // Axis labels
       ctx.fillStyle = pal.muted;
       ctx.font = '500 11px "JetBrains Mono", monospace';
       ctx.textAlign = "left";
-      ctx.fillText("1 aa", padL, 150);
+      ctx.fillText("1 aa", padL, 140);
       ctx.textAlign = "right";
-      ctx.fillText(`${L} aa`, padL + span, 150);
+      ctx.fillText(`${L} aa`, padL + span, 140);
 
       state.domainMeta = { cssW, cssH, padL, padR, span, L, pinHits, domainHits };
     }
@@ -1971,11 +2143,11 @@ GJB2 p.Val37Ile</textarea>
         state.selectedCell = { pos: bestPin.aa_pos, alt: bestPin.alt_aa };
         renderDomainLollipop(p);
         if (p.has_saturation_landscape) renderHeatmap(p);
+        else renderGeneVariantsTable(p);
         updateSignOffCard(p, bestPin.aa_pos, bestPin.alt_aa);
         return;
       }
 
-      // Click along track centers hotspot
       if (x >= meta.padL && x <= meta.padL + meta.span && p.has_saturation_landscape) {
         const pos = Math.max(1, Math.min(meta.L, Math.round(1 + ((x - meta.padL) / meta.span) * (meta.L - 1))));
         const wt = p.landscape.sequence[pos - 1];
@@ -2033,15 +2205,15 @@ GJB2 p.Val37Ile</textarea>
       const nCols = endPos - startPos + 1;
       document.getElementById("zoom-window-label").textContent =
         state.zoomMode === "hotspot"
-          ? `Window: aa ${startPos}\u2013${endPos} (${nCols} residues)`
-          : `Full protein: aa 1\u2013${L}`;
+          ? `aa ${startPos}\u2013${endPos} (${nCols})`
+          : `aa 1\u2013${L}`;
 
       const cssW = Math.max(520, box.clientWidth - 20);
-      const cssH = 380;
+      const cssH = 368;
       const { ctx } = setupHiDPICanvas(canvas, cssW, cssH);
       const pal = themePalette();
 
-      const padL = 74, padT = 14, padB = 28, padR = 12;
+      const padL = 74, padT = 14, padB = 26, padR = 12;
       const plotW = cssW - padL - padR;
       const plotH = cssH - padT - padB;
       const cellW = plotW / nCols;
@@ -2057,7 +2229,6 @@ GJB2 p.Val37Ile</textarea>
 
       ctx.clearRect(0, 0, cssW, cssH);
 
-      // Draw matrix cells in biochemical AA order
       for (let r = 0; r < BIOCHEM_AA_ORDER.length; r++) {
         const aa = BIOCHEM_AA_ORDER[r];
         const srcRow = aaRowIndex.get(aa);
@@ -2070,7 +2241,6 @@ GJB2 p.Val37Ile</textarea>
           ctx.fillStyle = llrColor(val);
           ctx.fillRect(x, y, Math.ceil(cellW) + 0.3, Math.ceil(cellH) + 0.3);
 
-          // WT residue dot
           if (land.sequence[colIdx] === aa && cellW >= 3) {
             ctx.fillStyle = "rgba(17, 19, 24, 0.55)";
             ctx.beginPath();
@@ -2078,7 +2248,6 @@ GJB2 p.Val37Ile</textarea>
             ctx.fill();
           }
 
-          // ClinVar marker ring
           const cv = clinvarByKey.get(`${pos}:${aa}`);
           if (cv && cellW >= 4) {
             ctx.strokeStyle = cv.clinvar_label === 1 ? "#111318" : "#0F766E";
@@ -2086,7 +2255,6 @@ GJB2 p.Val37Ile</textarea>
             ctx.strokeRect(x + 1, y + 1, Math.max(2, cellW - 2), Math.max(2, cellH - 2));
           }
 
-          // Active selected cell highlight
           if (state.selectedCell && state.selectedCell.pos === pos && state.selectedCell.alt === aa) {
             ctx.strokeStyle = pal.text;
             ctx.lineWidth = 2.4;
@@ -2094,14 +2262,12 @@ GJB2 p.Val37Ile</textarea>
           }
         }
 
-        // AA letter label
         ctx.fillStyle = pal.text;
         ctx.font = '600 11px "JetBrains Mono", monospace';
         ctx.textAlign = "right";
         ctx.fillText(aa, padL - 8, y + cellH * 0.72);
       }
 
-      // Group divider lines & biochemical class labels
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = "left";
       AA_GROUPS.forEach((grp, idx) => {
@@ -2119,7 +2285,6 @@ GJB2 p.Val37Ile</textarea>
         }
       });
 
-      // X-axis residue ticks
       ctx.fillStyle = pal.muted;
       ctx.font = '500 11px "JetBrains Mono", monospace';
       ctx.textAlign = "left";
@@ -2158,9 +2323,9 @@ GJB2 p.Val37Ile</textarea>
     document.getElementById("esm2-heatmap").addEventListener("mousemove", (e) => {
       const hit = cellFromHeatmapEvent(e);
       if (!hit) return;
-      const cvStr = hit.cv ? ` · ClinVar: ${hit.cv.clinical_significance} (${hit.cv.svi_code})` : "";
+      const cvStr = hit.cv ? ` \u00b7 ${hit.cv.clinical_significance} (${hit.cv.svi_code})` : "";
       document.getElementById("heatmap-readout").textContent =
-        `${hit.meta.gene} p.${AA1_TO_3[hit.wt] || hit.wt}${hit.pos}${AA1_TO_3[hit.alt] || hit.alt} (${hit.wt}${hit.pos}${hit.alt}) | ESM-2 \u0394LLR=${hit.dllr.toFixed(3)} | SiteEntropy=${hit.ent.toFixed(2)} bits${cvStr}`;
+        `${hit.meta.gene} p.${AA1_TO_3[hit.wt] || hit.wt}${hit.pos}${AA1_TO_3[hit.alt] || hit.alt} | \u0394LLR=${hit.dllr.toFixed(3)} | H=${hit.ent.toFixed(2)} bits${cvStr}`;
     });
 
     document.getElementById("esm2-heatmap").addEventListener("click", (e) => {
@@ -2176,28 +2341,20 @@ GJB2 p.Val37Ile</textarea>
     });
 
     function describeChemistryShift(wt, alt, pos, domainText) {
-      const wInfo = AA_INFO[wt] || { name: wt, cls: "Residue", short: "" };
-      const aInfo = AA_INFO[alt] || { name: alt, cls: "Residue", short: "" };
+      const wInfo = AA_INFO[wt] || { name: wt, cls: "Residue" };
+      const aInfo = AA_INFO[alt] || { name: alt, cls: "Residue" };
       if (wt === alt) {
-        return `Wild-type ${wInfo.cls} ${wInfo.name} (${wt}) retained at codon ${pos} (${domainText}).`;
+        return `WT ${wInfo.name} (${wt}, ${wInfo.cls}) \u00b7 ${domainText}`;
       }
-      return `${wInfo.cls} ${wInfo.name} (${wt}) \u2192 ${aInfo.cls} ${aInfo.name} (${alt}) at codon ${pos} in ${domainText}.`;
-    }
-
-    function explainDeltaLlr(dllr, ent) {
-      if (dllr <= -5.0) {
-        return `Strongly depleted (\u0394LLR ${dllr.toFixed(2)}) at a constrained site (${ent.toFixed(2)} bits): ESM-2 650M flags this substitution as evolutionarily forbidden.`;
-      }
-      if (dllr <= -2.5) {
-        return `Moderate evolutionary penalty (\u0394LLR ${dllr.toFixed(2)}, site entropy ${ent.toFixed(2)} bits): context-dependent effect requiring ClinGen SVI calibration.`;
-      }
-      return `Tolerated substitution (\u0394LLR ${dllr.toFixed(2)}, site entropy ${ent.toFixed(2)} bits): consistent with evolutionary plasticity at this residue.`;
+      return `${wInfo.name} (${wt}, ${wInfo.cls}) \u2192 ${aInfo.name} (${alt}, ${aInfo.cls}) \u00b7 ${domainText}`;
     }
 
     async function updateSignOffCard(p, pos, alt) {
       const seqId = ++state.signoffSeq;
       const land = p.landscape;
-      const wt = land ? land.sequence[pos - 1] : ((p.clinvar_variants.find((v) => v.aa_pos === pos) || {}).ref_aa || "X");
+      const wt = land
+        ? land.sequence[pos - 1]
+        : (p.sequence && p.sequence[pos - 1]) || ((p.clinvar_variants.find((v) => v.aa_pos === pos) || {}).ref_aa || "X");
       const hgvsP = `p.${AA1_TO_3[wt] || wt}${pos}${AA1_TO_3[alt] || alt}`;
 
       const domainObj = (p.domains || []).find((d) => pos >= d.start && pos <= d.end);
@@ -2205,49 +2362,71 @@ GJB2 p.Val37Ile</textarea>
       const codonPins = (p.clinvar_variants || []).filter((v) => v.aa_pos === pos);
       const domainLabel = (pinMatch && pinMatch.domain_name && pinMatch.domain_name !== "None")
         ? pinMatch.domain_name
-        : (domainObj ? domainObj.description : "outside annotated functional domain");
+        : (domainObj ? domainObj.description : "outside annotated domain");
 
       document.getElementById("so-title").textContent = `${p.gene_symbol} ${hgvsP}`;
-      document.getElementById("so-subtitle").textContent = `${p.uniprot_acc} · Codon ${pos} of ${p.length} · ${p.gene_family}`;
+      document.getElementById("so-subtitle").textContent = `${p.uniprot_acc} \u00b7 Codon ${pos} / ${p.length} \u00b7 ${p.gene_family}`;
       document.getElementById("so-chemistry").textContent = describeChemistryShift(wt, alt, pos, domainLabel);
 
-      let dllr = pinMatch ? Number(pinMatch.esm2_delta_llr) : 0;
-      let ent = pinMatch ? Number(pinMatch.esm2_site_entropy) : 0;
+      let dllr = (pinMatch && pinMatch.esm2_delta_llr != null) ? Number(pinMatch.esm2_delta_llr) : null;
+      let ent = (pinMatch && pinMatch.esm2_site_entropy != null) ? Number(pinMatch.esm2_site_entropy) : null;
       if (land) {
         const rIdx = land.amino_acids.indexOf(alt);
         if (rIdx >= 0) dllr = land.delta_llr[rIdx][pos - 1];
         ent = land.site_entropy[pos - 1];
       }
 
-      const gaugePct = Math.max(0, Math.min(100, ((Math.max(-14, Math.min(2, dllr)) + 14) / 16) * 100));
-      document.getElementById("so-llr-marker").style.left = `${gaugePct.toFixed(1)}%`;
-      document.getElementById("so-dllr-headline").innerHTML =
-        `<span class="mono"><strong>\u0394LLR = ${dllr.toFixed(3)}</strong></span> &middot; Site Entropy <span class="mono">${ent.toFixed(2)} bits</span>`;
-      document.getElementById("so-dllr-explain").textContent = explainDeltaLlr(dllr, ent);
+      const trackEl = document.getElementById("so-llr-track");
+      const ticksEl = document.getElementById("so-llr-ticks");
+      if (dllr != null && ent != null) {
+        trackEl.hidden = false;
+        ticksEl.hidden = false;
+        const gaugePct = Math.max(0, Math.min(100, ((Math.max(-14, Math.min(2, dllr)) + 14) / 16) * 100));
+        document.getElementById("so-llr-marker").style.left = `${gaugePct.toFixed(1)}%`;
+        document.getElementById("so-dllr-headline").innerHTML =
+          `<span class="mono"><strong>\u0394LLR ${dllr.toFixed(3)}</strong></span> &middot; H=${ent.toFixed(2)} bits`;
+      } else {
+        trackEl.hidden = true;
+        ticksEl.hidden = true;
+        document.getElementById("so-dllr-headline").textContent =
+          "Not precomputed (precomputed on TP53, GJB2, PAH)";
+      }
 
       if (pinMatch) {
-        const stars = "\u2605".repeat(pinMatch.review_stars) + "\u2606".repeat(Math.max(0, 4 - pinMatch.review_stars));
-        const trait = pinMatch.trait_name || "ClinVar condition reported";
+        const stars = "\u2605".repeat(pinMatch.review_stars || 0) + "\u2606".repeat(Math.max(0, 4 - (pinMatch.review_stars || 0)));
+        const trait = pinMatch.trait_name || "Not specified";
         document.getElementById("so-clinvar").innerHTML =
-          `${renderBadgeHtml(pinMatch.clinical_significance)} <span class="mono">${esc(pinMatch.variant_id)}</span> (${stars})<br><strong>Condition:</strong> ${esc(trait)}`;
+          `${renderBadgeHtml(pinMatch.clinical_significance)} <span class="mono">${esc(pinMatch.variant_id)}</span> (${stars})<br>${esc(trait)}`;
         document.getElementById("so-conformal-badge").outerHTML =
           renderBadgeHtml(pinMatch.triage_tier).replace('class="badge ', 'id="so-conformal-badge" class="badge ');
-        document.getElementById("so-svi").innerHTML =
-          `${renderBadgeHtml(pinMatch.svi_code)}<div class="mono" style="margin-top:0.28rem;font-size:0.78rem;">Local LR+ = ${Number(pinMatch.local_lr_plus).toFixed(2)}</div>`;
-        document.getElementById("so-mondrian").innerHTML =
-          `<strong>${esc(pinMatch.triage_tier)}</strong><div class="mono" style="margin-top:0.2rem;font-size:0.78rem;">P(Path) = ${Number(pinMatch.prob_pathogenic).toFixed(3)}</div>`;
+        const lrLine = pinMatch.local_lr_plus != null
+          ? `<div class="mono" style="margin-top:0.25rem;font-size:0.77rem;">LR+ = ${Number(pinMatch.local_lr_plus).toFixed(2)}</div>`
+          : "";
+        document.getElementById("so-svi").innerHTML = `${renderBadgeHtml(pinMatch.svi_code)}${lrLine}`;
+        const probLine = pinMatch.prob_pathogenic != null
+          ? `<div class="mono" style="margin-top:0.2rem;font-size:0.77rem;">P(Path) = ${Number(pinMatch.prob_pathogenic).toFixed(3)}</div>`
+          : "";
+        document.getElementById("so-mondrian").innerHTML = `<strong>${esc(pinMatch.triage_tier)}</strong>${probLine}`;
         return;
       }
 
-      // Not directly in the 1,840 ClinVar subset (e.g. TP53 R175H, P72R, PAH R408W): query /api/variants/triage-vcf
+      if (p.source === "live_uniprot_clinvar") {
+        document.getElementById("so-clinvar").textContent = "Select a ClinVar pin above or in the table.";
+        document.getElementById("so-conformal-badge").outerHTML =
+          renderBadgeHtml("Info", "Live UniProt").replace('class="badge ', 'id="so-conformal-badge" class="badge ');
+        document.getElementById("so-svi").textContent = "\u2014";
+        document.getElementById("so-mondrian").textContent = "\u2014";
+        return;
+      }
+
       let clinvarContextHtml = "";
       if (codonPins.length > 0) {
         const refPin = codonPins[0];
-        const stars = "\u2605".repeat(refPin.review_stars);
-        clinvarContextHtml = `ESM-2 Saturation Probe &middot; Same-codon ClinVar ref: <span class="mono">${esc(refPin.hgvs_p)}</span> (${esc(refPin.clinical_significance)} ${stars})<br><strong>Trait:</strong> ${esc(refPin.trait_name || "Reported")}`;
+        const stars = "\u2605".repeat(refPin.review_stars || 0);
+        clinvarContextHtml = `Same-codon ref: <span class="mono">${esc(refPin.hgvs_p)}</span> (${esc(refPin.clinical_significance)} ${stars})<br>${esc(refPin.trait_name || "")}`;
       } else {
         const topTrait = (p.clinvar_variants.find((v) => v.trait_name) || {}).trait_name;
-        clinvarContextHtml = `ESM-2 650M Saturation Probe (novel to 1,840-variant ClinVar split)${topTrait ? `<br><strong>Gene ClinVar Trait:</strong> ${esc(topTrait)}` : ""}`;
+        clinvarContextHtml = `Not in ClinVar subset${topTrait ? ` &middot; ${esc(topTrait)}` : ""}`;
       }
       document.getElementById("so-clinvar").innerHTML = clinvarContextHtml;
 
@@ -2273,28 +2452,28 @@ GJB2 p.Val37Ile</textarea>
       if (triageRes) {
         const badgeEl = document.getElementById("so-conformal-badge");
         badgeEl.outerHTML = renderBadgeHtml(triageRes.triage_tier).replace('class="badge ', 'id="so-conformal-badge" class="badge ');
-        const ptsStr = `${triageRes.acmg_points >= 0 ? "+" : ""}${triageRes.acmg_points} ACMG pts`;
+        const ptsStr = `${triageRes.acmg_points >= 0 ? "+" : ""}${triageRes.acmg_points} pts`;
         document.getElementById("so-svi").innerHTML =
-          `${renderBadgeHtml(triageRes.svi_code)}<div class="mono" style="margin-top:0.28rem;font-size:0.78rem;">LR+ = ${Number(triageRes.local_lr_plus).toFixed(2)} (${ptsStr})</div>`;
+          `${renderBadgeHtml(triageRes.svi_code)}<div class="mono" style="margin-top:0.25rem;font-size:0.77rem;">LR+ = ${Number(triageRes.local_lr_plus).toFixed(2)} (${ptsStr})</div>`;
         const cset = (triageRes.conformal_set || []).join(", ");
         document.getElementById("so-mondrian").innerHTML =
-          `<strong>${esc(triageRes.triage_tier)}</strong><div class="mono" style="margin-top:0.2rem;font-size:0.78rem;">Set: {${esc(cset)}} &middot; P=${Number(triageRes.prob_pathogenic).toFixed(3)}</div>`;
+          `<strong>${esc(triageRes.triage_tier)}</strong><div class="mono" style="margin-top:0.2rem;font-size:0.77rem;">{${esc(cset)}} &middot; P=${Number(triageRes.prob_pathogenic).toFixed(3)}</div>`;
         if (triageRes.clinvar_match && triageRes.clinvar_match.trait_name) {
           const stars = "\u2605".repeat(triageRes.clinvar_match.review_stars || 0);
           document.getElementById("so-clinvar").innerHTML =
-            `${renderBadgeHtml(triageRes.clinvar_match.clinical_significance)} <span class="mono">${esc(triageRes.clinvar_match.variant_id)}</span> (${stars})<br><strong>Condition:</strong> ${esc(triageRes.clinvar_match.trait_name)}`;
+            `${renderBadgeHtml(triageRes.clinvar_match.clinical_significance)} <span class="mono">${esc(triageRes.clinvar_match.variant_id)}</span> (${stars})<br>${esc(triageRes.clinvar_match.trait_name)}`;
         }
       } else {
         document.getElementById("so-conformal-badge").outerHTML =
           renderBadgeHtml("Wild-Type").replace('class="badge ', 'id="so-conformal-badge" class="badge ');
-        document.getElementById("so-svi").textContent = "Synonymous / WT reference";
-        document.getElementById("so-mondrian").textContent = "Reference residue (select a non-WT substitution)";
+        document.getElementById("so-svi").textContent = "WT reference";
+        document.getElementById("so-mondrian").textContent = "Reference residue";
       }
     }
 
     document.getElementById("so-send-triage-btn").addEventListener("click", () => {
       const p = state.protein;
-      if (!p || !state.selectedCell) return;
+      if (!p || !state.selectedCell || p.source === "live_uniprot_clinvar") return;
       const pos = state.selectedCell.pos;
       const alt = state.selectedCell.alt;
       const wt = p.landscape ? p.landscape.sequence[pos - 1] : ((p.clinvar_variants.find((v) => v.aa_pos === pos) || {}).ref_aa || "R");
@@ -2309,7 +2488,7 @@ GJB2 p.Val37Ile</textarea>
       const r = await fetch(`/api/variants/search?q=${encodeURIComponent(q)}&limit=${limit}`);
       const data = await r.json();
       document.getElementById("search-status").textContent =
-        `Showing ${data.returned} of ${data.total_matches} matching real ClinVar variants (click any row to inspect on the Board).`;
+        `${data.returned} of ${data.total_matches} matching variants`;
       const tbody = document.getElementById("variants-tbody");
       tbody.innerHTML = data.variants.map((v) => `
         <tr class="clickable-row" data-gene="${esc(v.gene_symbol)}" data-pos="${v.aa_pos}" data-hgvs="${esc(v.hgvs_p)}">
@@ -2340,6 +2519,7 @@ GJB2 p.Val37Ile</textarea>
           state.selectedCell = { pos: pin.aa_pos, alt: pin.alt_aa };
           renderDomainLollipop(state.protein);
           if (state.protein.has_saturation_landscape) renderHeatmap(state.protein);
+          else renderGeneVariantsTable(state.protein);
           updateSignOffCard(state.protein, pin.aa_pos, pin.alt_aa);
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2354,7 +2534,7 @@ GJB2 p.Val37Ile</textarea>
       );
     });
 
-    // Tab 2: Live VCF / HGVS Triage
+    // Tab 2: VCF Triage
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.getElementById("vcf-input").value = btn.dataset.sample;
@@ -2367,7 +2547,7 @@ GJB2 p.Val37Ile</textarea>
       const status = document.getElementById("vcf-status");
       const text = document.getElementById("vcf-input").value;
       btn.disabled = true;
-      status.textContent = "Scoring variants offline with ESM-2 650M + Biophysics + Mondrian Conformal + ClinGen SVI...";
+      status.textContent = "Scoring...";
       try {
         const resp = await fetch("/api/variants/triage-vcf", {
           method: "POST",
@@ -2379,7 +2559,7 @@ GJB2 p.Val37Ile</textarea>
           status.textContent = `Error: ${data.detail || "Invalid submission"}`;
           return;
         }
-        status.textContent = `Scored ${data.count} variant(s) offline via calibrated ClinGen SVI & Mondrian Conformal pipeline.`;
+        status.textContent = `${data.count} variant(s) scored`;
 
         document.getElementById("vcf-cards-container").innerHTML = data.results.map((r) => `
           <article class="triage-mini-card">
@@ -2388,10 +2568,10 @@ GJB2 p.Val37Ile</textarea>
               ${renderBadgeHtml(r.triage_tier)}
             </div>
             <div class="muted" style="margin:0;font-size:0.8rem;">
-              ${r.in_functional_domain ? esc(r.domain_name) : "Outside annotated domain"}
+              ${r.in_functional_domain ? esc(r.domain_name) : "Outside domain"}
             </div>
-            <div class="mono" style="font-size:0.79rem;">
-              \u0394LLR ${Number(r.esm2_delta_llr).toFixed(2)} &middot; Prob ${Number(r.prob_pathogenic).toFixed(3)} &middot; LR+ ${r.local_lr_plus}
+            <div class="mono" style="font-size:0.78rem;">
+              \u0394LLR ${Number(r.esm2_delta_llr).toFixed(2)} &middot; P=${Number(r.prob_pathogenic).toFixed(3)} &middot; LR+ ${r.local_lr_plus}
             </div>
             <div>${renderBadgeHtml(r.svi_code, `${r.svi_code} (${r.acmg_points >= 0 ? "+" : ""}${r.acmg_points} pts)`)}</div>
           </article>
@@ -2399,17 +2579,17 @@ GJB2 p.Val37Ile</textarea>
 
         document.getElementById("vcf-tbody").innerHTML = data.results.map((r) => {
           const cv = r.clinvar_match
-            ? `${esc(r.clinvar_match.clinical_significance)} (${"\u2605".repeat(r.clinvar_match.review_stars)}${r.clinvar_match.trait_name ? " · " + esc(r.clinvar_match.trait_name) : ""})`
-            : "Saturation Probe / Novel";
+            ? `${esc(r.clinvar_match.clinical_significance)} (${"\u2605".repeat(r.clinvar_match.review_stars)}${r.clinvar_match.trait_name ? " \u00b7 " + esc(r.clinvar_match.trait_name) : ""})`
+            : "Novel / Probe";
           return `
             <tr>
               <th scope="row">${esc(r.gene_symbol)}</th>
               <td data-label="HGVS-p" class="mono">${esc(r.hgvs_p)}</td>
               <td data-label="Domain">${r.in_functional_domain ? esc(r.domain_name) : "Outside domain"}</td>
               <td data-label="BLOSUM62 / Grantham" class="mono">${r.blosum62} / ${r.grantham}</td>
-              <td data-label="ESM-2 \u0394LLR" class="mono">${Number(r.esm2_delta_llr).toFixed(3)} (${esc(r.esm2_source)})</td>
+              <td data-label="ESM-2 \u0394LLR" class="mono">${Number(r.esm2_delta_llr).toFixed(3)}</td>
               <td data-label="Prob(Path)" class="mono">${Number(r.prob_pathogenic).toFixed(4)}</td>
-              <td data-label="Mondrian Tier">${renderBadgeHtml(r.triage_tier)}</td>
+              <td data-label="Conformal Tier">${renderBadgeHtml(r.triage_tier)}</td>
               <td data-label="SVI Code">${renderBadgeHtml(r.svi_code, `${r.svi_code} (LR+=${r.local_lr_plus}, ${r.acmg_points >= 0 ? "+" : ""}${r.acmg_points} pts)`)}</td>
               <td data-label="ClinVar Match">${cv}</td>
             </tr>
@@ -2425,14 +2605,18 @@ GJB2 p.Val37Ile</textarea>
       submitVcfForm();
     });
 
-    // Tab 3: GSE96583 Human Lupus PBMC Atlas
-    async function loadSingleCell() {
+    // Tab 3 & 4: GSE96583 PBMC + Benchmarks
+    async function loadSingleCell(drawPlots = true) {
       if (!state.scData) await loadSingleCellSummaryForKPI();
-      if (!state.scRendered) {
+      if (drawPlots && !state.scRendered) {
         renderTsne();
         renderVolcano();
-        renderAuditTable();
         state.scRendered = true;
+      } else if (drawPlots) {
+        requestAnimationFrame(() => {
+          renderTsne();
+          renderVolcano();
+        });
       }
     }
 
@@ -2497,14 +2681,13 @@ GJB2 p.Val37Ile</textarea>
 
       ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = pal.muted;
-      ctx.fillText(`t-SNE (${pts.length} QC singlets · 8 human donors)`, 12, 16);
+      ctx.fillText(`t-SNE (${pts.length.toLocaleString()} singlets)`, 12, 16);
 
-      // Update Legend
       const legendEl = document.getElementById("tsne-legend");
       if (colorBy === "condition") {
         legendEl.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:${pal.ok};"></span>Control (Unstimulated)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:${pal.danger};"></span>IFN-&beta; Stimulated</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:${pal.ok};"></span>Control</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:${pal.danger};"></span>IFN-&beta; Stim</span>
         `;
       } else if (colorBy === "cell_type") {
         legendEl.innerHTML = Object.entries(LINEAGE_COLORS)
@@ -2516,9 +2699,9 @@ GJB2 p.Val37Ile</textarea>
           .join("");
       } else {
         legendEl.innerHTML = `
-          <span class="legend-item">ISG15 log CP10K: 0.0</span>
-          <span style="display:inline-block;inline-size:110px;block-size:10px;border-radius:999px;background:linear-gradient(90deg, rgb(70,115,205), rgb(235,29,72));vertical-align:middle;"></span>
-          <span class="legend-item">5.5+ (IFN-induced)</span>
+          <span class="legend-item">ISG15: 0.0</span>
+          <span style="display:inline-block;inline-size:100px;block-size:10px;border-radius:999px;background:linear-gradient(90deg, rgb(70,115,205), rgb(235,29,72));vertical-align:middle;"></span>
+          <span class="legend-item">5.5+ log CP10K</span>
         `;
       }
 
@@ -2541,7 +2724,7 @@ GJB2 p.Val37Ile</textarea>
       }
       if (best) {
         document.getElementById("tsne-readout").textContent =
-          `Cell ${best.cell_id} | Donor ${best.donor_id} | ${best.condition === "stim" ? "IFN-\u03b2 Stimulated" : "Control"} | ${best.cell_type} | ISG15=${best.isg15_expr ?? 0} log CP10K`;
+          `${best.cell_id} | ${best.donor_id} | ${best.condition === "stim" ? "IFN-\u03b2" : "Ctrl"} | ${best.cell_type} | ISG15=${best.isg15_expr ?? 0}`;
       }
     });
 
@@ -2561,11 +2744,10 @@ GJB2 p.Val37Ile</textarea>
         if (g.log2_fc < minX) minX = g.log2_fc;
         if (g.log2_fc > maxX) maxX = g.log2_fc;
       }
-      const padL = 46, padR = 24, padT = 26, padB = 38;
+      const padL = 46, padR = 26, padT = 28, padB = 38;
       const xOf = (v) => padL + ((v - minX) / Math.max(1e-6, maxX - minX)) * (cssW - padL - padR);
       const yOf = (v) => cssH - padB - (v / maxY) * (cssH - padT - padB);
 
-      // Threshold lines
       ctx.strokeStyle = pal.border;
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
@@ -2577,7 +2759,6 @@ GJB2 p.Val37Ile</textarea>
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Axes
       ctx.strokeStyle = pal.muted;
       ctx.beginPath();
       ctx.moveTo(padL, padT);
@@ -2616,39 +2797,72 @@ GJB2 p.Val37Ile</textarea>
         }
       }
 
-      // Direct non-overlapping labels for canonical IFN markers
+      // Direct non-overlapping labels with radial/vertical separation (keeps IFI6 & IFIT3 distinct)
       ctx.font = '700 11px "JetBrains Mono", monospace';
       ctx.textAlign = "left";
-      toLabel.sort((a, b) => a.py - b.py);
+      const preferredOrder = new Map([
+        ["IFI6", [[-1, -1], [-1, 1], [1, -1]]],
+        ["IFIT3", [[1, 1], [1, -1], [-1, 1]]],
+      ]);
+      toLabel.sort((a, b) => a.py - b.py || a.px - b.px);
+
       for (const item of toLabel) {
-        const w = ctx.measureText(item.gene).width + 6;
-        const h = 14;
-        const offsets = [
-          [7, -4], [-w - 6, -4], [7, 13], [-w - 6, 13], [7, -18], [-w - 6, -18], [10, 26],
+        const w = ctx.measureText(item.gene).width + 8;
+        const h = 15;
+        const dirs = preferredOrder.get(item.gene) || [
+          [1, -1], [-1, -1], [1, 1], [-1, 1], [0, -1], [0, 1],
         ];
-        let lx = item.px + 7;
-        let ly = item.py + 3;
-        for (const [dx, dy] of offsets) {
-          const candX = Math.max(padL + 2, Math.min(cssW - padR - w, item.px + dx));
-          const candY = Math.max(padT + 12, Math.min(cssH - padB - 4, item.py + dy));
-          const box = { x1: candX - 2, y1: candY - h + 2, x2: candX + w, y2: candY + 3 };
-          const overlaps = placedBoxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
-          if (!overlaps) {
-            lx = candX;
-            ly = candY;
-            placedBoxes.push(box);
+        const radii = [12, 24, 38, 54, 72];
+        const candidates = [];
+        for (const rad of radii) {
+          for (const [sx, sy] of dirs) {
+            const dx = sx < 0 ? -(w + rad * 0.65) : (sx > 0 ? rad * 0.7 : -w * 0.5);
+            const dy = sy * rad * 0.75;
+            candidates.push([dx, dy]);
+          }
+          candidates.push([14, -rad], [-w - 14, -rad], [14, rad], [-w - 14, rad]);
+        }
+
+        let bestCand = null;
+        let bestOverlapScore = Infinity;
+        for (const [dx, dy] of candidates) {
+          const candX = Math.max(padL + 3, Math.min(cssW - padR - w, item.px + dx));
+          const candY = Math.max(padT + 13, Math.min(cssH - padB - 5, item.py + dy));
+          const boxRect = { x1: candX - 3, y1: candY - h + 1, x2: candX + w + 1, y2: candY + 4 };
+          let overlapArea = 0;
+          for (const b of placedBoxes) {
+            const ox = Math.max(0, Math.min(boxRect.x2, b.x2) - Math.max(boxRect.x1, b.x1));
+            const oy = Math.max(0, Math.min(boxRect.y2, b.y2) - Math.max(boxRect.y1, b.y1));
+            overlapArea += ox * oy;
+          }
+          // Penalize covering priority dots too closely
+          for (const other of toLabel) {
+            if (other !== item && other.px >= boxRect.x1 && other.px <= boxRect.x2 && other.py >= boxRect.y1 && other.py <= boxRect.y2) {
+              overlapArea += 200;
+            }
+          }
+          if (overlapArea === 0) {
+            bestCand = { lx: candX, ly: candY, boxRect };
             break;
           }
+          if (overlapArea < bestOverlapScore) {
+            bestOverlapScore = overlapArea;
+            bestCand = { lx: candX, ly: candY, boxRect };
+          }
         }
+
+        const { lx, ly, boxRect } = bestCand;
+        placedBoxes.push(boxRect);
+
         ctx.strokeStyle = pal.muted;
         ctx.lineWidth = 0.9;
         ctx.beginPath();
         ctx.moveTo(item.px, item.py);
-        ctx.lineTo(lx, ly - 3);
+        ctx.lineTo(lx + (lx < item.px ? w - 4 : 0), ly - 4);
         ctx.stroke();
 
         ctx.fillStyle = pal.surface;
-        ctx.fillRect(lx - 2, ly - 10, w - 2, 13);
+        ctx.fillRect(lx - 2, ly - 11, w - 2, 13);
         ctx.fillStyle = pal.text;
         ctx.fillText(item.gene, lx, ly);
       }
@@ -2656,7 +2870,7 @@ GJB2 p.Val37Ile</textarea>
       ctx.fillStyle = pal.muted;
       ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = "center";
-      ctx.fillText("log2 Fold Change (IFN-\u03b2 Stim / Ctrl)", (padL + cssW - padR) / 2, cssH - 10);
+      ctx.fillText("log2 Fold Change (IFN-\u03b2 / Ctrl)", (padL + cssW - padR) / 2, cssH - 10);
       ctx.textAlign = "left";
       ctx.fillText("-log10 FDR", 8, 16);
 
@@ -2669,7 +2883,7 @@ GJB2 p.Val37Ile</textarea>
 
     function updateVolcanoReadout(g) {
       document.getElementById("volcano-readout").textContent =
-        `${g.gene} | log2FC=${Number(g.log2_fc).toFixed(2)} | -log10(FDR)=${Number(g.neg_log10_fdr).toFixed(1)} | Ctrl=${Number(g.mean_ctrl_cp10k).toFixed(2)} -> Stim=${Number(g.mean_stim_cp10k).toFixed(2)} CP10K | ${g.is_interferon ? "Canonical Type-I IFN Marker" : "DE Gene"}`;
+        `${g.gene} | log2FC=${Number(g.log2_fc).toFixed(2)} | -log10(FDR)=${Number(g.neg_log10_fdr).toFixed(1)} | Ctrl=${Number(g.mean_ctrl_cp10k).toFixed(2)} \u2192 Stim=${Number(g.mean_stim_cp10k).toFixed(2)} CP10K`;
     }
 
     function handleVolcanoPointer(e, isClick) {
@@ -2699,16 +2913,17 @@ GJB2 p.Val37Ile</textarea>
     document.getElementById("volcano-canvas").addEventListener("click", (e) => handleVolcanoPointer(e, true));
 
     function renderAuditTable() {
+      if (!state.summary || !state.scData) return;
       const ma = state.summary.benchmarks;
       const mb = state.scData.benchmarks;
       const rows = [
-        ["Naive Random Split (Tabular + gnomAD)", "Module A (ClinVar)", ma.naive_random_tabular_constraint.auroc, ma.naive_random_tabular_constraint.auprc, ma.naive_random_tabular_constraint.accuracy, "Memorizes gene-level ClinVar prior via LOEUF/pLI"],
-        ["Paralog-Disjoint Split (Tabular + gnomAD)", "Module A (ClinVar)", ma.paralog_disjoint_tabular_constraint.auroc, ma.paralog_disjoint_tabular_constraint.auprc, ma.paralog_disjoint_tabular_constraint.accuracy, `Leakage drop: -${ma.leakage_inflation.tabular_constraint_auroc_delta.toFixed(4)} AUROC`],
-        ["Zero-Shot Meta ESM-2 650M \u0394LLR", "Module A (ClinVar)", ma.zero_shot_esm2_650m.raw_auroc, ma.zero_shot_esm2_650m.raw_auprc, ma.zero_shot_esm2_650m.accuracy, "Pure masked-marginal PLM without training labels"],
+        ["Naive Random Split (Tabular + gnomAD)", "Module A (ClinVar)", ma.naive_random_tabular_constraint.auroc, ma.naive_random_tabular_constraint.auprc, ma.naive_random_tabular_constraint.accuracy, "Memorizes gene-level prior via LOEUF/pLI"],
+        ["Paralog-Disjoint Split (Tabular + gnomAD)", "Module A (ClinVar)", ma.paralog_disjoint_tabular_constraint.auroc, ma.paralog_disjoint_tabular_constraint.auprc, ma.paralog_disjoint_tabular_constraint.accuracy, `Drop: -${ma.leakage_inflation.tabular_constraint_auroc_delta.toFixed(4)} AUROC`],
+        ["Zero-Shot Meta ESM-2 650M \u0394LLR", "Module A (ClinVar)", ma.zero_shot_esm2_650m.raw_auroc, ma.zero_shot_esm2_650m.raw_auprc, ma.zero_shot_esm2_650m.accuracy, "Masked-marginal PLM without training labels"],
         ["Paralog-Disjoint ESM-2 + Domain + Biophysics", "Module A (ClinVar)", ma.gene_family_disjoint_split.auroc, ma.gene_family_disjoint_split.auprc, ma.gene_family_disjoint_split.accuracy, `PathCov ${(ma.gene_family_disjoint_split.conformal.pathogenic_coverage * 100).toFixed(1)}% | ECE=${ma.gene_family_disjoint_split.ece.toFixed(4)}`],
         ["Naive Cell Split (Global HVGs)", "Module B (GSE96583)", mb.naive_cell_split_leaky.cell_level_auroc, "\u2014", mb.naive_cell_split_leaky.cell_level_accuracy, `Donor probe acc ${(mb.batch_confounding.donor_identifiability_acc * 100).toFixed(1)}%`],
-        ["Donor-Disjoint Cell Split (Fold-Isolated HVGs)", "Module B (GSE96583)", mb.donor_disjoint_cell_level.cell_level_auroc, "\u2014", mb.donor_disjoint_cell_level.cell_level_accuracy, "Zero cross-condition donor leakage"],
-        ["Donor-Disjoint Pseudobulk (L1/L2 + HistGBDT)", "Module B (GSE96583)", mb.donor_disjoint_pseudobulk.auroc, mb.donor_disjoint_pseudobulk.auprc, mb.donor_disjoint_pseudobulk.accuracy, `Top markers: ${mb.top_disease_markers.slice(0, 4).map((m) => m.gene).join(", ")}`],
+        ["Donor-Disjoint Cell Split (Fold HVGs)", "Module B (GSE96583)", mb.donor_disjoint_cell_level.cell_level_auroc, "\u2014", mb.donor_disjoint_cell_level.cell_level_accuracy, "Zero cross-condition donor leakage"],
+        ["Donor-Disjoint Pseudobulk (L1/L2 + HistGBDT)", "Module B (GSE96583)", mb.donor_disjoint_pseudobulk.auroc, mb.donor_disjoint_pseudobulk.auprc, mb.donor_disjoint_pseudobulk.accuracy, `Top: ${mb.top_disease_markers.slice(0, 4).map((m) => m.gene).join(", ")}`],
       ];
 
       document.getElementById("audit-tbody").innerHTML = rows.map(([proto, dom, auc, prc, acc, note]) => `
@@ -2718,7 +2933,7 @@ GJB2 p.Val37Ile</textarea>
           <td data-label="AUROC" class="mono">${typeof auc === "number" ? auc.toFixed(4) : auc}</td>
           <td data-label="AUPRC" class="mono">${typeof prc === "number" ? prc.toFixed(4) : prc}</td>
           <td data-label="Accuracy" class="mono">${typeof acc === "number" ? acc.toFixed(4) : acc}</td>
-          <td data-label="Key Finding">${esc(note)}</td>
+          <td data-label="Finding">${esc(note)}</td>
         </tr>
       `).join("");
     }

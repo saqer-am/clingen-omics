@@ -30,6 +30,7 @@ from clingen_omics.variants.features import (
     blosum62_score,
     grantham_distance,
 )
+from clingen_omics.variants.live_lookup import clear_live_gene_cache, fetch_live_gene_panel
 from clingen_omics.variants.models import CalibratedVariantClassifier
 from clingen_omics.variants.vcf_annotator import ClinicalVariantAnnotator, parse_variant_line
 
@@ -60,4 +61,6 @@ __all__ = [
     "blosum62_score",
     "grantham_distance",
     "load_missense_cohort",
+    "fetch_live_gene_panel",
+    "clear_live_gene_cache",
 ]
