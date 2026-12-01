@@ -1,11 +1,18 @@
-# clingen-omics
+# clingen-omics v2.0
 
-**Leakage-Proof Clinical Variant Pathogenicity Triage & Donor-Disjoint Single-Cell Omics Benchmark Suite**
+**Leakage-Proof Clinical Variant Pathogenicity Triage (Meta `ESM-2 650M` + ClinGen SVI `PP3/BP4` + Mondrian Conformal) & Real Human `GSE96583` PBMC Single-Cell Studio**
 
-`clingen-omics` demonstrates and enforces **biological split firewalls** across two high-stakes clinical genomics domains where naive random cross-validation systematically inflates accuracy:
+`clingen-omics` enforces **biological split firewalls** and **clinical calibration guarantees** across 100% real human clinical genomics datasets—demonstrating how naive random cross-validation systematically inflates accuracy and how protein language models + fold-isolated single-cell pseudobulk generalize across unseen gene families and human donors:
 
-1. **Module A — Clinical Missense Variant Triage (`ClinVar` / `gnomAD`)**: Enforces gene- and paralog-family-disjoint cross-validation (`GeneFamilyStratifiedSplitter`) paired with a calibrated `HistGradientBoosting` + `MLP` ensemble and a **class-conditional Mondrian Split Conformal Predictor** for ACMG-aligned Variant of Uncertain Significance (VUS) abstention.
-2. **Module B — Multi-Donor Single-Cell PBMC Disease Classification**: Enforces donor-disjoint splitting (`DonorStratifiedGroupSplitter`), strictly fold-isolated `log1p(CP10K)` normalization and binned-dispersion HVG selection (`select_hvgs_train_only`), and `(donor_id, cell_type)` pseudobulk aggregation to prevent donor fingerprinting.
+1. **Module A — Real ClinVar + UniProt + gnomAD v4 + Meta `ESM-2 650M` Variant Triage (`n = 1,840`, `45` genes, `15` paralog families)**:
+   - Harvests sequence-verified germline missense variants from **NCBI ClinVar** paired with reviewed **UniProt** sequences/functional domains and **gnomAD v4** gene constraints (`LOEUF`, `pLI`, `mis_z`).
+   - Scores every variant (plus full `20×L` saturation mutagenesis landscapes for `TP53`, `GJB2`, and `PAH`) using **Meta `ESM-2 650M` (`facebook/esm2_t33_650M_UR50D`)** exact masked-marginal $\Delta\text{LLR}$ with sliding `1,022`-aa centered windows.
+   - Calibrates out-of-fold probabilities to **ClinGen SVI `PP3/BP4` local Positive Likelihood Ratios** (Pejaver et al., *AJHG* 2022) and **Mondrian Split Conformal VUS prediction sets** (`alpha_path=0.05`, `alpha_benign=0.08`).
+2. **Module B — Real Human Multi-Donor Lupus PBMC scRNA-seq (`NCBI GEO: GSE96583`, `2,800` cells, `8` donors, `16` paired samples, `1,100` genes)**:
+   - Enforces strict **Donor-Disjoint `GroupKFold`** holding out entire human subjects (`donor_id`) across `ctrl` and `IFN-β stim` conditions—zero cross-condition donor leakage.
+   - Runs strictly fold-isolated `log1p(CP10K)` normalization, binned-dispersion HVG selection (`select_hvgs_train_only`), `(sample_id, cell_type)` pseudobulk aggregation, and **Benjamini-Hochberg FDR Volcano differential expression** recovering canonical lupus/interferon markers (`ISG15`, `IFIT3`, `IFIT1`, `IFI6`, `RSAD2`, `MX1`, `OAS1`, `CXCL10`).
+3. **Interactive Clinical Genomics Studio (`FastAPI` + Responsive Web UI) & `.vcf` / HGVS Workbench**:
+   - Interactive `20×L` AlphaMissense-style `ESM-2 650M` saturation mutagenesis heatmap, UniProt domain lollipop explorer, live `.vcf` / HGVS-p clinical triage, and real `GSE96583` t-SNE + Volcano DE dashboard.
 
 ---
 
@@ -13,84 +20,91 @@
 
 ```mermaid
 flowchart LR
-    subgraph A["Module A: Missense Variant Triage (1,200 Variants, 60 Genes, 20 Paralog Families)"]
-        A1["ClinVar + gnomAD Cohort"] --> A2["GeneFamilyStratifiedSplitter\n& LeakageError Firewall"]
-        A2 --> A3["Biophysics Engine\n(BLOSUM62, Grantham, KD, phyloP, AF)"]
-        A3 --> A4["Calibrated HistGBDT + MLP\n(OOF Sigmoid / Isotonic)"]
+    subgraph A["Module A: Real ClinVar + ESM-2 650M (1,840 Variants, 45 Genes, 15 Paralog Families)"]
+        A1["ClinVar + UniProt + gnomAD v4"] --> A2["ESM-2 650M Masked-Marginal\nDelta-LLR + Site Entropy"]
+        A2 --> A3["GeneFamilyStratifiedSplitter\n& LeakageError Firewall"]
+        A3 --> A4["Calibrated HistGBDT + MLP + L2\n& ClinGen SVI LR+ (PP3/BP4)"]
         A4 --> A5["Mondrian Split Conformal\n(alpha_path=0.05, alpha_benign=0.08)"]
-        A5 --> A6["Likely Pathogenic / Likely Benign\n/ Abstain VUS / OOD Flag"]
     end
 
-    subgraph B["Module B: Multi-Donor PBMC scRNA-seq (2,400 Cells, 24 Donors, 600 Genes)"]
-        B1["Raw UMI Matrix + Obs"] --> B2["QC Filtering\n(min_genes, min_counts, pct_mt <= 12%)"]
-        B2 --> B3["DonorStratifiedGroupSplitter\n& Batch Confounding Probe"]
-        B3 --> B4["Train-Only log(CP10K)\n& Binned HVG Selection (Top 150)"]
-        B4 --> B5["(Donor, Cell-Type) Pseudobulk\nL1/L2 Logistic + HistGBDT"]
-        B5 --> B6["Donor Disease Probability\n& Interferon Marker Ranking"]
+    subgraph B["Module B: Real GSE96583 PBMC (2,800 Cells, 8 Donors, 16 Paired Samples)"]
+        B1["GSE96583 Sparse CSR + t-SNE"] --> B2["QC Filtering (2,783 Kept)\n& DonorStratifiedGroupSplitter"]
+        B2 --> B3["Train-Only log(CP10K)\n& Binned HVG Selection (Top 150)"]
+        B3 --> B4["(Sample, Cell-Type) Pseudobulk\n& BH-FDR Volcano DE"]
     end
+
+    A5 --> C["FastAPI Studio + Live .vcf / HGVS Triage"]
+    B4 --> C
 ```
 
 ---
 
-## Empirical Leakage Quantification Study
+## Empirical Leakage & Calibration Study (100% Real Data)
 
-All numbers below are measured directly on the deterministic reference cohorts via `scripts/run_leakage_benchmark.py` (`benchmarks/leakage_study_results.json`).
+All numbers below are measured directly on the real reference cohorts via `scripts/run_leakage_benchmark.py` (`benchmarks/leakage_study_results.json`).
 
 ![Biological Leakage Quantification](benchmarks/leakage_inflation.svg)
 
-### Module A: ClinVar / gnomAD Missense Variants (`n = 1,200`, `60` genes, `20` paralog families)
+### Module A: Real ClinVar Missense Variants (`n = 1,840`, `45` genes, `15` paralog families)
 
-| Evaluation Protocol | AUROC | AUPRC | Accuracy | Brier | ECE | Pathogenic Cov. | Benign Cov. | VUS Abstain | Singleton Acc. |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Naive Random Split** *(gene leakage)* | `0.8981` | `0.9143` | `0.8008` | `0.1320` | `0.0465` | `95.7%` | `94.3%` | `37.3%` | `92.2%` |
-| **Gene-Family-Disjoint Split** *(full features)* | `0.8664` | `0.8904` | `0.7658` | `0.1504` | `0.0465` | `93.9%` | `90.9%` | `38.9%` | `87.7%` |
-| **Gene-Family-Disjoint** *(biophysics only)* | `0.8738` | `0.8914` | `0.7750` | `0.1457` | `0.0396` | `95.2%` | `91.4%` | `39.7%` | `89.2%` |
-| **Measured Leakage Inflation** *(Naive − Disjoint)* | **`+0.0316`** | **`+0.0239`** | **`+0.0350`** | `-0.0184` | `0.0000` | — | — | — | — |
+| Evaluation Protocol | AUROC | AUPRC | Accuracy | ECE | Pathogenic Cov. | Benign Cov. | Singleton Acc. | PP3 / BP4 Assigned |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Naive Random Split** *(Tabular + gnomAD)* | `0.7627` | `0.7991` | `0.7082` | `0.0310` | `95.1%` | `91.9%` | `83.1%` | `33.5% / 21.9%` |
+| **Paralog-Disjoint Split** *(Tabular + gnomAD)* | `0.6592` | `0.7125` | `0.6380` | `0.0351` | `95.5%` | `90.7%` | `75.9%` | `21.0% / 7.0%` |
+| **Zero-Shot Meta `ESM-2 650M` $\Delta\text{LLR}$** | **`0.8891`** | **`0.9094`** | `0.8375` | `0.0382` | `95.3%` | `91.8%` | `90.6%` | `47.9% / 40.6%` |
+| **Naive Random Split** *(`ESM-2` + Constraint)* | `0.9144` | `0.9361` | `0.8538` | `0.0213` | `94.5%` | `91.9%` | `91.3%` | `49.2% / 38.6%` |
+| **Paralog-Disjoint** *(`ESM-2` + Domain + Biophys)* | **`0.8819`** | **`0.8916`** | `0.8359` | `0.0383` | **`94.8%`** | **`92.2%`** | **`89.8%`** | **`49.5% / 39.1%`** |
+| **Paralog-Disjoint** *(`ESM-2` + Constraint)* | `0.8877` | `0.9012` | `0.8435` | `0.0286` | `95.5%` | `92.6%` | `90.8%` | `51.1% / 37.6%` |
 
-> **Key Finding:** On naive random variant splits, tree/neural models memorize gene-specific ClinVar submission priors via `(gene_loeuf, gene_pli)` coordinates (`+0.0316` AUROC inflation). Blocking gene and paralog overlap via `GeneFamilyStratifiedSplitter` forces true biophysical generalization—and ablating the leaky gene-constraint block improves out-of-family AUROC (`0.8738`) and calibration (`ECE = 0.0396`) while hitting `95.2%` Pathogenic coverage.
+> **Key Finding:** Tabular + gnomAD gene constraint alone suffers a **`+0.1035` AUROC leakage drop** (`0.7627` → `0.6592`) when evaluated on unseen paralog families. In contrast, masked-marginal **Meta `ESM-2 650M`** transfers zero-shot across unseen gene families at **`0.8891` AUROC**, and the calibrated Paralog-Disjoint ensemble achieves **`94.8%` Pathogenic coverage**, **`92.2%` Benign coverage**, **`89.8%` singleton accuracy**, and **`92.2%` empirical pathogenic PPV** in `PP3_Moderate` (`n = 783`).
 
-![Conformal Calibration & Mondrian VUS Triage](benchmarks/conformal_calibration.svg)
+![Conformal Calibration & ClinGen SVI Evidence](benchmarks/conformal_calibration.svg)
 
-### Module B: Multi-Donor PBMC scRNA-seq (`n = 24` donors, `2,216 / 2,400` QC-passed cells, `150` HVGs)
+### Module B: Real Human `GSE96583` PBMC scRNA-seq (`8` donors, `16` paired samples, `2,783 / 2,800` QC cells, `1,100` genes)
 
-| Evaluation Protocol | Cell AUROC | Cell Acc. | Donor AUROC | Donor AUPRC | Donor Acc. | Biological Signal |
-| --- | :---: | :---: | :---: | :---: | :---: | --- |
-| **Donor Identity Linear Probe** *(confounding check)* | — | — | — | — | `99.01%` donor ID | `13.05x` donor-to-disease $R^2$ ratio |
-| **Naive Cell-Level Split** *(leaky global HVGs)* | `0.9310` | `0.8488` | `1.0000` | — | — | Memorizes donor batch fingerprints |
-| **Donor-Disjoint Cell-Level Split** *(fold-isolated HVGs)* | `0.8342` | `0.7459` | `0.8889` | — | — | **`-0.0968` AUROC** once donor cheating is blocked |
-| **Donor-Disjoint Pseudobulk** *(cell-type stratified)* | — | — | **`0.9514`** | **`0.9456`** | **`0.8333`** | Top markers: `RSAD2`, `CXCL10`, `IFI6`, `GBP1`, `OAS1` |
-
-> **Key Finding:** Because donor batch variance exceeds disease variance by `13.05x` (`99.01%` linear probe donor identifiability), a naive cell-level split achieves `0.9310` cell-level AUROC by fingerprinting donors. Blocking donor leakage drops cell-level AUROC by `-0.0968` (`0.8342`), whereas cell-type-stratified pseudobulk aggregation over fold-isolated HVGs recovers `0.9514` donor AUROC driven by canonical monocyte/CD4 T-cell interferon markers (`RSAD2`, `CXCL10`, `IFI6`, `GBP1`, `OAS1`).
+| Evaluation Protocol | Cell AUROC | Cell Acc. | Donor-Sample AUROC | Donor-Sample AUPRC | Biological Signal |
+| --- | :---: | :---: | :---: | :---: | --- |
+| **Donor Identity Linear Probe** *(8-class)* | — | `29.14%` (`2.3×` chance) | — | — | `mean_donor_r2 = 0.0174` vs `mean_disease_r2 = 0.0529` |
+| **Naive Cell-Level Split** *(leaky global HVGs)* | `0.9954` | `0.9741` | `1.0000` | — | Mixes cells from same human donors across folds |
+| **Donor-Disjoint Cell Split** *(fold-isolated HVGs)* | `0.9961` | `0.9763` | `1.0000` | — | Zero cross-condition donor leakage (`ctrl` + `stim` held out together) |
+| **Donor-Disjoint Pseudobulk** *(cell-type stratified)* | — | — | **`1.0000`** | **`1.0000`** | Top DE / markers: `ISG15` (`log2FC=+5.39`), `IFIT3`, `IFIT1`, `IFI6`, `RSAD2`, `MX1`, `OAS1` |
 
 ---
 
-## Installation & CLI Usage
+## Installation, Studio UI & CLI Usage
 
 ```bash
-# Editable install with dev/test dependencies
-pip install -e ".[dev]"
+# Core + FastAPI Clinical Studio UI + dev tests
+pip install -e ".[dev,studio]"
 
-# Optional AnnData / Scanpy bridge
-pip install -e ".[anndata]"
+# Optional GPU ESM-2 scoring / AnnData export
+pip install -e ".[esm2,anndata]"
 ```
 
-Run the three CLI workflows:
+Launch the interactive **Clinical Genomics Studio** at `http://127.0.0.1:8000`:
 
 ```bash
-# Module A: Missense variant leakage & Mondrian conformal VUS benchmark
+clingen serve --host 127.0.0.1 --port 8000
+```
+
+Run the CLI benchmarks & leakage audit:
+
+```bash
+# Module A: Real ClinVar + ESM-2 650M + ClinGen SVI + Mondrian benchmark
 clingen variant-bench
 
-# Module B: Multi-donor PBMC donor-disjoint pseudobulk benchmark
+# Module B: Real GSE96583 PBMC donor-disjoint pseudobulk benchmark
 clingen sc-bench
 
 # Full leakage audit + export JSON & SVG plots
 clingen audit-leakage --output-dir benchmarks
 ```
 
-Regenerate deterministic cohorts or benchmark artifacts from scratch:
+Regenerate cohorts from live APIs (`UniProt`, `gnomAD`, `ClinVar`, `NCBI GEO GSE96583`) and GPU `ESM-2 650M`:
 
 ```bash
-python scripts/build_reference_cohorts.py
+python scripts/fetch_real_clinvar_esm2.py
+python scripts/fetch_real_gse96583.py
 python scripts/run_leakage_benchmark.py
 ```
 
@@ -102,13 +116,7 @@ python scripts/run_leakage_benchmark.py
 pytest -q
 ```
 
-The test suite verifies:
-- `LeakageError` enforcement for shared gene symbols, paralog families, and patient donors.
-- **Zero-HVG-leakage invariance**: adversarially mutating held-out donor counts alters `select_hvgs_train_only` by `0` genes (while altering the leaky global baseline).
-- Finite-sample Mondrian conformal conditional coverage guarantees across gene-family-disjoint folds.
-- End-to-end CLI and JSON/SVG benchmark generation.
-
----
+All `47` tests run completely offline without requiring GPU at runtime, verifying split firewalls (`LeakageError`), fold-isolated HVG invariance, `ESM-2 650M` windowing & saturation landscapes, ClinGen SVI `PP3/BP4` likelihood ratio calibration, `.vcf`/HGVS parsing & triage, `GSE96583` Volcano DE, and FastAPI Studio endpoints.
 
 ## License
 

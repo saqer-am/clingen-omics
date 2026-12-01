@@ -1,340 +1,947 @@
 {
   "module_a_variants": {
-    "n_variants": 1200,
-    "n_genes": 60,
-    "n_families": 20,
-    "pathogenic_prevalence": 0.5433333333333333,
-    "naive_random_split": {
-      "auroc": 0.8980649097666922,
-      "auprc": 0.9143494008856163,
-      "brier": 0.13202731205899265,
-      "ece": 0.046547128934144484,
-      "accuracy": 0.8008333333333333,
+    "n_variants": 1840,
+    "n_genes": 45,
+    "n_families": 15,
+    "pathogenic_prevalence": 0.5896739130434783,
+    "naive_random_tabular_constraint": {
+      "auroc": 0.7626734214300974,
+      "auprc": 0.799129073918998,
+      "brier": 0.1925448788219305,
+      "ece": 0.030974501575783332,
+      "accuracy": 0.7081521739130435,
       "conformal": {
-        "n_samples": 1200,
-        "overall_coverage": 0.9508333333333333,
-        "pathogenic_coverage": 0.9570552147239264,
-        "benign_coverage": 0.9434306569343066,
-        "likely_pathogenic_rate": 0.36333333333333334,
-        "likely_benign_rate": 0.2633333333333333,
-        "vus_abstain_rate": 0.37333333333333335,
+        "n_samples": 1840,
+        "overall_coverage": 0.9380434782608695,
+        "pathogenic_coverage": 0.9511520737327189,
+        "benign_coverage": 0.919205298013245,
+        "likely_pathogenic_rate": 0.2233695652173913,
+        "likely_benign_rate": 0.1423913043478261,
+        "vus_abstain_rate": 0.6342391304347826,
         "empty_ood_rate": 0.0,
-        "singleton_accuracy": 0.9215425531914894
+        "singleton_accuracy": 0.8306092124814265
+      },
+      "clinvar_svi": {
+        "n_variants": 1840,
+        "pp3_assigned_rate": 0.3353,
+        "bp4_assigned_rate": 0.219,
+        "indeterminate_rate": 0.4457,
+        "tiers": {
+          "PP3_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          },
+          "PP3_Moderate": {
+            "count": 41,
+            "fraction": 0.0223,
+            "empirical_pathogenic_rate": 0.7805,
+            "mean_lr_plus": 4.506,
+            "vus_rate_in_tier": 0.0
+          },
+          "PP3_Supporting": {
+            "count": 576,
+            "fraction": 0.313,
+            "empirical_pathogenic_rate": 0.8229,
+            "mean_lr_plus": 3.007,
+            "vus_rate_in_tier": 0.3576
+          },
+          "Indeterminate": {
+            "count": 820,
+            "fraction": 0.4457,
+            "empirical_pathogenic_rate": 0.5805,
+            "mean_lr_plus": 1.016,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Supporting": {
+            "count": 318,
+            "fraction": 0.1728,
+            "empirical_pathogenic_rate": 0.2862,
+            "mean_lr_plus": 0.363,
+            "vus_rate_in_tier": 0.4434
+          },
+          "BP4_Moderate": {
+            "count": 85,
+            "fraction": 0.0462,
+            "empirical_pathogenic_rate": 0.1412,
+            "mean_lr_plus": 0.192,
+            "vus_rate_in_tier": 0.0
+          },
+          "BP4_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          }
+        }
       },
       "calibration_bins": [
         {
           "bin_low": 0.0,
           "bin_high": 0.125,
-          "count": 250,
-          "mean_pred": 0.055002244685935855,
-          "empirical_pos": 0.052
+          "count": 2,
+          "mean_pred": 0.11347636796340871,
+          "empirical_pos": 0.0
         },
         {
           "bin_low": 0.125,
           "bin_high": 0.25,
-          "count": 122,
-          "mean_pred": 0.17719336209101477,
-          "empirical_pos": 0.2540983606557377
+          "count": 127,
+          "mean_pred": 0.19991991141776577,
+          "empirical_pos": 0.18110236220472442
         },
         {
           "bin_low": 0.25,
           "bin_high": 0.375,
-          "count": 92,
-          "mean_pred": 0.3184224777937859,
-          "empirical_pos": 0.41304347826086957
+          "count": 255,
+          "mean_pred": 0.32032174708124966,
+          "empirical_pos": 0.2823529411764706
         },
         {
           "bin_low": 0.375,
           "bin_high": 0.5,
-          "count": 73,
-          "mean_pred": 0.4364689208182946,
-          "empirical_pos": 0.4383561643835616
+          "count": 318,
+          "mean_pred": 0.4374658159658348,
+          "empirical_pos": 0.46226415094339623
         },
         {
           "bin_low": 0.5,
           "bin_high": 0.625,
-          "count": 74,
-          "mean_pred": 0.5574843884653273,
-          "empirical_pos": 0.5
+          "count": 254,
+          "mean_pred": 0.5576818617489961,
+          "empirical_pos": 0.5708661417322834
         },
         {
           "bin_low": 0.625,
           "bin_high": 0.75,
-          "count": 94,
-          "mean_pred": 0.6951696023490699,
-          "empirical_pos": 0.5638297872340425
+          "count": 275,
+          "mean_pred": 0.6925661285112645,
+          "empirical_pos": 0.7272727272727273
         },
         {
           "bin_low": 0.75,
           "bin_high": 0.875,
-          "count": 131,
-          "mean_pred": 0.8163750850411172,
-          "empirical_pos": 0.7404580152671756
+          "count": 443,
+          "mean_pred": 0.8118357813647702,
+          "empirical_pos": 0.7990970654627539
         },
         {
           "bin_low": 0.875,
           "bin_high": 1.0,
-          "count": 364,
-          "mean_pred": 0.9472514200699623,
-          "empirical_pos": 0.9642857142857143
+          "count": 166,
+          "mean_pred": 0.9051364113148737,
+          "empirical_pos": 0.8674698795180723
+        }
+      ]
+    },
+    "paralog_disjoint_tabular_constraint": {
+      "auroc": 0.6591644032105473,
+      "auprc": 0.7125220293874258,
+      "brier": 0.22434829650761118,
+      "ece": 0.03509456823456302,
+      "accuracy": 0.6380434782608696,
+      "conformal": {
+        "n_samples": 1840,
+        "overall_coverage": 0.9353260869565218,
+        "pathogenic_coverage": 0.9548387096774194,
+        "benign_coverage": 0.9072847682119205,
+        "likely_pathogenic_rate": 0.17771739130434783,
+        "likely_benign_rate": 0.09021739130434783,
+        "vus_abstain_rate": 0.7320652173913044,
+        "empty_ood_rate": 0.0,
+        "singleton_accuracy": 0.7586206896551724
+      },
+      "clinvar_svi": {
+        "n_variants": 1840,
+        "pp3_assigned_rate": 0.2098,
+        "bp4_assigned_rate": 0.0696,
+        "indeterminate_rate": 0.7207,
+        "tiers": {
+          "PP3_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          },
+          "PP3_Moderate": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          },
+          "PP3_Supporting": {
+            "count": 386,
+            "fraction": 0.2098,
+            "empirical_pathogenic_rate": 0.7642,
+            "mean_lr_plus": 2.232,
+            "vus_rate_in_tier": 0.1839
+          },
+          "Indeterminate": {
+            "count": 1326,
+            "fraction": 0.7207,
+            "empirical_pathogenic_rate": 0.5701,
+            "mean_lr_plus": 1.058,
+            "vus_rate_in_tier": 0.9517
+          },
+          "BP4_Supporting": {
+            "count": 124,
+            "fraction": 0.0674,
+            "empirical_pathogenic_rate": 0.25,
+            "mean_lr_plus": 0.421,
+            "vus_rate_in_tier": 0.1129
+          },
+          "BP4_Moderate": {
+            "count": 4,
+            "fraction": 0.0022,
+            "empirical_pathogenic_rate": 0.75,
+            "mean_lr_plus": 0.194,
+            "vus_rate_in_tier": 0.0
+          },
+          "BP4_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          }
+        }
+      },
+      "calibration_bins": [
+        {
+          "bin_low": 0.125,
+          "bin_high": 0.25,
+          "count": 5,
+          "mean_pred": 0.21781005733876416,
+          "empirical_pos": 0.8
+        },
+        {
+          "bin_low": 0.25,
+          "bin_high": 0.375,
+          "count": 120,
+          "mean_pred": 0.3328264504236554,
+          "empirical_pos": 0.25833333333333336
+        },
+        {
+          "bin_low": 0.375,
+          "bin_high": 0.5,
+          "count": 398,
+          "mean_pred": 0.44741966765347957,
+          "empirical_pos": 0.457286432160804
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.625,
+          "count": 443,
+          "mean_pred": 0.5599808737061432,
+          "empirical_pos": 0.5598194130925508
+        },
+        {
+          "bin_low": 0.625,
+          "bin_high": 0.75,
+          "count": 503,
+          "mean_pred": 0.6856218701198051,
+          "empirical_pos": 0.6739562624254473
+        },
+        {
+          "bin_low": 0.75,
+          "bin_high": 0.875,
+          "count": 344,
+          "mean_pred": 0.8027536967491546,
+          "empirical_pos": 0.747093023255814
+        },
+        {
+          "bin_low": 0.875,
+          "bin_high": 1.0,
+          "count": 27,
+          "mean_pred": 0.8904434725807363,
+          "empirical_pos": 0.8888888888888888
+        }
+      ]
+    },
+    "zero_shot_esm2_650m": {
+      "raw_auroc": 0.889134189886166,
+      "raw_auprc": 0.9094398222353719,
+      "auroc": 0.8834284493545336,
+      "auprc": 0.8983078340678955,
+      "brier": 0.12800421598828116,
+      "ece": 0.03824962942521475,
+      "accuracy": 0.8375,
+      "conformal": {
+        "n_samples": 1840,
+        "overall_coverage": 0.9385869565217392,
+        "pathogenic_coverage": 0.9529953917050691,
+        "benign_coverage": 0.9178807947019868,
+        "likely_pathogenic_rate": 0.43478260869565216,
+        "likely_benign_rate": 0.21630434782608696,
+        "vus_abstain_rate": 0.34891304347826085,
+        "empty_ood_rate": 0.0,
+        "singleton_accuracy": 0.9056761268781303
+      },
+      "clinvar_svi": {
+        "n_variants": 1840,
+        "pp3_assigned_rate": 0.4793,
+        "bp4_assigned_rate": 0.406,
+        "indeterminate_rate": 0.1147,
+        "tiers": {
+          "PP3_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          },
+          "PP3_Moderate": {
+            "count": 728,
+            "fraction": 0.3957,
+            "empirical_pathogenic_rate": 0.9341,
+            "mean_lr_plus": 8.289,
+            "vus_rate_in_tier": 0.0
+          },
+          "PP3_Supporting": {
+            "count": 154,
+            "fraction": 0.0837,
+            "empirical_pathogenic_rate": 0.8052,
+            "mean_lr_plus": 3.096,
+            "vus_rate_in_tier": 0.5455
+          },
+          "Indeterminate": {
+            "count": 211,
+            "fraction": 0.1147,
+            "empirical_pathogenic_rate": 0.6351,
+            "mean_lr_plus": 1.1,
+            "vus_rate_in_tier": 0.9905
+          },
+          "BP4_Supporting": {
+            "count": 418,
+            "fraction": 0.2272,
+            "empirical_pathogenic_rate": 0.1986,
+            "mean_lr_plus": 0.276,
+            "vus_rate_in_tier": 0.6292
+          },
+          "BP4_Moderate": {
+            "count": 329,
+            "fraction": 0.1788,
+            "empirical_pathogenic_rate": 0.1945,
+            "mean_lr_plus": 0.192,
+            "vus_rate_in_tier": 0.2614
+          },
+          "BP4_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          }
+        }
+      }
+    },
+    "naive_random_split": {
+      "auroc": 0.9143882564775536,
+      "auprc": 0.9360939241247945,
+      "brier": 0.11065794929160348,
+      "ece": 0.021285011452524434,
+      "accuracy": 0.8538043478260869,
+      "conformal": {
+        "n_samples": 1840,
+        "overall_coverage": 0.9342391304347826,
+        "pathogenic_coverage": 0.9447004608294931,
+        "benign_coverage": 0.919205298013245,
+        "likely_pathogenic_rate": 0.46847826086956523,
+        "likely_benign_rate": 0.2847826086956522,
+        "vus_abstain_rate": 0.2467391304347826,
+        "empty_ood_rate": 0.0,
+        "singleton_accuracy": 0.9126984126984127
+      },
+      "clinvar_svi": {
+        "n_variants": 1840,
+        "pp3_assigned_rate": 0.4924,
+        "bp4_assigned_rate": 0.3859,
+        "indeterminate_rate": 0.1217,
+        "tiers": {
+          "PP3_Strong": {
+            "count": 45,
+            "fraction": 0.0245,
+            "empirical_pathogenic_rate": 1.0,
+            "mean_lr_plus": 22.105,
+            "vus_rate_in_tier": 0.0
+          },
+          "PP3_Moderate": {
+            "count": 727,
+            "fraction": 0.3951,
+            "empirical_pathogenic_rate": 0.9395,
+            "mean_lr_plus": 11.202,
+            "vus_rate_in_tier": 0.0
+          },
+          "PP3_Supporting": {
+            "count": 134,
+            "fraction": 0.0728,
+            "empirical_pathogenic_rate": 0.7612,
+            "mean_lr_plus": 3.086,
+            "vus_rate_in_tier": 0.3284
+          },
+          "Indeterminate": {
+            "count": 224,
+            "fraction": 0.1217,
+            "empirical_pathogenic_rate": 0.6161,
+            "mean_lr_plus": 1.16,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Supporting": {
+            "count": 135,
+            "fraction": 0.0734,
+            "empirical_pathogenic_rate": 0.3407,
+            "mean_lr_plus": 0.332,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Moderate": {
+            "count": 575,
+            "fraction": 0.3125,
+            "empirical_pathogenic_rate": 0.1235,
+            "mean_lr_plus": 0.112,
+            "vus_rate_in_tier": 0.0887
+          },
+          "BP4_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          }
+        }
+      },
+      "calibration_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.125,
+          "count": 348,
+          "mean_pred": 0.07065082607498757,
+          "empirical_pos": 0.08908045977011494
+        },
+        {
+          "bin_low": 0.125,
+          "bin_high": 0.25,
+          "count": 227,
+          "mean_pred": 0.1783881313500017,
+          "empirical_pos": 0.17180616740088106
+        },
+        {
+          "bin_low": 0.25,
+          "bin_high": 0.375,
+          "count": 111,
+          "mean_pred": 0.30768920189071747,
+          "empirical_pos": 0.36036036036036034
+        },
+        {
+          "bin_low": 0.375,
+          "bin_high": 0.5,
+          "count": 64,
+          "mean_pred": 0.42738287355299776,
+          "empirical_pos": 0.34375
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.625,
+          "count": 83,
+          "mean_pred": 0.5600516471388991,
+          "empirical_pos": 0.5662650602409639
+        },
+        {
+          "bin_low": 0.625,
+          "bin_high": 0.75,
+          "count": 104,
+          "mean_pred": 0.6927894841542435,
+          "empirical_pos": 0.75
+        },
+        {
+          "bin_low": 0.75,
+          "bin_high": 0.875,
+          "count": 145,
+          "mean_pred": 0.8201963257087832,
+          "empirical_pos": 0.7655172413793103
+        },
+        {
+          "bin_low": 0.875,
+          "bin_high": 1.0,
+          "count": 758,
+          "mean_pred": 0.9544272971863476,
+          "empirical_pos": 0.945910290237467
         }
       ]
     },
     "gene_family_disjoint_split": {
-      "auroc": 0.8664356723836819,
-      "auprc": 0.890435286413703,
-      "brier": 0.15044785770591956,
-      "ece": 0.04647386699910762,
-      "accuracy": 0.7658333333333334,
+      "auroc": 0.8818787194433424,
+      "auprc": 0.8916177126095324,
+      "brier": 0.1277612536269883,
+      "ece": 0.038325230049012296,
+      "accuracy": 0.8358695652173913,
       "conformal": {
-        "n_samples": 1200,
-        "overall_coverage": 0.925,
-        "pathogenic_coverage": 0.9386503067484663,
-        "benign_coverage": 0.9087591240875912,
-        "likely_pathogenic_rate": 0.36333333333333334,
-        "likely_benign_rate": 0.2475,
-        "vus_abstain_rate": 0.38916666666666666,
+        "n_samples": 1840,
+        "overall_coverage": 0.9369565217391305,
+        "pathogenic_coverage": 0.9474654377880184,
+        "benign_coverage": 0.9218543046357616,
+        "likely_pathogenic_rate": 0.3907608695652174,
+        "likely_benign_rate": 0.2298913043478261,
+        "vus_abstain_rate": 0.3793478260869565,
         "empty_ood_rate": 0.0,
-        "singleton_accuracy": 0.8772169167803547
+        "singleton_accuracy": 0.8984238178633975
+      },
+      "clinvar_svi": {
+        "n_variants": 1840,
+        "pp3_assigned_rate": 0.4951,
+        "bp4_assigned_rate": 0.3913,
+        "indeterminate_rate": 0.1136,
+        "tiers": {
+          "PP3_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          },
+          "PP3_Moderate": {
+            "count": 783,
+            "fraction": 0.4255,
+            "empirical_pathogenic_rate": 0.9221,
+            "mean_lr_plus": 8.039,
+            "vus_rate_in_tier": 0.1098
+          },
+          "PP3_Supporting": {
+            "count": 128,
+            "fraction": 0.0696,
+            "empirical_pathogenic_rate": 0.7891,
+            "mean_lr_plus": 3.11,
+            "vus_rate_in_tier": 0.8281
+          },
+          "Indeterminate": {
+            "count": 209,
+            "fraction": 0.1136,
+            "empirical_pathogenic_rate": 0.6124,
+            "mean_lr_plus": 1.085,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Supporting": {
+            "count": 181,
+            "fraction": 0.0984,
+            "empirical_pathogenic_rate": 0.2983,
+            "mean_lr_plus": 0.317,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Moderate": {
+            "count": 539,
+            "fraction": 0.2929,
+            "empirical_pathogenic_rate": 0.1484,
+            "mean_lr_plus": 0.144,
+            "vus_rate_in_tier": 0.2152
+          },
+          "BP4_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          }
+        }
       },
       "calibration_bins": [
         {
           "bin_low": 0.0,
           "bin_high": 0.125,
-          "count": 152,
-          "mean_pred": 0.07732776144385897,
-          "empirical_pos": 0.039473684210526314
+          "count": 166,
+          "mean_pred": 0.09061863753436418,
+          "empirical_pos": 0.12048192771084337
         },
         {
           "bin_low": 0.125,
           "bin_high": 0.25,
-          "count": 177,
-          "mean_pred": 0.18275304689242344,
-          "empirical_pos": 0.22598870056497175
+          "count": 317,
+          "mean_pred": 0.18362045887065723,
+          "empirical_pos": 0.14511041009463724
         },
         {
           "bin_low": 0.25,
           "bin_high": 0.375,
-          "count": 107,
-          "mean_pred": 0.30472668954294246,
-          "empirical_pos": 0.3364485981308411
+          "count": 178,
+          "mean_pred": 0.3048213513385539,
+          "empirical_pos": 0.29213483146067415
         },
         {
           "bin_low": 0.375,
           "bin_high": 0.5,
-          "count": 85,
-          "mean_pred": 0.43980206957924134,
-          "empirical_pos": 0.5294117647058824
+          "count": 98,
+          "mean_pred": 0.4266876322259743,
+          "empirical_pos": 0.35714285714285715
         },
         {
           "bin_low": 0.5,
           "bin_high": 0.625,
-          "count": 108,
-          "mean_pred": 0.5621846525644698,
-          "empirical_pos": 0.5462962962962963
+          "count": 101,
+          "mean_pred": 0.5561882087546004,
+          "empirical_pos": 0.6138613861386139
         },
         {
           "bin_low": 0.625,
           "bin_high": 0.75,
-          "count": 138,
-          "mean_pred": 0.6903144311259068,
-          "empirical_pos": 0.5434782608695652
+          "count": 117,
+          "mean_pred": 0.692192089364466,
+          "empirical_pos": 0.7094017094017094
         },
         {
           "bin_low": 0.75,
           "bin_high": 0.875,
-          "count": 212,
-          "mean_pred": 0.8205959263130512,
-          "empirical_pos": 0.8349056603773585
+          "count": 247,
+          "mean_pred": 0.8225020417827604,
+          "empirical_pos": 0.8866396761133604
         },
         {
           "bin_low": 0.875,
           "bin_high": 1.0,
-          "count": 221,
-          "mean_pred": 0.935123657335835,
-          "empirical_pos": 0.9683257918552036
+          "count": 616,
+          "mean_pred": 0.9402939085224817,
+          "empirical_pos": 0.922077922077922
         }
       ]
     },
-    "gene_family_disjoint_biophysics_only": {
-      "auroc": 0.8737601316555461,
-      "auprc": 0.8914373740833126,
-      "brier": 0.14572232763495857,
-      "ece": 0.03956868215430323,
-      "accuracy": 0.775,
+    "gene_family_disjoint_with_constraint": {
+      "auroc": 0.8876857814264351,
+      "auprc": 0.9012252435656969,
+      "brier": 0.12646062614333706,
+      "ece": 0.028627407510550217,
+      "accuracy": 0.8434782608695652,
       "conformal": {
-        "n_samples": 1200,
-        "overall_coverage": 0.935,
-        "pathogenic_coverage": 0.9524539877300614,
-        "benign_coverage": 0.9142335766423357,
-        "likely_pathogenic_rate": 0.37083333333333335,
-        "likely_benign_rate": 0.2325,
-        "vus_abstain_rate": 0.39666666666666667,
+        "n_samples": 1840,
+        "overall_coverage": 0.9429347826086957,
+        "pathogenic_coverage": 0.9548387096774194,
+        "benign_coverage": 0.9258278145695364,
+        "likely_pathogenic_rate": 0.4157608695652174,
+        "likely_benign_rate": 0.20271739130434782,
+        "vus_abstain_rate": 0.3815217391304348,
         "empty_ood_rate": 0.0,
-        "singleton_accuracy": 0.8922651933701657
+        "singleton_accuracy": 0.9077328646748682
+      },
+      "clinvar_svi": {
+        "n_variants": 1840,
+        "pp3_assigned_rate": 0.5114,
+        "bp4_assigned_rate": 0.3755,
+        "indeterminate_rate": 0.113,
+        "tiers": {
+          "PP3_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          },
+          "PP3_Moderate": {
+            "count": 783,
+            "fraction": 0.4255,
+            "empirical_pathogenic_rate": 0.917,
+            "mean_lr_plus": 6.787,
+            "vus_rate_in_tier": 0.0562
+          },
+          "PP3_Supporting": {
+            "count": 158,
+            "fraction": 0.0859,
+            "empirical_pathogenic_rate": 0.7595,
+            "mean_lr_plus": 3.11,
+            "vus_rate_in_tier": 0.8354
+          },
+          "Indeterminate": {
+            "count": 208,
+            "fraction": 0.113,
+            "empirical_pathogenic_rate": 0.6202,
+            "mean_lr_plus": 1.125,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Supporting": {
+            "count": 155,
+            "fraction": 0.0842,
+            "empirical_pathogenic_rate": 0.3032,
+            "mean_lr_plus": 0.328,
+            "vus_rate_in_tier": 1.0
+          },
+          "BP4_Moderate": {
+            "count": 536,
+            "fraction": 0.2913,
+            "empirical_pathogenic_rate": 0.1325,
+            "mean_lr_plus": 0.142,
+            "vus_rate_in_tier": 0.3041
+          },
+          "BP4_Strong": {
+            "count": 0,
+            "fraction": 0.0,
+            "empirical_pathogenic_rate": 0.0,
+            "mean_lr_plus": 0.0
+          }
+        }
       },
       "calibration_bins": [
         {
           "bin_low": 0.0,
           "bin_high": 0.125,
-          "count": 170,
-          "mean_pred": 0.05952740263252052,
-          "empirical_pos": 0.03529411764705882
+          "count": 184,
+          "mean_pred": 0.08356541925454118,
+          "empirical_pos": 0.09239130434782608
         },
         {
           "bin_low": 0.125,
           "bin_high": 0.25,
-          "count": 173,
-          "mean_pred": 0.18191169866572962,
-          "empirical_pos": 0.21965317919075145
+          "count": 266,
+          "mean_pred": 0.18524467632615474,
+          "empirical_pos": 0.16917293233082706
         },
         {
           "bin_low": 0.25,
           "bin_high": 0.375,
-          "count": 105,
-          "mean_pred": 0.31195241432642556,
-          "empirical_pos": 0.37142857142857144
+          "count": 168,
+          "mean_pred": 0.3052598234019191,
+          "empirical_pos": 0.20833333333333334
         },
         {
           "bin_low": 0.375,
           "bin_high": 0.5,
-          "count": 90,
-          "mean_pred": 0.4371599050156443,
-          "empirical_pos": 0.5222222222222223
+          "count": 125,
+          "mean_pred": 0.4354521485235709,
+          "empirical_pos": 0.328
         },
         {
           "bin_low": 0.5,
           "bin_high": 0.625,
-          "count": 97,
-          "mean_pred": 0.5674971050690432,
-          "empirical_pos": 0.4948453608247423
+          "count": 91,
+          "mean_pred": 0.5594973579879708,
+          "empirical_pos": 0.6923076923076923
         },
         {
           "bin_low": 0.625,
           "bin_high": 0.75,
-          "count": 125,
-          "mean_pred": 0.6965534365741566,
-          "empirical_pos": 0.632
+          "count": 121,
+          "mean_pred": 0.6902030536400113,
+          "empirical_pos": 0.71900826446281
         },
         {
           "bin_low": 0.75,
           "bin_high": 0.875,
-          "count": 189,
-          "mean_pred": 0.819467274033355,
-          "empirical_pos": 0.8359788359788359
+          "count": 266,
+          "mean_pred": 0.8268648300010649,
+          "empirical_pos": 0.8007518796992481
         },
         {
           "bin_low": 0.875,
           "bin_high": 1.0,
-          "count": 251,
-          "mean_pred": 0.9442332454061619,
-          "empirical_pos": 0.9442231075697212
+          "count": 619,
+          "mean_pred": 0.9332799127121085,
+          "empirical_pos": 0.9434571890145396
         }
       ]
     },
     "leakage_inflation": {
-      "auroc_delta": 0.03162923738301027,
-      "auprc_delta": 0.023914114471913384,
-      "accuracy_delta": 0.03499999999999992
+      "tabular_constraint_auroc_delta": 0.10350901821955016,
+      "tabular_constraint_auprc_delta": 0.0866070445315722,
+      "esm2_full_auroc_delta": 0.026702475051118557,
+      "auroc_delta": 0.03250953703421122,
+      "auprc_delta": 0.044476211515262154,
+      "accuracy_delta": 0.017934782608695632
     }
   },
   "module_b_singlecell": {
-    "n_donors": 24,
-    "n_genes": 600,
+    "n_donors": 8,
+    "n_samples": 16,
+    "n_genes": 1100,
     "n_top_hvgs": 150,
     "qc_summary": {
-      "n_cells_raw": 2400,
-      "n_cells_kept": 2216,
-      "n_cells_removed": 184
+      "n_cells_raw": 2800,
+      "n_cells_kept": 2783,
+      "n_cells_removed": 17
     },
     "batch_confounding": {
-      "n_cells": 2216,
-      "n_donors": 24,
-      "donor_identifiability_acc": 0.990072202166065,
-      "mean_donor_r2": 0.3206957694217094,
-      "mean_disease_r2": 0.024580345739017583,
-      "donor_to_disease_variance_ratio": 13.046837209968668
+      "n_cells": 2783,
+      "n_donors": 8,
+      "donor_identifiability_acc": 0.29141214516708586,
+      "mean_donor_r2": 0.01735216794859012,
+      "mean_disease_r2": 0.052936378220439326,
+      "donor_to_disease_variance_ratio": 0.32779288141571905
     },
     "naive_cell_split_leaky": {
-      "n_cells_qc": 2216,
-      "cell_level_auroc": 0.9310107169479307,
-      "cell_level_accuracy": 0.848826714801444,
-      "cell_level_ece": 0.05020765053912692,
+      "n_cells_qc": 2783,
+      "cell_level_auroc": 0.9954200602188744,
+      "cell_level_accuracy": 0.9741286381602587,
+      "cell_level_ece": 0.01412190478066237,
       "donor_agg_auroc": 1.0
     },
     "donor_disjoint_cell_level": {
-      "n_cells_qc": 2216,
-      "cell_level_auroc": 0.8341858826308866,
-      "cell_level_accuracy": 0.7459386281588448,
-      "cell_level_ece": 0.14240861781343594,
-      "donor_agg_auroc": 0.888888888888889
+      "n_cells_qc": 2783,
+      "cell_level_auroc": 0.9960516870064609,
+      "cell_level_accuracy": 0.9762845849802372,
+      "cell_level_ece": 0.010305913607912916,
+      "donor_agg_auroc": 1.0
     },
     "donor_disjoint_pseudobulk": {
-      "n_donors": 24,
-      "n_cells_raw": 2400,
-      "n_cells_qc": 2216,
-      "auroc": 0.951388888888889,
-      "auprc": 0.9455657768157768,
-      "accuracy": 0.8333333333333334,
-      "brier": 0.10671715497015567,
-      "ece": 0.17762673667450246
+      "n_donors": 8,
+      "n_samples": 16,
+      "n_cells_raw": 2800,
+      "n_cells_qc": 2783,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "accuracy": 1.0,
+      "brier": 0.006155807858317685,
+      "ece": 0.07517653861420348
     },
     "top_disease_markers": [
       {
         "gene": "RSAD2",
-        "importance": 0.8749,
-        "top_celltype_context": "CD14_Mono"
+        "importance": 0.2814,
+        "top_celltype_context": "B_cell"
       },
       {
         "gene": "CXCL10",
-        "importance": 0.3272,
-        "top_celltype_context": "CD4_T"
-      },
-      {
-        "gene": "IFI6",
-        "importance": 0.3181,
-        "top_celltype_context": "CD14_Mono"
-      },
-      {
-        "gene": "GBP1",
-        "importance": 0.2286,
-        "top_celltype_context": "CD4_T"
-      },
-      {
-        "gene": "OAS1",
-        "importance": 0.1972,
-        "top_celltype_context": "CD14_Mono"
-      },
-      {
-        "gene": "GENE_0534",
-        "importance": 0.1813,
-        "top_celltype_context": "CD8_T"
+        "importance": 0.2313,
+        "top_celltype_context": "B_cell"
       },
       {
         "gene": "IFIT3",
-        "importance": 0.1477,
+        "importance": 0.1608,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "TNFSF10",
+        "importance": 0.1564,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "CCL8",
+        "importance": 0.1534,
         "top_celltype_context": "CD4_T"
       },
       {
-        "gene": "MX1",
-        "importance": 0.1451,
-        "top_celltype_context": "CD14_Mono"
+        "gene": "IFIT1",
+        "importance": 0.1435,
+        "top_celltype_context": "NK"
       },
       {
         "gene": "ISG15",
-        "importance": 0.1439,
+        "importance": 0.1187,
         "top_celltype_context": "CD14_Mono"
       },
       {
+        "gene": "IFIT2",
+        "importance": 0.0969,
+        "top_celltype_context": "CD4_T"
+      },
+      {
+        "gene": "ISG20",
+        "importance": 0.089,
+        "top_celltype_context": "CD4_T"
+      },
+      {
+        "gene": "TNFSF13B",
+        "importance": 0.0885,
+        "top_celltype_context": "B_cell"
+      }
+    ],
+    "volcano_top_genes": [
+      {
+        "gene": "ISG15",
+        "log2_fc": 5.3914,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 3.853,
+        "mean_stim_cp10k": 202.703
+      },
+      {
+        "gene": "IFIT3",
+        "log2_fc": 4.5463,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 0.42,
+        "mean_stim_cp10k": 32.183
+      },
+      {
+        "gene": "IFIT1",
+        "log2_fc": 4.4024,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 0.29,
+        "mean_stim_cp10k": 26.275
+      },
+      {
+        "gene": "IFIT2",
+        "log2_fc": 3.9104,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 0.338,
+        "mean_stim_cp10k": 19.116
+      },
+      {
+        "gene": "IFI6",
+        "log2_fc": 3.7607,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 1.609,
+        "mean_stim_cp10k": 34.363
+      },
+      {
+        "gene": "MX1",
+        "log2_fc": 3.593,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 0.708,
+        "mean_stim_cp10k": 19.611
+      },
+      {
+        "gene": "LY6E",
+        "log2_fc": 3.304,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 1.894,
+        "mean_stim_cp10k": 27.586
+      },
+      {
+        "gene": "ISG20",
+        "log2_fc": 3.2666,
+        "neg_log10_fdr": 297.862,
+        "mean_ctrl_cp10k": 6.342,
+        "mean_stim_cp10k": 69.654
+      },
+      {
+        "gene": "OAS1",
+        "log2_fc": 3.0205,
+        "neg_log10_fdr": 262.912,
+        "mean_ctrl_cp10k": 0.599,
+        "mean_stim_cp10k": 11.977
+      },
+      {
+        "gene": "TNFSF10",
+        "log2_fc": 3.7569,
+        "neg_log10_fdr": 257.434,
+        "mean_ctrl_cp10k": 0.579,
+        "mean_stim_cp10k": 20.349
+      },
+      {
+        "gene": "RSAD2",
+        "log2_fc": 4.0687,
+        "neg_log10_fdr": 233.756,
+        "mean_ctrl_cp10k": 0.167,
+        "mean_stim_cp10k": 18.591
+      },
+      {
         "gene": "IRF7",
-        "importance": 0.1392,
-        "top_celltype_context": "CD14_Mono"
+        "log2_fc": 2.5326,
+        "neg_log10_fdr": 221.352,
+        "mean_ctrl_cp10k": 1.463,
+        "mean_stim_cp10k": 13.253
+      },
+      {
+        "gene": "MT2A",
+        "log2_fc": 2.9314,
+        "neg_log10_fdr": 217.567,
+        "mean_ctrl_cp10k": 0.526,
+        "mean_stim_cp10k": 10.645
+      },
+      {
+        "gene": "IFI44L",
+        "log2_fc": 2.7043,
+        "neg_log10_fdr": 190.347,
+        "mean_ctrl_cp10k": 0.338,
+        "mean_stim_cp10k": 7.72
+      },
+      {
+        "gene": "UBE2L6",
+        "log2_fc": 2.0596,
+        "neg_log10_fdr": 179.453,
+        "mean_ctrl_cp10k": 2.128,
+        "mean_stim_cp10k": 12.039
       }
     ],
     "leakage_inflation": {
-      "cell_auroc_delta": 0.09682483431704414,
-      "cell_accuracy_delta": 0.10288808664259919,
-      "pseudobulk_recovery_auroc_gain": 0.1172030062580024
+      "cell_auroc_delta": -0.0006316267875864368,
+      "cell_accuracy_delta": -0.002155946819978438,
+      "pseudobulk_recovery_auroc_gain": 0.003948312993539149
     }
   }
 }

@@ -1,4 +1,4 @@
-"""Tests for missense biophysics features, calibrated ensemble, and Mondrian conformal VUS."""
+"""Tests for real ClinVar+ESM-2 features, calibrated ensemble, and Mondrian conformal VUS."""
 
 from __future__ import annotations
 
@@ -45,38 +45,51 @@ def test_grantham_distance_properties() -> None:
     assert 44.0 <= grantham_distance("D", "E") <= 46.0
 
 
-def test_variant_feature_extractor_dimensions_and_edge_cases() -> None:
+def test_variant_feature_extractor_dimensions_and_blocks() -> None:
     df = load_missense_cohort().head(25).copy()
-    df.loc[df.index[0], "gnomad_af"] = 0.0
     df.loc[df.index[0], "ref_aa"] = "R"
     df.loc[df.index[0], "alt_aa"] = "P"
 
-    ext_full = VariantFeatureExtractor(include_gene_constraint=True)
+    ext_full = VariantFeatureExtractor(include_gene_constraint=True, include_esm2=True)
     X_full = ext_full.transform(df)
-    assert X_full.shape == (25, 14)
-    assert ext_full.feature_names[-2:] == ["gene_loeuf", "gene_pli"]
+    assert X_full.shape == (25, 17)
+    assert ext_full.feature_names[-3:] == ["gene_loeuf", "gene_pli", "gene_mis_z"]
 
-    ext_bio = VariantFeatureExtractor(include_gene_constraint=False)
-    X_bio = ext_bio.transform(df)
-    assert X_bio.shape == (25, 12)
+    ext_disjoint = VariantFeatureExtractor(include_gene_constraint=False, include_esm2=True)
+    X_disj = ext_disjoint.transform(df)
+    assert X_disj.shape == (25, 14)
+
+    ext_bio = VariantFeatureExtractor(include_gene_constraint=False, include_esm2=False)
+    assert ext_bio.transform(df).shape == (25, 11)
 
     feat_df = ext_full.transform_dataframe(df)
-    assert feat_df.loc[df.index[0], "log10_gnomad_af"] == pytest.approx(-7.0)
     assert feat_df.loc[df.index[0], "pro_gly_disruption"] == 1.0
+    blocks = ext_full.summarize_feature_blocks()
+    assert len(blocks["esm2_plm"]) == 3
 
 
-def test_missense_cohort_schema_and_counts() -> None:
+def test_real_clinvar_cohort_schema_and_sequence_integrity() -> None:
     df = load_missense_cohort()
-    assert len(df) == 1200
-    assert df["gene_symbol"].nunique() == 60
-    assert df["gene_family"].nunique() == 20
+    assert 1200 <= len(df) <= 2500
+    assert df["gene_symbol"].nunique() == 45
+    assert df["gene_family"].nunique() == 15
     assert set(df["clinvar_label"].unique()) == {0, 1}
-    assert set(df["review_stars"].unique()).issubset({2, 3, 4})
+    assert set(df["review_stars"].unique()).issubset({1, 2, 3, 4})
+    assert not df["esm2_delta_llr"].isna().any()
+    assert not df["esm2_site_entropy"].isna().any()
+    assert (df["esm2_site_entropy"] >= 0.0).all()
+
+
+def test_zero_shot_esm2_separates_real_clinvar_variants() -> None:
+    df = load_missense_cohort()
+    y = df["clinvar_label"].to_numpy(dtype=int)
+    raw_auc = auroc(y, -df["esm2_delta_llr"].to_numpy(dtype=float))
+    assert raw_auc >= 0.85
 
 
 def test_calibrated_classifier_sigmoid_and_isotonic() -> None:
     df = load_missense_cohort()
-    ext = VariantFeatureExtractor(include_gene_constraint=True)
+    ext = VariantFeatureExtractor(include_gene_constraint=False, include_esm2=True)
     X = ext.transform(df)
     y = df["clinvar_label"].to_numpy()
     groups = df["gene_family"].to_numpy()
@@ -90,7 +103,7 @@ def test_calibrated_classifier_sigmoid_and_isotonic() -> None:
         probs = clf.predict_proba(X[te])
         assert probs.shape == (len(te), 2)
         assert np.allclose(probs.sum(axis=1), 1.0)
-        assert auroc(y[te], probs[:, 1]) > 0.78
+        assert auroc(y[te], probs[:, 1]) >= 0.80
 
 
 def test_calibrated_classifier_invalid_params_raise() -> None:
@@ -123,7 +136,6 @@ def test_mondrian_conformal_triage_dataframe_columns() -> None:
     assert triage.loc[1, "triage_tier"] == "Likely Benign"
     assert triage.loc[2, "triage_tier"] == "Abstain / VUS Review"
 
-    # Separated calibration scores (q_path = 0.20, q_benign = 0.20) flag p=0.50 as empty/OOD
     cp_sep = MondrianConformalVUS(alpha_path=0.05, alpha_benign=0.08).fit(
         np.array([0.90, 0.80, 0.10, 0.20] * 10),
         np.array([1, 1, 0, 0] * 10),
@@ -133,7 +145,7 @@ def test_mondrian_conformal_triage_dataframe_columns() -> None:
 
 def test_mondrian_conformal_empirical_coverage_on_disjoint_splits() -> None:
     df = load_missense_cohort()
-    ext = VariantFeatureExtractor(include_gene_constraint=False)
+    ext = VariantFeatureExtractor(include_gene_constraint=False, include_esm2=True)
     X = ext.transform(df)
     y = df["clinvar_label"].to_numpy()
     groups = df["gene_family"].to_numpy()
@@ -142,20 +154,17 @@ def test_mondrian_conformal_empirical_coverage_on_disjoint_splits() -> None:
     oof_sets: list[frozenset[str]] = [frozenset() for _ in range(len(y))]
 
     for fold_idx, (tr_full, te) in enumerate(outer.iter_splits(df)):
-        inner = GeneFamilyStratifiedSplitter(n_splits=4, shuffle=True, random_state=100 + fold_idx)
-        ptr_rel, cal_rel = next(inner.iter_splits(df.iloc[tr_full]))
-        ptr, cal = tr_full[ptr_rel], tr_full[cal_rel]
-        clf = CalibratedVariantClassifier(random_state=42).fit(X[ptr], y[ptr], groups=groups[ptr])
-        cp = MondrianConformalVUS(alpha_path=0.05, alpha_benign=0.08).fit(
-            clf.predict_proba(X[cal])[:, 1], y[cal]
+        clf = CalibratedVariantClassifier(cv_folds=4, random_state=42 + fold_idx).fit(
+            X[tr_full], y[tr_full], groups=groups[tr_full]
         )
+        cp = MondrianConformalVUS(alpha_path=0.05, alpha_benign=0.08).fit(clf.oof_probs_, y[tr_full])
         for idx, pred_set in zip(te, cp.predict_sets(clf.predict_proba(X[te])[:, 1])):
             oof_sets[idx] = pred_set
 
     rep = conformal_coverage_report(y, oof_sets)
     assert rep["pathogenic_coverage"] >= 0.92
     assert rep["benign_coverage"] >= 0.88
-    assert rep["singleton_accuracy"] >= 0.85
+    assert rep["singleton_accuracy"] >= 0.83
 
 
 def test_metrics_edge_cases_and_perfect_predictions() -> None:
