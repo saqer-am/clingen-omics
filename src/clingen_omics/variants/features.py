@@ -149,24 +149,29 @@ def helix_disruption_indicator(ref_aa: str, alt_aa: str) -> float:
 
 
 class VariantFeatureExtractor:
-    """Deterministic missense variant feature builder with optional gene-constraint block.
+    """Deterministic missense variant feature builder with ESM-2 and gene-constraint blocks.
 
     Features generated:
-      - `blosum62`: BLOSUM62 log-odds substitution score
-      - `grantham`: Grantham (1974) physico-chemical distance
-      - `kd_delta`: Signed Kyte-Doolittle hydropathy shift
-      - `abs_kd_delta`: Magnitude of hydropathy shift
-      - `charge_delta`: Signed net charge change
-      - `abs_charge_delta`: Absolute net charge change
-      - `volume_ratio`: Residue volume ratio (`alt / ref`)
-      - `log_volume_ratio`: `abs(log(volume_ratio))`
-      - `pro_gly_disruption`: Proline/Glycine helix-disruption indicator
-      - `in_functional_domain`: Domain occupancy binary flag
-      - `log10_gnomad_af`: `log10(gnomad_af + 1e-7)` allele frequency rarity score
-      - `phylop_100way`: 100-way vertebrate evolutionary conservation score
-      - Optional gene-constraint block (`include_gene_constraint=True`):
-        - `gene_loeuf`: gnomAD LoF observed/expected upper bound fraction
+      - Biophysical & UniProt context block (`BIOPHYSICAL_COLUMNS`):
+        - `blosum62`: BLOSUM62 log-odds substitution score
+        - `grantham`: Grantham (1974) physico-chemical distance
+        - `kd_delta`: Signed Kyte-Doolittle hydropathy shift
+        - `abs_kd_delta`: Magnitude of hydropathy shift
+        - `charge_delta`: Signed net charge change
+        - `abs_charge_delta`: Absolute net charge change
+        - `volume_ratio`: Residue volume ratio (`alt / ref`)
+        - `log_volume_ratio`: `abs(log(volume_ratio))`
+        - `pro_gly_disruption`: Proline/Glycine helix-disruption indicator
+        - `in_functional_domain`: UniProt functional domain/site occupancy binary flag
+        - `relative_seq_pos`: Normalized residue position `aa_pos / protein_length`
+      - Optional Meta `ESM-2 650M` protein LM block (`include_esm2=True`):
+        - `esm2_delta_llr`: Masked-marginal `log P(alt | x_\\i) - log P(ref | x_\\i)`
+        - `esm2_wt_logprob`: Wild-type residue log-probability
+        - `esm2_site_entropy`: 20-AA Shannon site entropy (bits)
+      - Optional gnomAD gene-constraint block (`include_gene_constraint=True`):
+        - `gene_loeuf`: gnomAD v4 LoF observed/expected upper bound fraction
         - `gene_pli`: Probability of loss-of-function intolerance
+        - `gene_mis_z`: Missense constraint Z-score
     """
 
     BIOPHYSICAL_COLUMNS: tuple[str, ...] = (
@@ -180,29 +185,46 @@ class VariantFeatureExtractor:
         "log_volume_ratio",
         "pro_gly_disruption",
         "in_functional_domain",
-        "log10_gnomad_af",
-        "phylop_100way",
+        "relative_seq_pos",
     )
-    CONSTRAINT_COLUMNS: tuple[str, ...] = ("gene_loeuf", "gene_pli")
+    ESM2_COLUMNS: tuple[str, ...] = (
+        "esm2_delta_llr",
+        "esm2_wt_logprob",
+        "esm2_site_entropy",
+    )
+    CONSTRAINT_COLUMNS: tuple[str, ...] = ("gene_loeuf", "gene_pli", "gene_mis_z")
 
-    def __init__(self, include_gene_constraint: bool = True) -> None:
+    def __init__(
+        self,
+        include_gene_constraint: bool = True,
+        include_esm2: bool = True,
+    ) -> None:
         self.include_gene_constraint = include_gene_constraint
+        self.include_esm2 = include_esm2
 
     @property
     def feature_names(self) -> list[str]:
         cols = list(self.BIOPHYSICAL_COLUMNS)
+        if self.include_esm2:
+            cols.extend(self.ESM2_COLUMNS)
         if self.include_gene_constraint:
             cols.extend(self.CONSTRAINT_COLUMNS)
         return cols
 
     def transform_dataframe(self, df: pd.DataFrame) -> pd.DataFrame:
-        """Compute biophysical and evolutionary feature DataFrame aligned to input rows."""
-        required = {"ref_aa", "alt_aa", "gnomad_af", "phylop_100way", "in_functional_domain"}
+        """Compute biophysical, ESM-2, and constraint features aligned to input rows."""
+        required = {"ref_aa", "alt_aa", "in_functional_domain"}
+        if self.include_esm2:
+            required |= set(self.ESM2_COLUMNS)
         if self.include_gene_constraint:
             required |= {"gene_loeuf", "gene_pli"}
         missing = sorted(required - set(df.columns))
         if missing:
             raise KeyError(f"Missing required variant columns: {missing}")
+
+        has_rel_pos = "relative_seq_pos" in df.columns
+        has_pos_len = "aa_pos" in df.columns and "protein_length" in df.columns
+        has_mis_z = "gene_mis_z" in df.columns
 
         records: list[dict[str, float]] = []
         for row in df.itertuples(index=False):
@@ -211,7 +233,13 @@ class VariantFeatureExtractor:
             kd = hydropathy_delta(r, a)
             chg = charge_change(r, a)
             v_rat = volume_ratio(r, a)
-            af = max(float(row.gnomad_af), 0.0)
+            if has_rel_pos:
+                rel_pos = float(row.relative_seq_pos)
+            elif has_pos_len:
+                rel_pos = float(row.aa_pos) / max(float(row.protein_length), 1.0)
+            else:
+                rel_pos = 0.5
+
             rec: dict[str, float] = {
                 "blosum62": float(blosum62_score(r, a)),
                 "grantham": grantham_distance(r, a),
@@ -223,12 +251,16 @@ class VariantFeatureExtractor:
                 "log_volume_ratio": abs(math.log(v_rat)),
                 "pro_gly_disruption": helix_disruption_indicator(r, a),
                 "in_functional_domain": float(row.in_functional_domain),
-                "log10_gnomad_af": math.log10(af + 1e-7),
-                "phylop_100way": float(row.phylop_100way),
+                "relative_seq_pos": float(np.clip(rel_pos, 0.0, 1.0)),
             }
+            if self.include_esm2:
+                rec["esm2_delta_llr"] = float(row.esm2_delta_llr)
+                rec["esm2_wt_logprob"] = float(row.esm2_wt_logprob)
+                rec["esm2_site_entropy"] = float(row.esm2_site_entropy)
             if self.include_gene_constraint:
                 rec["gene_loeuf"] = float(row.gene_loeuf)
                 rec["gene_pli"] = float(row.gene_pli)
+                rec["gene_mis_z"] = float(row.gene_mis_z) if has_mis_z else 0.0
             records.append(rec)
 
         return pd.DataFrame.from_records(records, columns=self.feature_names, index=df.index)
@@ -238,8 +270,9 @@ class VariantFeatureExtractor:
         return self.transform_dataframe(df).to_numpy(dtype=np.float64)
 
     def summarize_feature_blocks(self) -> dict[str, Sequence[str]]:
-        """Describe biophysical vs gene-level feature groups."""
+        """Describe biophysical, ESM-2, and gene-constraint feature groups."""
         return {
-            "biophysical_evolutionary": self.BIOPHYSICAL_COLUMNS,
+            "biophysical_domain": self.BIOPHYSICAL_COLUMNS,
+            "esm2_plm": self.ESM2_COLUMNS if self.include_esm2 else (),
             "gene_constraint": self.CONSTRAINT_COLUMNS if self.include_gene_constraint else (),
         }

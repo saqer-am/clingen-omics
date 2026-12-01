@@ -1,0 +1,3916 @@
+{
+  "SCN1A": {
+    "gene_symbol": "SCN1A",
+    "uniprot_acc": "P35498",
+    "protein_name": "Sodium channel protein type 1 subunit alpha",
+    "length": 2009,
+    "sequence": "MEQTVLVPPGPDSFNFFTRESLAAIERRIAEEKAKNPKPDKKDDDENGPKPNSDLEAGKNLPFIYGDIPPEMVSEPLEDLDPYYINKKTFIVLNKGKAIFRFSATSALYILTPFNPLRKIAIKILVHSLFSMLIMCTILTNCVFMTMSNPPDWTKNVEYTFTGIYTFESLIKIIARGFCLEDFTFLRDPWNWLDFTVITFAYVTEFVDLGNVSALRTFRVLRALKTISVIPGLKTIVGALIQSVKKLSDVMILTVFCLSVFALIGLQLFMGNLRNKCIQWPPTNASLEEHSIEKNITVNYNGTLINETVFEFDWKSYIQDSRYHYFLEGFLDALLCGNSSDAGQCPEGYMCVKAGRNPNYGYTSFDTFSWAFLSLFRLMTQDFWENLYQLTLRAAGKTYMIFFVLVIFLGSFYLINLILAVVAMAYEEQNQATLEEAEQKEAEFQQMIEQLKKQQEAAQQAATATASEHSREPSAAGRLSDSSSEASKLSSKSAKERRNRRKKRKQKEQSGGEEKDEDEFQKSESEDSIRRKGFRFSIEGNRLTYEKRYSSPHQSLLSIRGSLFSPRRNSRTSLFSFRGRAKDVGSENDFADDEHSTFEDNESRRDSLFVPRRHGERRNSNLSQTSRSSRMLAVFPANGKMHSTVDCNGVVSLVGGPSVPTSPVGQLLPEVIIDKPATDDNGTTTETEMRKRRSSSFHVSMDFLEDPSQRQRAMSIASILTNTVEELEESRQKCPPCWYKFSNIFLIWDCSPYWLKVKHVVNLVVMDPFVDLAITICIVLNTLFMAMEHYPMTDHFNNVLTVGNLVFTGIFTAEMFLKIIAMDPYYYFQEGWNIFDGFIVTLSLVELGLANVEGLSVLRSFRLLRVFKLAKSWPTLNMLIKIIGNSVGALGNLTLVLAIIVFIFAVVGMQLFGKSYKDCVCKIASDCQLPRWHMNDFFHSFLIVFRVLCGEWIETMWDCMEVAGQAMCLTVFMMVMVIGNLVVLNLFLALLLSSFSADNLAATDDDNEMNNLQIAVDRMHKGVAYVKRKIYEFIQQSFIRKQKILDEIKPLDDLNNKKDSCMSNHTAEIGKDLDYLKDVNGTTSGIGTGSSVEKYIIDESDYMSFINNPSLTVTVPIAVGESDFENLNTEDFSSESDLEESKEKLNESSSSSEGSTVDIGAPVEEQPVVEPEETLEPEACFTEGCVQRFKCCQINVEEGRGKQWWNLRRTCFRIVEHNWFETFIVFMILLSSGALAFEDIYIDQRKTIKTMLEYADKVFTYIFILEMLLKWVAYGYQTYFTNAWCWLDFLIVDVSLVSLTANALGYSELGAIKSLRTLRALRPLRALSRFEGMRVVVNALLGAIPSIMNVLLVCLIFWLIFSIMGVNLFAGKFYHCINTTTGDRFDIEDVNNHTDCLKLIERNETARWKNVKVNFDNVGFGYLSLLQVATFKGWMDIMYAAVDSRNVELQPKYEESLYMYLYFVIFIIFGSFFTLNLFIGVIIDNFNQQKKKFGGQDIFMTEEQKKYYNAMKKLGSKKPQKPIPRPGNKFQGMVFDFVTRQVFDISIMILICLNMVTMMVETDDQSEYVTTILSRINLVFIVLFTGECVLKLISLRHYYFTIGWNIFDFVVVILSIVGMFLAELIEKYFVSPTLFRVIRLARIGRILRLIKGAKGIRTLLFALMMSLPALFNIGLLLFLVMFIYAIFGMSNFAYVKREVGIDDMFNFETFGNSMICLFQITTSAGWDGLLAPILNSKPPDCDPNKVNPGSSVKGDCGNPSVGIFFFVSYIIISFLVVVNMYIAVILENFSVATEESAEPLSEDDFEMFYEVWEKFDPDATQFMEFEKLSQFAAALEPPLNLPQPNKLQLIAMDLPMVSGDRIHCLDILFAFTKRVLGESGEMDALRIQMEERFMASNPSKVSYQPITTTLKRKQEEVSAVIIQRAYRRHLLKRTVKQASFTYNKNKIKGGANLLIKEDMIIDRINENSITEKTDLTMSTAACPPSYDRVTKPIVEKHEQEGKDEKAKGK",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 129,
+        "end": 146,
+        "description": "Helical; Name=S1 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 153,
+        "end": 177,
+        "description": "Helical; Name=S2 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 189,
+        "end": 205,
+        "description": "Helical; Name=S3 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 214,
+        "end": 235,
+        "description": "Helical; Name=S4 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 246,
+        "end": 269,
+        "description": "Helical; Name=S5 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 398,
+        "end": 423,
+        "description": "Helical; Name=S6 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 769,
+        "end": 787,
+        "description": "Helical; Name=S1 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 798,
+        "end": 820,
+        "description": "Helical; Name=S2 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 831,
+        "end": 849,
+        "description": "Helical; Name=S3 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 855,
+        "end": 874,
+        "description": "Helical; Name=S4 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 892,
+        "end": 912,
+        "description": "Helical; Name=S5 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 966,
+        "end": 992,
+        "description": "Helical; Name=S6 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1219,
+        "end": 1237,
+        "description": "Helical; Name=S1 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1251,
+        "end": 1276,
+        "description": "Helical; Name=S2 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1279,
+        "end": 1304,
+        "description": "Helical; Name=S3 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1314,
+        "end": 1332,
+        "description": "Helical; Name=S4 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1346,
+        "end": 1369,
+        "description": "Helical; Name=S5 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1458,
+        "end": 1483,
+        "description": "Helical; Name=S6 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1542,
+        "end": 1560,
+        "description": "Helical; Name=S1 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1572,
+        "end": 1593,
+        "description": "Helical; Name=S2 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1602,
+        "end": 1623,
+        "description": "Helical; Name=S3 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1637,
+        "end": 1655,
+        "description": "Helical; Name=S4 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1666,
+        "end": 1688,
+        "description": "Helical; Name=S5 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1760,
+        "end": 1788,
+        "description": "Helical; Name=S6 of repeat IV"
+      },
+      {
+        "type": "Domain",
+        "start": 1915,
+        "end": 1944,
+        "description": "IQ"
+      },
+      {
+        "type": "Region",
+        "start": 1561,
+        "end": 1571,
+        "description": "S1-S2 loop of repeat IV"
+      },
+      {
+        "type": "Region",
+        "start": 1619,
+        "end": 1636,
+        "description": "S3b-S4 loop of repeat IV"
+      },
+      {
+        "type": "Site",
+        "start": 1574,
+        "end": 1574,
+        "description": "Key residue that permits the spider beta/delta-theraphotoxin-Pre1a to inhibit fast inactivation of the channel"
+      }
+    ],
+    "gene_family": "SCN_NA_CHANNEL",
+    "gnomad_constraint": {
+      "loeuf": 0.1067,
+      "pli": 1.0,
+      "mis_z": 8.7792
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "SCN2A": {
+    "gene_symbol": "SCN2A",
+    "uniprot_acc": "Q99250",
+    "protein_name": "Sodium channel protein type 2 subunit alpha",
+    "length": 2005,
+    "sequence": "MAQSVLVPPGPDSFRFFTRESLAAIEQRIAEEKAKRPKQERKDEDDENGPKPNSDLEAGKSLPFIYGDIPPEMVSVPLEDLDPYYINKKTFIVLNKGKAISRFSATPALYILTPFNPIRKLAIKILVHSLFNMLIMCTILTNCVFMTMSNPPDWTKNVEYTFTGIYTFESLIKILARGFCLEDFTFLRDPWNWLDFTVITFAYVTEFVDLGNVSALRTFRVLRALKTISVIPGLKTIVGALIQSVKKLSDVMILTVFCLSVFALIGLQLFMGNLRNKCLQWPPDNSSFEINITSFFNNSLDGNGTTFNRTVSIFNWDEYIEDKSHFYFLEGQNDALLCGNSSDAGQCPEGYICVKAGRNPNYGYTSFDTFSWAFLSLFRLMTQDFWENLYQLTLRAAGKTYMIFFVLVIFLGSFYLINLILAVVAMAYEEQNQATLEEAEQKEAEFQQMLEQLKKQQEEAQAAAAAASAESRDFSGAGGIGVFSESSSVASKLSSKSEKELKNRRKKKKQKEQSGEEEKNDRVRKSESEDSIRRKGFRFSLEGSRLTYEKRFSSPHQSLLSIRGSLFSPRRNSRASLFSFRGRAKDIGSENDFADDEHSTFEDNDSRRDSLFVPHRHGERRHSNVSQASRASRVLPILPMNGKMHSAVDCNGVVSLVGGPSTLTSAGQLLPEGTTTETEIRKRRSSSYHVSMDLLEDPTSRQRAMSIASILTNTMEELEESRQKCPPCWYKFANMCLIWDCCKPWLKVKHLVNLVVMDPFVDLAITICIVLNTLFMAMEHYPMTEQFSSVLSVGNLVFTGIFTAEMFLKIIAMDPYYYFQEGWNIFDGFIVSLSLMELGLANVEGLSVLRSFRLLRVFKLAKSWPTLNMLIKIIGNSVGALGNLTLVLAIIVFIFAVVGMQLFGKSYKECVCKISNDCELPRWHMHDFFHSFLIVFRVLCGEWIETMWDCMEVAGQTMCLTVFMMVMVIGNLVVLNLFLALLLSSFSSDNLAATDDDNEMNNLQIAVGRMQKGIDFVKRKIREFIQKAFVRKQKALDEIKPLEDLNNKKDSCISNHTTIEIGKDLNYLKDGNGTTSGIGSSVEKYVVDESDYMSFINNPSLTVTVPIAVGESDFENLNTEEFSSESDMEESKEKLNATSSSEGSTVDIGAPAEGEQPEVEPEESLEPEACFTEDCVRKFKCCQISIEEGKGKLWWNLRKTCYKIVEHNWFETFIVFMILLSSGALAFEDIYIEQRKTIKTMLEYADKVFTYIFILEMLLKWVAYGFQVYFTNAWCWLDFLIVDVSLVSLTANALGYSELGAIKSLRTLRALRPLRALSRFEGMRVVVNALLGAIPSIMNVLLVCLIFWLIFSIMGVNLFAGKFYHCINYTTGEMFDVSVVNNYSECKALIESNQTARWKNVKVNFDNVGLGYLSLLQVATFKGWMDIMYAAVDSRNVELQPKYEDNLYMYLYFVIFIIFGSFFTLNLFIGVIIDNFNQQKKKFGGQDIFMTEEQKKYYNAMKKLGSKKPQKPIPRPANKFQGMVFDFVTKQVFDISIMILICLNMVTMMVETDDQSQEMTNILYWINLVFIVLFTGECVLKLISLRYYYFTIGWNIFDFVVVILSIVGMFLAELIEKYFVSPTLFRVIRLARIGRILRLIKGAKGIRTLLFALMMSLPALFNIGLLLFLVMFIYAIFGMSNFAYVKREVGIDDMFNFETFGNSMICLFQITTSAGWDGLLAPILNSGPPDCDPDKDHPGSSVKGDCGNPSVGIFFFVSYIIISFLVVVNMYIAVILENFSVATEESAEPLSEDDFEMFYEVWEKFDPDATQFIEFAKLSDFADALDPPLLIAKPNKVQLIAMDLPMVSGDRIHCLDILFAFTKRVLGESGEMDALRIQMEERFMASNPSKVSYEPITTTLKRKQEEVSAIIIQRAYRRYLLKQKVKKVSSIYKKDKGKECDGTPIKEDTLIDKLNENSTPEKTDMTPSTTSPPSYDSVTKPEKEKFEKDKSEKEDKGKDIRESKK",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 130,
+        "end": 148,
+        "description": "Helical; Name=S1 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 156,
+        "end": 176,
+        "description": "Helical; Name=S2 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 191,
+        "end": 208,
+        "description": "Helical; Name=S3 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 215,
+        "end": 231,
+        "description": "Helical; Name=S4 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 251,
+        "end": 270,
+        "description": "Helical; Name=S5 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 402,
+        "end": 422,
+        "description": "Helical; Name=S6 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 760,
+        "end": 778,
+        "description": "Helical; Name=S1 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 790,
+        "end": 809,
+        "description": "Helical; Name=S2 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 824,
+        "end": 843,
+        "description": "Helical; Name=S3 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 846,
+        "end": 863,
+        "description": "Helical; Name=S4 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 880,
+        "end": 898,
+        "description": "Helical; Name=S5 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 962,
+        "end": 982,
+        "description": "Helical; Name=S6 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1210,
+        "end": 1227,
+        "description": "Helical; Name=S1 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1241,
+        "end": 1259,
+        "description": "Helical; Name=S2 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1274,
+        "end": 1292,
+        "description": "Helical; Name=S3 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1301,
+        "end": 1319,
+        "description": "Helical; Name=S4 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1337,
+        "end": 1356,
+        "description": "Helical; Name=S5 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1448,
+        "end": 1469,
+        "description": "Helical; Name=S6 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1533,
+        "end": 1550,
+        "description": "Helical; Name=S1 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1562,
+        "end": 1580,
+        "description": "Helical; Name=S2 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1593,
+        "end": 1610,
+        "description": "Helical; Name=S3 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1624,
+        "end": 1640,
+        "description": "Helical; Name=S4 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1660,
+        "end": 1677,
+        "description": "Helical; Name=S5 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1753,
+        "end": 1775,
+        "description": "Helical; Name=S6 of repeat IV"
+      },
+      {
+        "type": "Domain",
+        "start": 1905,
+        "end": 1934,
+        "description": "IQ"
+      },
+      {
+        "type": "Region",
+        "start": 917,
+        "end": 918,
+        "description": "Binds SCN2B"
+      },
+      {
+        "type": "Site",
+        "start": 330,
+        "end": 330,
+        "description": "Binds Mu-conotoxin KIIIA"
+      },
+      {
+        "type": "Site",
+        "start": 362,
+        "end": 362,
+        "description": "Binds Mu-conotoxin KIIIA"
+      },
+      {
+        "type": "Site",
+        "start": 909,
+        "end": 909,
+        "description": "Binds SCN2B; via carbonyl oxygen"
+      },
+      {
+        "type": "Site",
+        "start": 916,
+        "end": 916,
+        "description": "Binds Mu-conotoxin KIIIA; via amide nitrogen"
+      },
+      {
+        "type": "Site",
+        "start": 920,
+        "end": 920,
+        "description": "Binds Mu-conotoxin KIIIA; via carbonyl oxygen"
+      },
+      {
+        "type": "Site",
+        "start": 945,
+        "end": 945,
+        "description": "Binds Mu-conotoxin KIIIA"
+      },
+      {
+        "type": "Site",
+        "start": 949,
+        "end": 949,
+        "description": "Binds Mu-conotoxin KIIIA"
+      },
+      {
+        "type": "Site",
+        "start": 1374,
+        "end": 1374,
+        "description": "Binds Mu-conotoxin KIIIA; via amide nitrogen"
+      },
+      {
+        "type": "Site",
+        "start": 1429,
+        "end": 1429,
+        "description": "Binds Mu-conotoxin KIIIA"
+      },
+      {
+        "type": "Site",
+        "start": 1443,
+        "end": 1443,
+        "description": "Binds Mu-conotoxin KIIIA"
+      },
+      {
+        "type": "Site",
+        "start": 1489,
+        "end": 1489,
+        "description": "Important for channel closure"
+      }
+    ],
+    "gene_family": "SCN_NA_CHANNEL",
+    "gnomad_constraint": {
+      "loeuf": 0.154,
+      "pli": 1.0,
+      "mis_z": 10.0656
+    },
+    "n_clinvar_variants": 54,
+    "clinvar_pathogenic_fraction": 0.4815
+  },
+  "SCN5A": {
+    "gene_symbol": "SCN5A",
+    "uniprot_acc": "Q14524",
+    "protein_name": "Sodium channel protein type 5 subunit alpha",
+    "length": 2016,
+    "sequence": "MANFLLPRGTSSFRRFTRESLAAIEKRMAEKQARGSTTLQESREGLPEEEAPRPQLDLQASKKLPDLYGNPPQELIGEPLEDLDPFYSTQKTFIVLNKGKTIFRFSATNALYVLSPFHPIRRAAVKILVHSLFNMLIMCTILTNCVFMAQHDPPPWTKYVEYTFTAIYTFESLVKILARGFCLHAFTFLRDPWNWLDFSVIIMAYTTEFVDLGNVSALRTFRVLRALKTISVISGLKTIVGALIQSVKKLADVMVLTVFCLSVFALIGLQLFMGNLRHKCVRNFTALNGTNGSVEADGLVWESLDLYLSDPENYLLKNGTSDVLLCGNSSDAGTCPEGYRCLKAGENPDHGYTSFDSFAWAFLALFRLMTQDCWERLYQQTLRSAGKIYMIFFMLVIFLGSFYLVNLILAVVAMAYEEQNQATIAETEEKEKRFQEAMEMLKKEHEALTIRGVDTVSRSSLEMSPLAPVNSHERRSKRRKRMSSGTEECGEDRLPKSDSEDGPRAMNHLSLTRGLSRTSMKPRSSRGSIFTFRRRDLGSEADFADDENSTAGESESHHTSLLVPWPLRRTSAQGQPSPGTSAPGHALHGKKNSTVDCNGVVSLLGAGDPEATSPGSHLLRPVMLEHPPDTTTPSEEPGGPQMLTSQAPCVDGFEEPGARQRALSAVSVLTSALEELEESRHKCPPCWNRLAQRYLIWECCPLWMSIKQGVKLVVMDPFTDLTITMCIVLNTLFMALEHYNMTSEFEEMLQVGNLVFTGIFTAEMTFKIIALDPYYYFQQGWNIFDSIIVILSLMELGLSRMSNLSVLRSFRLLRVFKLAKSWPTLNTLIKIIGNSVGALGNLTLVLAIIVFIFAVVGMQLFGKNYSELRDSDSGLLPRWHMMDFFHAFLIIFRILCGEWIETMWDCMEVSGQSLCLLVFLLVMVIGNLVVLNLFLALLLSSFSADNLTAPDEDREMNNLQLALARIQRGLRFVKRTTWDFCCGLLRQRPQKPAALAAQGQLPSCIATPYSPPPPETEKVPPTRKETRFEEGEQPGQGTPGDPEPVCVPIAVAESDTDDQEEDEENSLGTEEESSKQQESQPVSGGPEAPPDSRTWSQVSATASSEAEASASQADWRQQWKAEPQAPGCGETPEDSCSEGSTADMTNTAELLEQIPDLGQDVKDPEDCFTEGCVRRCPCCAVDTTQAPGKVWWRLRKTCYHIVEHSWFETFIIFMILLSSGALAFEDIYLEERKTIKVLLEYADKMFTYVFVLEMLLKWVAYGFKKYFTNAWCWLDFLIVDVSLVSLVANTLGFAEMGPIKSLRTLRALRPLRALSRFEGMRVVVNALVGAIPSIMNVLLVCLIFWLIFSIMGVNLFAGKFGRCINQTEGDLPLNYTIVNNKSQCESLNLTGELYWTKVKVNFDNVGAGYLALLQVATFKGWMDIMYAAVDSRGYEEQPQWEYNLYMYIYFVIFIIFGSFFTLNLFIGVIIDNFNQQKKKLGGQDIFMTEEQKKYYNAMKKLGSKKPQKPIPRPLNKYQGFIFDIVTKQAFDVTIMFLICLNMVTMMVETDDQSPEKINILAKINLLFVAIFTGECIVKLAALRHYYFTNSWNIFDFVVVILSIVGTVLSDIIQKYFFSPTLFRVIRLARIGRILRLIRGAKGIRTLLFALMMSLPALFNIGLLLFLVMFIYSIFGMANFAYVKWEAGIDDMFNFQTFANSMLCLFQITTSAGWDGLLSPILNTGPPYCDPTLPNSNGSRGDCGSPAVGILFFTTYIIISFLIVVNMYIAIILENFSVATEESTEPLSEDDFDMFYEIWEKFDPEATQFIEYSVLSDFADALSEPLRIAKPNQISLINMDLPMVSGDRIHCMDILFAFTKRVLGESGEMDALKIQMEEKFMAANPSKISYEPITTTLRRKHEEVSAMVIQRAFRRHLLQRSLKHASFLFRQQAGSGLSEEDAPEREGLIAYVMSENFSRPLGPPSSSSISSTSFPPSYDSVTRATSDNLQVRGSDYSHSEDLADFPPSPDRDRESIV",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 130,
+        "end": 149,
+        "description": "Helical; Name=S1 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 158,
+        "end": 179,
+        "description": "Helical; Name=S2 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 189,
+        "end": 209,
+        "description": "Helical; Name=S3 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 217,
+        "end": 236,
+        "description": "Helical; Name=S4 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 250,
+        "end": 272,
+        "description": "Helical; Name=S5 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 387,
+        "end": 413,
+        "description": "Helical; Name=S6 of repeat I"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 720,
+        "end": 737,
+        "description": "Helical; Name=S1 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 747,
+        "end": 769,
+        "description": "Helical; Name=S2 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 776,
+        "end": 796,
+        "description": "Helical; Name=S3 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 807,
+        "end": 821,
+        "description": "Helical; Name=S4 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 839,
+        "end": 860,
+        "description": "Helical; Name=S5 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 913,
+        "end": 941,
+        "description": "Helical; Name=S6 of repeat II"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1204,
+        "end": 1225,
+        "description": "Helical; Name=S1 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1237,
+        "end": 1259,
+        "description": "Helical; Name=S2 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1269,
+        "end": 1291,
+        "description": "Helical; Name=S3 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1298,
+        "end": 1317,
+        "description": "Helical; Name=S4 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1331,
+        "end": 1355,
+        "description": "Helical; Name=S5 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1446,
+        "end": 1470,
+        "description": "Helical; Name=S6 of repeat III"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1529,
+        "end": 1547,
+        "description": "Helical; Name=S1 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1559,
+        "end": 1580,
+        "description": "Helical; Name=S2 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1590,
+        "end": 1612,
+        "description": "Helical; Name=S3 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1620,
+        "end": 1640,
+        "description": "Helical; Name=S4 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1651,
+        "end": 1679,
+        "description": "Helical; Name=S5 of repeat IV"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1746,
+        "end": 1771,
+        "description": "Helical; Name=S6 of repeat IV"
+      },
+      {
+        "type": "Domain",
+        "start": 1901,
+        "end": 1930,
+        "description": "IQ"
+      },
+      {
+        "type": "Region",
+        "start": 1839,
+        "end": 1901,
+        "description": "Interaction with FGF13"
+      },
+      {
+        "type": "Region",
+        "start": 1974,
+        "end": 1977,
+        "description": "Interaction with NEDD4, NEDD4L and WWP2"
+      }
+    ],
+    "gene_family": "SCN_NA_CHANNEL",
+    "gnomad_constraint": {
+      "loeuf": 0.3776,
+      "pli": 1.0,
+      "mis_z": 5.1285
+    },
+    "n_clinvar_variants": 55,
+    "clinvar_pathogenic_fraction": 0.4909
+  },
+  "KCNQ1": {
+    "gene_symbol": "KCNQ1",
+    "uniprot_acc": "P51787",
+    "protein_name": "Potassium voltage-gated channel subfamily KQT member 1",
+    "length": 676,
+    "sequence": "MAAASSPPRAERKRWGWGRLPGARRGSAGLAKKCPFSLELAEGGPAGGALYAPIAPGAPGPAPPASPAAPAAPPVASDLGPRPPVSLDPRVSIYSTRRPVLARTHVQGRVYNFLERPTGWKCFVYHFAVFLIVLVCLIFSVLSTIEQYAALATGTLFWMEIVLVVFFGTEYVVRLWSAGCRSKYVGLWGRLRFARKPISIIDLIVVVASMVVLCVGSKGQVFATSAIRGIRFLQILRMLHVDRQGGTWRLLGSVVFIHRQELITTLYIGFLGLIFSSYFVYLAEKDAVNESGRVEFGSYADALWWGVVTVTTIGYGDKVPQTWVGKTIASCFSVFAISFFALPAGILGSGFALKVQQKQRQKHFNRQIPAAASLIQTAWRCYAAENPDSSTWKIYIRKAPRSHTLLSPSPKPKKSVVVKKKKFKLDKDNGVTPGEKMLTVPHITCDPPEERRLDHFSVDGYDSSVRKSPTLLEVSMPHFMRTNSFAEDLDLEGETLLTPITHISQLREHHRATIKVIRRMQYFVAKKKFQQARKPYDVRDVIEQYSQGHLNLMVRIKELQRRLDQSIGKPSLFISVSEKSKDRGSNTIGARLNRVEDKVTQLDQRLALITDMLHQLLSLHGGSTPGSGGPPREGGAHITQPCGSGGSVDPELFLPSNTLPTYEQLTVPRRGPDEGS",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 121,
+        "end": 142,
+        "description": "Helical; Name=Segment S1"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 154,
+        "end": 176,
+        "description": "Helical; Name=Segment S2"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 193,
+        "end": 218,
+        "description": "Helical; Name=Segment S3"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 227,
+        "end": 242,
+        "description": "Helical; Voltage-sensor; Name=Segment S4"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 261,
+        "end": 283,
+        "description": "Helical; Name=Segment S5"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 323,
+        "end": 348,
+        "description": "Helical; Name=Segment S6"
+      },
+      {
+        "type": "Region",
+        "start": 238,
+        "end": 246,
+        "description": "Interaction with KCNE3"
+      },
+      {
+        "type": "Region",
+        "start": 370,
+        "end": 382,
+        "description": "Interaction with CALM"
+      },
+      {
+        "type": "Region",
+        "start": 515,
+        "end": 529,
+        "description": "Interaction with CALM; calcium-dependent"
+      },
+      {
+        "type": "Region",
+        "start": 535,
+        "end": 572,
+        "description": "Interaction with KCNE1 C-terminus"
+      },
+      {
+        "type": "Region",
+        "start": 588,
+        "end": 616,
+        "description": "Interaction with AKAP9"
+      },
+      {
+        "type": "Region",
+        "start": 589,
+        "end": 620,
+        "description": "C-terminal assembly domain (tetramerization)"
+      },
+      {
+        "type": "Binding site",
+        "start": 244,
+        "end": 244,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "KCN_K_CHANNEL",
+    "gnomad_constraint": {
+      "loeuf": 0.8593,
+      "pli": 0.0,
+      "mis_z": 2.1516
+    },
+    "n_clinvar_variants": 41,
+    "clinvar_pathogenic_fraction": 0.6829
+  },
+  "KCNH2": {
+    "gene_symbol": "KCNH2",
+    "uniprot_acc": "Q12809",
+    "protein_name": "Voltage-gated inwardly rectifying potassium channel KCNH2",
+    "length": 1159,
+    "sequence": "MPVRRGHVAPQNTFLDTIIRKFEGQSRKFIIANARVENCAVIYCNDGFCELCGYSRAEVMQRPCTCDFLHGPRTQRRAAAQIAQALLGAEERKVEIAFYRKDGSCFLCLVDVVPVKNEDGAVIMFILNFEVVMEKDMVGSPAHDTNHRGPPTSWLAPGRAKTFRLKLPALLALTARESSVRSGGAGGAGAPGAVVVDVDLTPAAPSSESLALDEVTAMDNHVAGLGPAEERRALVGPGSPPRSAPGQLPSPRAHSLNPDASGSSCSLARTRSRESCASVRRASSADDIEAMRAGVLPPPPRHASTGAMHPLRSGLLNSTSDSDLVRYRTISKIPQITLNFVDLKGDPFLASPTSDREIIAPKIKERTHNVTEKVTQVLSLGADVLPEYKLQAPRIHRWTILHYSPFKAVWDWLILLLVIYTAVFTPYSAAFLLKETEEGPPATECGYACQPLAVVDLIVDIMFIVDILINFRTTYVNANEEVVSHPGRIAVHYFKGWFLIDMVAAIPFDLLIFGSGSEELIGLLKTARLLRLVRVARKLDRYSEYGAAVLFLLMCTFALIAHWLACIWYAIGNMEQPHMDSRIGWLHNLGDQIGKPYNSSGLGGPSIKDKYVTALYFTFSSLTSVGFGNVSPNTNSEKIFSICVMLIGSLMYASIFGNVSAIIQRLYSGTARYHTQMLRVREFIRFHQIPNPLRQRLEEYFQHAWSYTNGIDMNAVLKGFPECLQADICLHLNRSLLQHCKPFRGATKGCLRALAMKFKTTHAPPGDTLVHAGDLLTALYFISRGSIEILRGDVVVAILGKNDIFGEPLNLYARPGKSNGDVRALTYCDLHKIHRDDLLEVLDMYPEFSDHFWSSLEITFNLRDTNMIPGSPGSTELEGGFSRQRKRKLSFRRRTDKDTEQPGEVSALGPGRAGAGPSSRGRPGGPWGESPSSGPSSPESSEDEGPGRSSSPLRLVPFSSPRPPGEPPGGEPLMEDCEKSSDTCNPLSGAFSGVSNIFSFWGDSRGRQYQELPRCPAPTPSLLNIPLSSPGRRPRGDVESRLDALQRQLNRLETRLSADMATVLQLLQRQMTLVPPAYSAVTTPGPGPTSTSPLLPVSPLPTLTLDSLSQVSQFMACEELPPGAPELPQEGPTRRLSLPGQLGALTSQPLHRHGSDPGS",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 404,
+        "end": 424,
+        "description": "Helical; Name=Segment S1"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 451,
+        "end": 471,
+        "description": "Helical; Name=Segment S2"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 496,
+        "end": 516,
+        "description": "Helical; Name=Segment S3"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 521,
+        "end": 541,
+        "description": "Helical; Voltage-sensor; Name=Segment S4"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 548,
+        "end": 568,
+        "description": "Helical; Name=Segment S5"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 639,
+        "end": 659,
+        "description": "Helical; Name=Segment S6"
+      },
+      {
+        "type": "Domain",
+        "start": 41,
+        "end": 70,
+        "description": "PAS"
+      },
+      {
+        "type": "Domain",
+        "start": 92,
+        "end": 144,
+        "description": "PAC"
+      },
+      {
+        "type": "Region",
+        "start": 742,
+        "end": 842,
+        "description": "cNMP-binding domain"
+      },
+      {
+        "type": "Motif",
+        "start": 624,
+        "end": 629,
+        "description": "Selectivity filter"
+      }
+    ],
+    "gene_family": "KCN_K_CHANNEL",
+    "gnomad_constraint": {
+      "loeuf": 0.484,
+      "pli": 0.9859,
+      "mis_z": 4.4324
+    },
+    "n_clinvar_variants": 48,
+    "clinvar_pathogenic_fraction": 0.5625
+  },
+  "KCNJ2": {
+    "gene_symbol": "KCNJ2",
+    "uniprot_acc": "P63252",
+    "protein_name": "Inward rectifier potassium channel 2",
+    "length": 427,
+    "sequence": "MGSVRTNRYSIVSSEEDGMKLATMAVANGFGNGKSKVHTRQQCRSRFVKKDGHCNVQFINVGEKGQRYLADIFTTCVDIRWRWMLVIFCLAFVLSWLFFGCVFWLIALLHGDLDASKEGKACVSEVNSFTAAFLFSIETQTTIGYGFRCVTDECPIAVFMVVFQSIVGCIIDAFIIGAVMAKMAKPKKRNETLVFSHNAVIAMRDGKLCLMWRVGNLRKSHLVEAHVRAQLLKSRITSEGEYIPLDQIDINVGFDSGIDRIFLVSPITIVHEIDEDSPLYDLSKQDIDNADFEIVVILEGMVEATAMTTQCRSSYLANEILWGHRYEPVLFEEKHYYKVDYSRFHKTYEVPNTPLCSARDLAEKKYILSNANSFCYENEVALTSKEEDDSENGVPESTSTDTPPDIDLHNQASVPLEPRPLRRESEI",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 82,
+        "end": 106,
+        "description": "Helical; Name=M1"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 157,
+        "end": 178,
+        "description": "Helical; Name=M2"
+      },
+      {
+        "type": "Region",
+        "start": 181,
+        "end": 208,
+        "description": "Polyphosphoinositide (PIP2)-binding"
+      },
+      {
+        "type": "Motif",
+        "start": 142,
+        "end": 147,
+        "description": "Selectivity filter"
+      },
+      {
+        "type": "Motif",
+        "start": 425,
+        "end": 427,
+        "description": "PDZ-binding"
+      },
+      {
+        "type": "Binding site",
+        "start": 255,
+        "end": 255,
+        "description": "Binding site"
+      },
+      {
+        "type": "Site",
+        "start": 172,
+        "end": 172,
+        "description": "Role in the control of polyamine-mediated channel gating and in the blocking by intracellular magnesium"
+      }
+    ],
+    "gene_family": "KCN_K_CHANNEL",
+    "gnomad_constraint": {
+      "loeuf": 0.6838,
+      "pli": 0.2328,
+      "mis_z": 4.202
+    },
+    "n_clinvar_variants": 31,
+    "clinvar_pathogenic_fraction": 0.9032
+  },
+  "MYH7": {
+    "gene_symbol": "MYH7",
+    "uniprot_acc": "P12883",
+    "protein_name": "Myosin-7",
+    "length": 1935,
+    "sequence": "MGDSEMAVFGAAAPYLRKSEKERLEAQTRPFDLKKDVFVPDDKQEFVKAKIVSREGGKVTAETEYGKTVTVKEDQVMQQNPPKFDKIEDMAMLTFLHEPAVLYNLKDRYGSWMIYTYSGLFCVTVNPYKWLPVYTPEVVAAYRGKKRSEAPPHIFSISDNAYQYMLTDRENQSILITGESGAGKTVNTKRVIQYFAVIAAIGDRSKKDQSPGKGTLEDQIIQANPALEAFGNAKTVRNDNSSRFGKFIRIHFGATGKLASADIETYLLEKSRVIFQLKAERDYHIFYQILSNKKPELLDMLLITNNPYDYAFISQGETTVASIDDAEELMATDNAFDVLGFTSEEKNSMYKLTGAIMHFGNMKFKLKQREEQAEPDGTEEADKSAYLMGLNSADLLKGLCHPRVKVGNEYVTKGQNVQQVIYATGALAKAVYERMFNWMVTRINATLETKQPRQYFIGVLDIAGFEIFDFNSFEQLCINFTNEKLQQFFNHHMFVLEQEEYKKEGIEWTFIDFGMDLQACIDLIEKPMGIMSILEEECMFPKATDMTFKAKLFDNHLGKSANFQKPRNIKGKPEAHFSLIHYAGIVDYNIIGWLQKNKDPLNETVVGLYQKSSLKLLSTLFANYAGADAPIEKGKGKAKKGSSFQTVSALHRENLNKLMTNLRSTHPHFVRCIIPNETKSPGVMDNPLVMHQLRCNGVLEGIRICRKGFPNRILYGDFRQRYRILNPAAIPEGQFIDSRKGAEKLLSSLDIDHNQYKFGHTKVFFKAGLLGLLEEMRDERLSRIITRIQAQSRGVLARMEYKKLLERRDSLLVIQWNIRAFMGVKNWPWMKLYFKIKPLLKSAEREKEMASMKEEFTRLKEALEKSEARRKELEEKMVSLLQEKNDLQLQVQAEQDNLADAEERCDQLIKNKIQLEAKVKEMNERLEDEEEMNAELTAKKRKLEDECSELKRDIDDLELTLAKVEKEKHATENKVKNLTEEMAGLDEIIAKLTKEKKALQEAHQQALDDLQAEEDKVNTLTKAKVKLEQQVDDLEGSLEQEKKVRMDLERAKRKLEGDLKLTQESIMDLENDKQQLDERLKKKDFELNALNARIEDEQALGSQLQKKLKELQARIEELEEELEAERTARAKVEKLRSDLSRELEEISERLEEAGGATSVQIEMNKKREAEFQKMRRDLEEATLQHEATAAALRKKHADSVAELGEQIDNLQRVKQKLEKEKSEFKLELDDVTSNMEQIIKAKANLEKMCRTLEDQMNEHRSKAEETQRSVNDLTSQRAKLQTENGELSRQLDEKEALISQLTRGKLTYTQQLEDLKRQLEEEVKAKNALAHALQSARHDCDLLREQYEEETEAKAELQRVLSKANSEVAQWRTKYETDAIQRTEELEEAKKKLAQRLQEAEEAVEAVNAKCSSLEKTKHRLQNEIEDLMVDVERSNAAAAALDKKQRNFDKILAEWKQKYEESQSELESSQKEARSLSTELFKLKNAYEESLEHLETFKRENKNLQEEISDLTEQLGSSGKTIHELEKVRKQLEAEKMELQSALEEAEASLEHEEGKILRAQLEFNQIKAEIERKLAEKDEEMEQAKRNHLRVVDSLQTSLDAETRSRNEALRVKKKMEGDLNEMEIQLSHANRMAAEAQKQVKSLQSLLKDTQIQLDDAVRANDDLKENIAIVERRNNLLQAELEELRAVVEQTERSRKLAEQELIETSERVQLLHSQNTSLINQKKKMDADLSQLQTEVEEAVQECRNAEEKAKKAITDAAMMAEELKKEQDTSAHLERMKKNMEQTIKDLQHRLDEAEQIALKGGKKQLQKLEARVRELENELEAEQKRNAESVKGMRKSERRIKELTYQTEEDRKNLLRLQDLVDKLQLKVKAYKRQAEEAEEQANTNLSKFRKVQHELDEAEERADIAESQVNKLRAKSRDIGTKGLNEE",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 32,
+        "end": 81,
+        "description": "Myosin N-terminal SH3-like"
+      },
+      {
+        "type": "Domain",
+        "start": 85,
+        "end": 778,
+        "description": "Myosin motor"
+      },
+      {
+        "type": "Domain",
+        "start": 781,
+        "end": 810,
+        "description": "IQ"
+      },
+      {
+        "type": "Region",
+        "start": 655,
+        "end": 677,
+        "description": "Actin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 757,
+        "end": 771,
+        "description": "Actin-binding"
+      },
+      {
+        "type": "Binding site",
+        "start": 178,
+        "end": 185,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "SARCOMERE_MYOSIN",
+    "gnomad_constraint": {
+      "loeuf": 0.6625,
+      "pli": 0.0,
+      "mis_z": 7.3787
+    },
+    "n_clinvar_variants": 45,
+    "clinvar_pathogenic_fraction": 0.6222
+  },
+  "MYH6": {
+    "gene_symbol": "MYH6",
+    "uniprot_acc": "P13533",
+    "protein_name": "Myosin-6",
+    "length": 1939,
+    "sequence": "MTDAQMADFGAAAQYLRKSEKERLEAQTRPFDIRTECFVPDDKEEFVKAKILSREGGKVIAETENGKTVTVKEDQVLQQNPPKFDKIEDMAMLTFLHEPAVLFNLKERYAAWMIYTYSGLFCVTVNPYKWLPVYNAEVVAAYRGKKRSEAPPHIFSISDNAYQYMLTDRENQSILITGESGAGKTVNTKRVIQYFASIAAIGDRGKKDNANANKGTLEDQIIQANPALEAFGNAKTVRNDNSSRFGKFIRIHFGATGKLASADIETYLLEKSRVIFQLKAERNYHIFYQILSNKKPELLDMLLVTNNPYDYAFVSQGEVSVASIDDSEELMATDSAFDVLGFTSEEKAGVYKLTGAIMHYGNMKFKQKQREEQAEPDGTEDADKSAYLMGLNSADLLKGLCHPRVKVGNEYVTKGQSVQQVYYSIGALAKAVYEKMFNWMVTRINATLETKQPRQYFIGVLDIAGFEIFDFNSFEQLCINFTNEKLQQFFNHHMFVLEQEEYKKEGIEWTFIDFGMDLQACIDLIEKPMGIMSILEEECMFPKATDMTFKAKLYDNHLGKSNNFQKPRNIKGKQEAHFSLIHYAGTVDYNILGWLEKNKDPLNETVVALYQKSSLKLMATLFSSYATADTGDSGKSKGGKKKGSSFQTVSALHRENLNKLMTNLRTTHPHFVRCIIPNERKAPGVMDNPLVMHQLRCNGVLEGIRICRKGFPNRILYGDFRQRYRILNPVAIPEGQFIDSRKGTEKLLSSLDIDHNQYKFGHTKVFFKAGLLGLLEEMRDERLSRIITRMQAQARGQLMRIEFKKIVERRDALLVIQWNIRAFMGVKNWPWMKLYFKIKPLLKSAETEKEMATMKEEFGRIKETLEKSEARRKELEEKMVSLLQEKNDLQLQVQAEQDNLNDAEERCDQLIKNKIQLEAKVKEMNERLEDEEEMNAELTAKKRKLEDECSELKKDIDDLELTLAKVEKEKHATENKVKNLTEEMAGLDEIIAKLTKEKKALQEAHQQALDDLQVEEDKVNSLSKSKVKLEQQVDDLEGSLEQEKKVRMDLERAKRKLEGDLKLTQESIMDLENDKLQLEEKLKKKEFDINQQNSKIEDEQVLALQLQKKLKENQARIEELEEELEAERTARAKVEKLRSDLSRELEEISERLEEAGGATSVQIEMNKKREAEFQKMRRDLEEATLQHEATAAALRKKHADSVAELGEQIDNLQRVKQKLEKEKSEFKLELDDVTSNMEQIIKAKANLEKVSRTLEDQANEYRVKLEEAQRSLNDFTTQRAKLQTENGELARQLEEKEALISQLTRGKLSYTQQMEDLKRQLEEEGKAKNALAHALQSARHDCDLLREQYEEETEAKAELQRVLSKANSEVAQWRTKYETDAIQRTEELEEAKKKLAQRLQDAEEAVEAVNAKCSSLEKTKHRLQNEIEDLMVDVERSNAAAAALDKKQRNFDKILAEWKQKYEESQSELESSQKEARSLSTELFKLKNAYEESLEHLETFKRENKNLQEEISDLTEQLGEGGKNVHELEKVRKQLEVEKLELQSALEEAEASLEHEEGKILRAQLEFNQIKAEIERKLAEKDEEMEQAKRNHQRVVDSLQTSLDAETRSRNEVLRVKKKMEGDLNEMEIQLSHANRMAAEAQKQVKSLQSLLKDTQIQLDDAVRANDDLKENIAIVERRNNLLQAELEELRAVVEQTERSRKLAEQELIETSERVQLLHSQNTSLINQKKKMESDLTQLQSEVEEAVQECRNAEEKAKKAITDAAMMAEELKKEQDTSAHLERMKKNMEQTIKDLQHRLDEAEQIALKGGKKQLQKLEARVRELEGELEAEQKRNAESVKGMRKSERRIKELTYQTEEDKKNLLRLQDLVDKLQLKVKAYKRQAEEAEEQANTNLSKFRKVQHELDEAEERADIAESQVNKLRAKSRDIGAKQKMHDEE",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 32,
+        "end": 81,
+        "description": "Myosin N-terminal SH3-like"
+      },
+      {
+        "type": "Domain",
+        "start": 85,
+        "end": 780,
+        "description": "Myosin motor"
+      },
+      {
+        "type": "Domain",
+        "start": 783,
+        "end": 812,
+        "description": "IQ"
+      },
+      {
+        "type": "Region",
+        "start": 657,
+        "end": 679,
+        "description": "Actin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 759,
+        "end": 773,
+        "description": "Actin-binding"
+      },
+      {
+        "type": "Binding site",
+        "start": 178,
+        "end": 185,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "SARCOMERE_MYOSIN",
+    "gnomad_constraint": {
+      "loeuf": 0.6545,
+      "pli": 0.0,
+      "mis_z": 4.2038
+    },
+    "n_clinvar_variants": 32,
+    "clinvar_pathogenic_fraction": 0.1562
+  },
+  "TNNT2": {
+    "gene_symbol": "TNNT2",
+    "uniprot_acc": "P45379",
+    "protein_name": "Troponin T, cardiac muscle",
+    "length": 298,
+    "sequence": "MSDIEEVVEEYEEEEQEEAAVEEEEDWREDEDEQEEAAEEDAEAEAETEETRAEEDEEEEEAKEAEDGPMEESKPKPRSFMPNLVPPKIPDGERVDFDDIHRKRMEKDLNELQALIEAHFENRKKEEEELVSLKDRIERRRAERAEQQRIRNEREKERQNRLAEERARREEEENRRKAEDEARKKKALSNMMHFGGYIQKQAQTERKSGKRQTEREKKKKILAERRKVLAIDHLNEDQLREKAKELWQSIYNLEAEKFDLQEKFKQQKYEINVLRNRINDNQKVSKTRGKAKVTGRWK",
+    "domains": [],
+    "gene_family": "SARCOMERE_MYOSIN",
+    "gnomad_constraint": {
+      "loeuf": 0.7249,
+      "pli": 0.0,
+      "mis_z": 2.3332
+    },
+    "n_clinvar_variants": 31,
+    "clinvar_pathogenic_fraction": 0.871
+  },
+  "BRCA1": {
+    "gene_symbol": "BRCA1",
+    "uniprot_acc": "P38398",
+    "protein_name": "Breast cancer type 1 susceptibility protein",
+    "length": 1863,
+    "sequence": "MDLSALRVEEVQNVINAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQKKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIICAFQLDTGLEYANSYNFAKKENNSPEHLKDEVSIIQSMGYRNRAKRLLQSEPENPSLQETSLSVQLSNLGTVRTLRTKQRIQPQKTSVYIELGSDSSEDTVNKATYCSVGDQELLQITPQGTRDEISLDSAKKAACEFSETDVTNTEHHQPSNNDLNTTEKRAAERHPEKYQGSSVSNLHVEPCGTNTHASSLQHENSSLLLTKDRMNVEKAEFCNKSKQPGLARSQHNRWAGSKETCNDRRTPSTEKKVDLNADPLCERKEWNKQKLPCSENPRDTEDVPWITLNSSIQKVNEWFSRSDELLGSDDSHDGESESNAKVADVLDVLNEVDEYSGSSEKIDLLASDPHEALICKSERVHSKSVESNIEDKIFGKTYRKKASLPNLSHVTENLIIGAFVTEPQIIQERPLTNKLKRKRRPTSGLHPEDFIKKADLAVQKTPEMINQGTNQTEQNGQVMNITNSGHENKTKGDSIQNEKNPNPIESLEKESAFKTKAEPISSSISNMELELNIHNSKAPKKNRLRRKSSTRHIHALELVVSRNLSPPNCTELQIDSCSSSEEIKKKKYNQMPVRHSRNLQLMEGKEPATGAKKSNKPNEQTSKRHDSDTFPELKLTNAPGSFTKCSNTSELKEFVNPSLPREEKEEKLETVKVSNNAEDPKDLMLSGERVLQTERSVESSSISLVPGTDYGTQESISLLEVSTLGKAKTEPNKCVSQCAAFENPKGLIHGCSKDNRNDTEGFKYPLGHEVNHSRETSIEMEESELDAQYLQNTFKVSKRQSFAPFSNPGNAEEECATFSAHSGSLKKQSPKVTFECEQKEENQGKNESNIKPVQTVNITAGFPVVGQKDKPVDNAKCSIKGGSRFCLSSQFRGNETGLITPNKHGLLQNPYRIPPLFPIKSFVKTKCKKNLLEENFEEHSMSPEREMGNENIPSTVSTISRNNIRENVFKEASSSNINEVGSSTNEVGSSINEIGSSDENIQAELGRNRGPKLNAMLRLGVLQPEVYKQSLPGSNCKHPEIKKQEYEEVVQTVNTDFSPYLISDNLEQPMGSSHASQVCSETPDDLLDDGEIKEDTSFAENDIKESSAVFSKSVQKGELSRSPSPFTHTHLAQGYRRGAKKLESSEENLSSEDEELPCFQHLLFGKVNNIPSQSTRHSTVATECLSKNTEENLLSLKNSLNDCSNQVILAKASQEHHLSEETKCSASLFSSQCSELEDLTANTNTQDPFLIGSSKQMRHQSESQGVGLSDKELVSDDEERGTGLEENNQEEQSMDSNLGEAASGCESETSVSEDCSGLSSQSDILTTQQRDTMQHNLIKLQQEMAELEAVLEQHGSQPSNSYPSIISDSSALEDLRNPEQSTSEKAVLTSQKSSEYPISQNPEGLSADKFEVSADSSTSKNKEPGVERSSPSKCPSLDDRWYMHSCSGSLQNRNYPSQEELIKVVDVEEQQLEESGPHDLTETSYLPRQDLEGTPYLESGISLFSDDPESDPSEDRAPESARVGNIPSSTSALKVPQLKVAESAQSPAAAHTTDTAGYNAMEESVSREKPELTASTERVNKRMSMVVSGLTPEEFMLVYKFARKHHITLTNLITEETTHVVMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKMLNEHDFEVRGDVVNGRNHQGPKRARESQDRKIFRGLEICCYGPFTNMPTDQLEWMVQLCGASVVKELSSFTLGTGVHPIVVVQPDAWTEDNGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPHSHY",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 1642,
+        "end": 1736,
+        "description": "BRCT 1"
+      },
+      {
+        "type": "Domain",
+        "start": 1756,
+        "end": 1855,
+        "description": "BRCT 2"
+      },
+      {
+        "type": "Zinc finger",
+        "start": 24,
+        "end": 65,
+        "description": "RING-type"
+      },
+      {
+        "type": "Region",
+        "start": 1397,
+        "end": 1424,
+        "description": "Interaction with PALB2"
+      }
+    ],
+    "gene_family": "HRR_TUMOR_SUPPRESSOR",
+    "gnomad_constraint": {
+      "loeuf": 0.9276,
+      "pli": 0.0,
+      "mis_z": 1.7336
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "BRCA2": {
+    "gene_symbol": "BRCA2",
+    "uniprot_acc": "P51587",
+    "protein_name": "Breast cancer type 2 susceptibility protein",
+    "length": 3418,
+    "sequence": "MPIGSKERPTFFEIFKTRCNKADLGPISLNWFEELSSEAPPYNSEPAEESEHKNNNYEPNLFKTPQRKPSYNQLASTPIIFKEQGLTLPLYQSPVKELDKFKLDLGRNVPNSRHKSLRTVKTKMDQADDVSCPLLNSCLSESPVVLQCTHVTPQRDKSVVCGSLFHTPKFVKGRQTPKHISESLGAEVDPDMSWSSSLATPPTLSSTVLIVRNEEASETVFPHDTTANVKSYFSNHDESLKKNDRFIASVTDSENTNQREAASHGFGKTSGNSFKVNSCKDHIGKSMPNVLEDEVYETVVDTSEEDSFSLCFSKCRTKNLQKVRTSKTRKKIFHEANADECEKSKNQVKEKYSFVSEVEPNDTDPLDSNVANQKPFESGSDKISKEVVPSLACEWSQLTLSGLNGAQMEKIPLLHISSCDQNISEKDLLDTENKRKKDFLTSENSLPRISSLPKSEKPLNEETVVNKRDEEQHLESHTDCILAVKQAISGTSPVASSFQGIKKSIFRIRESPKETFNASFSGHMTDPNFKKETEASESGLEIHTVCSQKEDSLCPNLIDNGSWPATTTQNSVALKNAGLISTLKKKTNKFIYAIHDETSYKGKKIPKDQKSELINCSAQFEANAFEAPLTFANADSGLLHSSVKRSCSQNDSEEPTLSLTSSFGTILRKCSRNETCSNNTVISQDLDYKEAKCNKEKLQLFITPEADSLSCLQEGQCENDPKSKKVSDIKEEVLAAACHPVQHSKVEYSDTDFQSQKSLLYDHENASTLILTPTSKDVLSNLVMISRGKESYKMSDKLKGNNYESDVELTKNIPMEKNQDVCALNENYKNVELLPPEKYMRVASPSRKVQFNQNTNLRVIQKNQEETTSISKITVNPDSEELFSDNENNFVFQVANERNNLALGNTKELHETDLTCVNEPIFKNSTMVLYGDTGDKQATQVSIKKDLVYVLAEENKNSVKQHIKMTLGQDLKSDISLNIDKIPEKNNDYMNKWAGLLGPISNHSFGGSFRTASNKEIKLSEHNIKKSKMFFKDIEEQYPTSLACVEIVNTLALDNQKKLSKPQSINTVSAHLQSSVVVSDCKNSHITPQMLFSKQDFNSNHNLTPSQKAEITELSTILEESGSQFEFTQFRKPSYILQKSTFEVPENQMTILKTTSEECRDADLHVIMNAPSIGQVDSSKQFEGTVEIKRKFAGLLKNDCNKSASGYLTDENEVGFRGFYSAHGTKLNVSTEALQKAVKLFSDIENISEETSAEVHPISLSSSKCHDSVVSMFKIENHNDKTVSEKNNKCQLILQNNIEMTTGTFVEEITENYKRNTENEDNKYTAASRNSHNLEFDGSDSSKNDTVCIHKDETDLLFTDQHNICLKLSGQFMKEGNTQIKEDLSDLTFLEVAKAQEACHGNTSNKEQLTATKTEQNIKDFETSDTFFQTASGKNISVAKESFNKIVNFFDQKPEELHNFSLNSELHSDIRKNKMDILSYEETDIVKHKILKESVPVGTGNQLVTFQGQPERDEKIKEPTLLGFHTASGKKVKIAKESLDKVKNLFDEKEQGTSEITSFSHQWAKTLKYREACKDLELACETIEITAAPKCKEMQNSLNNDKNLVSIETVVPPKLLSDNLCRQTENLKTSKSIFLKVKVHENVEKETAKSPATCYTNQSPYSVIENSALAFYTSCSRKTSVSQTSLLEAKKWLREGIFDGQPERINTADYVGNYLYENNSNSTIAENDKNHLSEKQDTYLSNSSMSNSYSYHSDEVYNDSGYLSKNKLDSGIEPVLKNVEDQKNTSFSKVISNVKDANAYPQTVNEDICVEELVTSSSPCKNKNAAIKLSISNSNNFEVGPPAFRIASGKIVCVSHETIKKVKDIFTDSFSKVIKENNENKSKICQTKIMAGCYEALDDSEDILHNSLDNDECSTHSHKVFADIQSEEILQHNQNMSGLEKVSKISPCDVSLETSDICKCSIGKLHKSVSSANTCGIFSTASGKSVQVSDASLQNARQVFSEIEDSTKQVFSKVLFKSNEHSDQLTREENTAIRTPEHLISQKGFSYNVVNSSAFSGFSTASGKQVSILESSLHKVKGVLEEFDLIRTEHSLHYSPTSRQNVSKILPRVDKRNPEHCVNSEMEKTCSKEFKLSNNLNVEGGSSENNHSIKVSPYLSQFQQDKQQLVLGTKVSLVENIHVLGKEQASPKNVKMEIGKTETFSDVPVKTNIEVCSTYSKDSENYFETEAVEIAKAFMEDDELTDSKLPSHATHSLFTCPENEEMVLSNSRIGKRRGEPLILVGEPSIKRNLLNEFDRIIENQEKSLKASKSTPDGTIKDRRLFMHHVSLEPITCVPFRTTKERQEIQNPNFTAPGQEFLSKSHLYEHLTLEKSSSNLAVSGHPFYQVSATRNEKMRHLITTGRPTKVFVPPFKTKSHFHRVEQCVRNINLEENRQKQNIDGHGSDDSKNKINDNEIHQFNKNNSNQAVAVTFTKCEEEPLDLITSLQNARDIQDMRIKKKQRQRVFPQPGSLYLAKTSTLPRISLKAAVGGQVPSACSHKQLYTYGVSKHCIKINSKNAESFQFHTEDYFGKESLWTGKGIQLADGGWLIPSNDGKAGKEEFYRALCDTPGVDPKLISRIWVYNHYRWIIWKLAAMECAFPKEFANRCLSPERVLLQLKYRYDTEIDRSRRSAIKKIMERDDTAAKTLVLCVSDIISLSANISETSSNKTSSADTQKVAIIELTDGWYAVKAQLDPPLLAVLKNGRLTVGQKIILHGAELVGSPDACTPLEAPESLMLKISANSTRPARWYTKLGFFPDPRPFPLPLSSLFSDGGNVGCVDVIIQRAYPIQWMEKTSSGLYIFRNEREEEKEAAKYVEAQQKRLEALFTKIQEEFEEHEENTTKPYLPSRALTRQQVRALQDGAELYEAVKNAADPAYLEGYFSEEQLRALNNHRQMLNDKKQAQIQLEIRKAMESAEQKEQGLSRDVTTVWKLRIVSYSKKEKDSVILSIWRPSSDLYSLLTEGKRYRIYHLATSKSKSKSERANIQLAATKKTQYQQLPVSDEILFQIYQPREPLHFSKFLDPDFQPSCSEVDLIGFVVSVVKKTGLAPFVYLSDECYNLLAIKFWIDLNEDIIKPHMLIAASNLQWRPESKSGLLTLFAGDFSVFSASPKEGHFQETFNKMKNTVENIDILCNEAENKLMHILHANDPKWSTPTKDCTSGPYTAQIIPGTGNKLLMSSPNCEIYYQSPLSLCMAKRKSVSTPVSAQMTSKSCKGEKEIDDQKNCKKRRALDFLSRLPLPPPVSPICTFVSPAAQKAFQPPRSCGTKYETPIKKKELNSPQMTPFKKFNEISLLESNSIADEELALINTQALLSGSTGEKQFISVSESTRTAPTSSEDYLRLKRRCTTSLIKEQESSQASTEECEKNKQDTITTKKYI",
+    "domains": [
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 40,
+        "description": "Interaction with PALB2"
+      },
+      {
+        "type": "Region",
+        "start": 639,
+        "end": 1000,
+        "description": "Interaction with NPM1"
+      },
+      {
+        "type": "Region",
+        "start": 1003,
+        "end": 2082,
+        "description": "Interaction with RAD51"
+      },
+      {
+        "type": "Region",
+        "start": 1338,
+        "end": 1781,
+        "description": "Interaction with POLH"
+      },
+      {
+        "type": "Region",
+        "start": 1410,
+        "end": 1595,
+        "description": "Required for stimulation of POLH DNA polymerization activity"
+      },
+      {
+        "type": "Region",
+        "start": 2270,
+        "end": 2337,
+        "description": "Interaction with HSF2BP"
+      },
+      {
+        "type": "Region",
+        "start": 2350,
+        "end": 2545,
+        "description": "Interaction with FANCD2"
+      },
+      {
+        "type": "Region",
+        "start": 2481,
+        "end": 2832,
+        "description": "Interaction with SEM1"
+      },
+      {
+        "type": "Region",
+        "start": 3265,
+        "end": 3330,
+        "description": "TR2 region"
+      },
+      {
+        "type": "Motif",
+        "start": 2682,
+        "end": 2698,
+        "description": "Nuclear export signal; masked by interaction with SEM1"
+      }
+    ],
+    "gene_family": "HRR_TUMOR_SUPPRESSOR",
+    "gnomad_constraint": {
+      "loeuf": 0.8241,
+      "pli": 0.0,
+      "mis_z": -0.0338
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "PALB2": {
+    "gene_symbol": "PALB2",
+    "uniprot_acc": "Q86YC2",
+    "protein_name": "Partner and localizer of BRCA2",
+    "length": 1186,
+    "sequence": "MDEPPGKPLSCEEKEKLKEKLAFLKREYSKTLARLQRAQRAEKIKHSIKKTVEEQDCLSQQDLSPQLKHSEPKNKICVYDKLHIKTHLDEETGEKTSITLDVGPESFNPGDGPGGLPIQRTDDTQEHFPHRVSDPSGEQKQKLPSRRKKQQKRTFISQERDCVFGTDSLRLSGKRLKEQEEISSKNPARSPVTEIRTHLLSLKSELPDSPEPVTEINEDSVLIPPTAQPEKGVDTFLRRPNFTRATTVPLQTLSDSGSSQHLEHIPPKGSSELTTHDLKNIRFTSPVSLEAQGKKMTVSTDNLLVNKAISKSGQLPTSSNLEANISCSLNELTYNNLPANENQNLKEQNQTEKSLKSPSDTLDGRNENLQESEILSQPKSLSLEATSPLSAEKHSCTVPEGLLFPAEYYVRTTRSMSNCQRKVAVEAVIQSHLDVKKKGFKNKNKDASKNLNLSNEETDQSEIRMSGTCTGQPSSRTSQKLLSLTKVSSPAGPTEDNDLSRKAVAQAPGRRYTGKRKSACTPASDHCEPLLPTSSLSIVNRSKEEVTSHKYQHEKLFIQVKGKKSRHQKEDSLSWSNSAYLSLDDDAFTAPFHRDGMLSLKQLLSFLSITDFQLPDEDFGPLKLEKVKSCSEKPVEPFESKMFGERHLKEGSCIFPEELSPKRMDTEMEDLEEDLIVLPGKSHPKRPNSQSQHTKTGLSSSILLYTPLNTVAPDDNDRPTTDMCSPAFPILGTTPAFGPQGSYEKASTEVAGRTCCTPQLAHLKDSVCLASDTKQFDSSGSPAKPHTTLQVSGRQGQPTCDCDSVPPGTPPPIESFTFKENQLCRNTCQELHKHSVEQTETAELPASDSINPGNLQLVSELKNPSGSCSVDVSAMFWERAGCKEPCIITACEDVVSLWKALDAWQWEKLYTWHFAEVPVLQIVPVPDVYNLVCVALGNLEIREIRALFCSSDDESEKQVLLKSGNIKAVLGLTKRRLVSSSGTLSDQQVEVMTFAEDGGGKENQFLMPPEETILTFAEVQGMQEALLGTTIMNNIVIWNLKTGQLLKKMHIDDSYQASVCHKAYSEMGLLFIVLSHPCAKESESLRSPVFQLIVINPKTTLSVGVMLYCLPPGQAGRFLEGDVKDHCAAAILTSGTIAIWDLLLGQCTALLPPVSDQHWSFVKWSGTDSHLLAGQKDGNIFVYHYS",
+    "domains": [
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 579,
+        "description": "DNA-binding (with the preference D loop > dsDNA > ssDNA)"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 319,
+        "description": "Interaction with BRCA1"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 200,
+        "description": "Interaction with RAD51"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 160,
+        "description": "Required for its oligomerization and is important for its focal concentration at DNA damage sites"
+      },
+      {
+        "type": "Region",
+        "start": 395,
+        "end": 446,
+        "description": "ChAM (Chromatin-association motif); required for chromatin association, mediates nucleosome association"
+      },
+      {
+        "type": "Region",
+        "start": 775,
+        "end": 1186,
+        "description": "Required for interaction with POLH and POLH DNA synthesis stimulation"
+      },
+      {
+        "type": "Region",
+        "start": 853,
+        "end": 1186,
+        "description": "Interaction with RAD51, BRCA2 and POLH"
+      }
+    ],
+    "gene_family": "HRR_TUMOR_SUPPRESSOR",
+    "gnomad_constraint": {
+      "loeuf": 0.9176,
+      "pli": 0.0,
+      "mis_z": 0.0672
+    },
+    "n_clinvar_variants": 37,
+    "clinvar_pathogenic_fraction": 0.2432
+  },
+  "MLH1": {
+    "gene_symbol": "MLH1",
+    "uniprot_acc": "P40692",
+    "protein_name": "DNA mismatch repair protein Mlh1",
+    "length": 756,
+    "sequence": "MSFVAGVIRRLDETVVNRIAAGEVIQRPANAIKEMIENCLDAKSTSIQVIVKEGGLKLIQIQDNGTGIRKEDLDIVCERFTTSKLQSFEDLASISTYGFRGEALASISHVAHVTITTKTADGKCAYRASYSDGKLKAPPKPCAGNQGTQITVEDLFYNIATRRKALKNPSEEYGKILEVVGRYSVHNAGISFSVKKQGETVADVRTLPNASTVDNIRSIFGNAVSRELIEIGCEDKTLAFKMNGYISNANYSVKKCIFLLFINHRLVESTSLRKAIETVYAAYLPKNTHPFLYLSLEISPQNVDVNVHPTKHEVHFLHEESILERVQQHIESKLLGSNSSRMYFTQTLLPGLAGPSGEMVKSTTSLTSSSTSGSSDKVYAHQMVRTDSREQKLDAFLQPLSKPLSSQPQAIVTEDKTDISSGRARQQDEEMLELPAPAEVAAKNQSLEGDTTKGTSEMSEKRGPTSSNPRKRHREDSDVEMVEDDSRKEMTAACTPRRRIINLTSVLSLQEEINEQGHEVLREMLHNHSFVGCVNPQWALAQHQTKLYLLNTTKLSEELFYQILIYDFANFGVLRLSEPAPLFDLAMLALDSPESGWTEEDGPKEGLAEYIVEFLKKKAEMLADYFSLEIDEEGNLIGLPLLIDNYVPPLEGLPIFILRLATEVNWDEEKECFESLSKECAMFYSIRKQYISEESTLSGQQSEVPGSIPNSWKWTVEHIVYKALRSHILPPKHFTEDGNILQLANLPDLYKVFERC",
+    "domains": [
+      {
+        "type": "Region",
+        "start": 410,
+        "end": 650,
+        "description": "Interaction with EXO1"
+      },
+      {
+        "type": "Motif",
+        "start": 471,
+        "end": 474,
+        "description": "Nuclear localization signal"
+      },
+      {
+        "type": "Binding site",
+        "start": 38,
+        "end": 38,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 63,
+        "end": 63,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 82,
+        "end": 84,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 100,
+        "end": 104,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "MMR_REPAIR",
+    "gnomad_constraint": {
+      "loeuf": 0.5283,
+      "pli": 0.4825,
+      "mis_z": 0.6875
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "MSH2": {
+    "gene_symbol": "MSH2",
+    "uniprot_acc": "P43246",
+    "protein_name": "DNA mismatch repair protein Msh2",
+    "length": 934,
+    "sequence": "MAVQPKETLQLESAAEVGFVRFFQGMPEKPTTTVRLFDRGDFYTAHGEDALLAAREVFKTQGVIKYMGPAGAKNLQSVVLSKMNFESFVKDLLLVRQYRVEVYKNRAGNKASKENDWYLAYKASPGNLSQFEDILFGNNDMSASIGVVGVKMSAVDGQRQVGVGYVDSIQRKLGLCEFPDNDQFSNLEALLIQIGPKECVLPGGETAGDMGKLRQIIQRGGILITERKKADFSTKDIYQDLNRLLKGKKGEQMNSAVLPEMENQVAVSSLSAVIKFLELLSDDSNFGQFELTTFDFSQYMKLDIAAVRALNLFQGSVEDTTGSQSLAALLNKCKTPQGQRLVNQWIKQPLMDKNRIEERLNLVEAFVEDAELRQTLQEDLLRRFPDLNRLAKKFQRQAANLQDCYRLYQGINQLPNVIQALEKHEGKHQKLLLAVFVTPLTDLRSDFSKFQEMIETTLDMDQVENHEFLVKPSFDPNLSELREIMNDLEKKMQSTLISAARDLGLDPGKQIKLDSSAQFGYYFRVTCKEEKVLRNNKNFSTVDIQKNGVKFTNSKLTSLNEEYTKNKTEYEEAQDAIVKEIVNISSGYVEPMQTLNDVLAQLDAVVSFAHVSNGAPVPYVRPAILEKGQGRIILKASRHACVEVQDEIAFIPNDVYFEKDKQMFHIITGPNMGGKSTYIRQTGVIVLMAQIGCFVPCESAEVSIVDCILARVGAGDSQLKGVSTFMAEMLETASILRSATKDSLIIIDELGRGTSTYDGFGLAWAISEYIATKIGAFCMFATHFHELTALANQIPTVNNLHVTALTTEETLTMLYQVKKGVCDQSFGIHVAELANFPKHVIECAKQKALELEEFQYIGESQGYDIMEPAAKKCYLEREQGEKIIQEFLSKVKQMPFTEMSEENITIKLKQLKAEVIAKNNSFVNEIISRIKVTT",
+    "domains": [
+      {
+        "type": "Region",
+        "start": 601,
+        "end": 671,
+        "description": "Interaction with EXO1"
+      },
+      {
+        "type": "Binding site",
+        "start": 669,
+        "end": 676,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "MMR_REPAIR",
+    "gnomad_constraint": {
+      "loeuf": 0.5925,
+      "pli": 0.0003,
+      "mis_z": -4.3122
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "MSH6": {
+    "gene_symbol": "MSH6",
+    "uniprot_acc": "P52701",
+    "protein_name": "DNA mismatch repair protein Msh6",
+    "length": 1360,
+    "sequence": "MSRQSTLYSFFPKSPALSDANKASARASREGGRAAAAPGASPSPGGDAAWSEAGPGPRPLARSASPPKAKNLNGGLRRSVAPAAPTSCDFSPGDLVWAKMEGYPWWPCLVYNHPFDGTFIREKGKSVRVHVQFFDDSPTRGWVSKRLLKPYTGSKSKEAQKGGHFYSAKPEILRAMQRADEALNKDKIKRLELAVCDEPSEPEEEEEMEVGTTYVTDKSEEDNEIESEEEVQPKTQGSRRSSRQIKKRRVISDSESDIGGSDVEFKPDTKEEGSSDEISSGVGDSESEGLNSPVKVARKRKRMVTGNGSLKRKSSRKETPSATKQATSISSETKNTLRAFSAPQNSESQAHVSGGGDDSSRPTVWYHETLEWLKEEKRRDEHRRRPDHPDFDASTLYVPEDFLNSCTPGMRKWWQIKSQNFDLVICYKVGKFYELYHMDALIGVSELGLVFMKGNWAHSGFPEIAFGRYSDSLVQKGYKVARVEQTETPEMMEARCRKMAHISKYDRVVRREICRIITKGTQTYSVLEGDPSENYSKYLLSLKEKEEDSSGHTRAYGVCFVDTSLGKFFIGQFSDDRHCSRFRTLVAHYPPVQVLFEKGNLSKETKTILKSSLSCSLQEGLIPGSQFWDASKTLRTLLEEEYFREKLSDGIGVMLPQVLKGMTSESDSIGLTPGEKSELALSALGGCVFYLKKCLIDQELLSMANFEEYIPLDSDTVSTTRSGAIFTKAYQRMVLDAVTLNNLEIFLNGTNGSTEGTLLERVDTCHTPFGKRLLKQWLCAPLCNHYAINDRLDAIEDLMVVPDKISEVVELLKKLPDLERLLSKIHNVGSPLKSQNHPDSRAIMYEETTYSKKKIIDFLSALEGFKVMCKIIGIMEEVADGFKSKILKQVISLQTKNPEGRFPDLTVELNRWDTAFDHEKARKTGLITPKAGFDSDYDQALADIRENEQSLLEYLEKQRNRIGCRTIVYWGIGRNRYQLEIPENFTTRNLPEEYELKSTKKGCKRYWTKTIEKKLANLINAEERRDVSLKDCMRRLFYNFDKNYKDWQSAVECIAVLDVLLCLANYSRGGDGPMCRPVILLPEDTPPFLELKGSRHPCITKTFFGDDFIPNDILIGCEEEEQENGKAYCVLVTGPNMGGKSTLMRQAGLLAVMAQMGCYVPAEVCRLTPIDRVFTRLGASDRIMSGESTFFVELSETASILMHATAHSLVLVDELGRGTATFDGTAIANAVVKELAETIKCRTLFSTHYHSLVEDYSQNVAVRLGHMACMVENECEDPSQETITFLYKFIKGACPKSYGFNAARLANLPEEVIQKGHRKAREFEKMNQSLRLFREVCLASERSTVDAEAVHKLLTLIKEL",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 92,
+        "end": 154,
+        "description": "PWWP"
+      },
+      {
+        "type": "Binding site",
+        "start": 1134,
+        "end": 1141,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "MMR_REPAIR",
+    "gnomad_constraint": {
+      "loeuf": 0.8547,
+      "pli": 0.0,
+      "mis_z": -5.3226
+    },
+    "n_clinvar_variants": 55,
+    "clinvar_pathogenic_fraction": 0.5091
+  },
+  "TP53": {
+    "gene_symbol": "TP53",
+    "uniprot_acc": "P04637",
+    "protein_name": "Cellular tumor antigen p53",
+    "length": 393,
+    "sequence": "MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAPPQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNTSSSPQPKKKPLDGEYFTLQIRGRERFEMFRELNEALELKDAQAGKEPGGSRAHSSHLKSKKGQSTSRHKKLMFKTEGPDSD",
+    "domains": [
+      {
+        "type": "DNA binding",
+        "start": 102,
+        "end": 292,
+        "description": "DNA binding"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 83,
+        "description": "Interaction with HRMT1L2"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 44,
+        "description": "Transcription activation (acidic)"
+      },
+      {
+        "type": "Region",
+        "start": 66,
+        "end": 110,
+        "description": "Interaction with WWOX"
+      },
+      {
+        "type": "Region",
+        "start": 100,
+        "end": 300,
+        "description": "Required for interaction with ZNF385A"
+      },
+      {
+        "type": "Region",
+        "start": 113,
+        "end": 236,
+        "description": "Required for interaction with FBXO42"
+      },
+      {
+        "type": "Region",
+        "start": 116,
+        "end": 292,
+        "description": "Interaction with AXIN1"
+      },
+      {
+        "type": "Region",
+        "start": 241,
+        "end": 248,
+        "description": "Interaction with the 53BP2 SH3 domain"
+      },
+      {
+        "type": "Region",
+        "start": 256,
+        "end": 294,
+        "description": "Interaction with E4F1"
+      },
+      {
+        "type": "Region",
+        "start": 273,
+        "end": 280,
+        "description": "Interaction with DNA"
+      },
+      {
+        "type": "Region",
+        "start": 300,
+        "end": 393,
+        "description": "Interaction with CARM1"
+      },
+      {
+        "type": "Region",
+        "start": 319,
+        "end": 360,
+        "description": "Interaction with HIPK2"
+      },
+      {
+        "type": "Region",
+        "start": 325,
+        "end": 356,
+        "description": "Oligomerization"
+      },
+      {
+        "type": "Region",
+        "start": 359,
+        "end": 363,
+        "description": "Interaction with USP7"
+      },
+      {
+        "type": "Region",
+        "start": 368,
+        "end": 387,
+        "description": "Basic (repression of DNA-binding)"
+      },
+      {
+        "type": "Region",
+        "start": 374,
+        "end": 393,
+        "description": "Interaction with MORN3"
+      },
+      {
+        "type": "Motif",
+        "start": 17,
+        "end": 25,
+        "description": "TADI"
+      },
+      {
+        "type": "Motif",
+        "start": 48,
+        "end": 56,
+        "description": "TADII"
+      },
+      {
+        "type": "Motif",
+        "start": 305,
+        "end": 321,
+        "description": "Bipartite nuclear localization signal"
+      },
+      {
+        "type": "Motif",
+        "start": 339,
+        "end": 350,
+        "description": "Nuclear export signal"
+      },
+      {
+        "type": "Motif",
+        "start": 370,
+        "end": 372,
+        "description": "[KR]-[STA]-K motif"
+      },
+      {
+        "type": "Binding site",
+        "start": 176,
+        "end": 176,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 179,
+        "end": 179,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 238,
+        "end": 238,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 242,
+        "end": 242,
+        "description": "Binding site"
+      },
+      {
+        "type": "Site",
+        "start": 120,
+        "end": 120,
+        "description": "Interaction with DNA"
+      }
+    ],
+    "gene_family": "CHECKPOINT_TP53",
+    "gnomad_constraint": {
+      "loeuf": 0.4184,
+      "pli": 0.9996,
+      "mis_z": 1.1216
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "ATM": {
+    "gene_symbol": "ATM",
+    "uniprot_acc": "Q13315",
+    "protein_name": "Serine-protein kinase ATM",
+    "length": 3056,
+    "sequence": "MSLVLNDLLICCRQLEHDRATERKKEVEKFKRLIRDPETIKHLDRHSDSKQGKYLNWDAVFRFLQKYIQKETECLRIAKPNVSASTQASRQKKMQEISSLVKYFIKCANRRAPRLKCQELLNYIMDTVKDSSNGAIYGADCSNILLKDILSVRKYWCEISQQQWLELFSVYFRLYLKPSQDVHRVLVARIIHAVTKGCCSQTDGLNSKFLDFFSKAIQCARQEKSSSGLNHILAALTIFLKTLAVNFRIRVCELGDEILPTLLYIWTQHRLNDSLKEVIIELFQLQIYIHHPKGAKTQEKGAYESTKWRSILYNLYDLLVNEISHIGSRGKYSSGFRNIAVKENLIELMADICHQVFNEDTRSLEISQSYTTTQRESSDYSVPCKRKKIELGWEVIKDHLQKSQNDFDLVPWLQIATQLISKYPASLPNCELSPLLMILSQLLPQQRHGERTPYVLRCLTEVALCQDKRSNLESSQKSDLLKLWNKIWCITFRGISSEQIQAENFGLLGAIIQGSLVEVDREFWKLFTGSACRPSCPAVCCLTLALTTSIVPGTVKMGIEQNMCEVNRSFSLKESIMKWLLFYQLEGDLENSTEVPPILHSNFPHLVLEKILVSLTMKNCKAAMNFFQSVPECEHHQKDKEELSFSEVEELFLQTTFDKMDFLTIVRECGIEKHQSSIGFSVHQNLKESLDRCLLGLSEQLLNNYSSEITNSETLVRCSRLLVGVLGCYCYMGVIAEEEAYKSELFQKAKSLMQCAGESITLFKNKTNEEFRIGSLRNMMQLCTRCLSNCTKKSPNKIASGFFLRLLTSKLMNDIADICKSLASFIKKPFDRGEVESMEDDTNGNLMEVEDQSSMNLFNDYPDSSVSDANEPGESQSTIGAINPLAEEYLSKQDLLFLDMLKFLCLCVTTAQTNTVSFRAADIRRKLLMLIDSSTLEPTKSLHLHMYLMLLKELPGEEYPLPMEDVLELLKPLSNVCSLYRRDQDVCKTILNHVLHVVKNLGQSNMDSENTRDAQGQFLTVIGAFWHLTKERKYIFSVRMALVNCLKTLLEADPYSKWAILNVMGKDFPVNEVFTQFLADNHHQVRMLAAESINRLFQDTKGDSSRLLKALPLKLQQTAFENAYLKAQEGMREMSHSAENPETLDEIYNRKSVLLTLIAVVLSCSPICEKQALFALCKSVKENGLEPHLVKKVLEKVSETFGYRRLEDFMASHLDYLVLEWLNLQDTEYNLSSFPFILLNYTNIEDFYRSCYKVLIPHLVIRSHFDEVKSIANQIQEDWKSLLTDCFPKILVNILPYFAYEGTRDSGMAQQRETATKVYDMLKSENLLGKQIDHLFISNLPEIVVELLMTLHEPANSSASQSTDLCDFSGDLDPAPNPPHFPSHVIKATFAYISNCHKTKLKSILEILSKSPDSYQKILLAICEQAAETNNVYKKHRILKIYHLFVSLLLKDIKSGLGGAWAFVLRDVIYTLIHYINQRPSCIMDVSLRSFSLCCDLLSQVCQTAVTYCKDALENHLHVIVGTLIPLVYEQVEVQKQVLDLLKYLVIDNKDNENLYITIKLLDPFPDHVVFKDLRITQQKIKYSRGPFSLLEEINHFLSVSVYDALPLTRLEGLKDLRRQLELHKDQMVDIMRASQDNPQDGIMVKLVVNLLQLSKMAINHTGEKEVLEAVGSCLGEVGPIDFSTIAIQHSKDASYTKALKLFEDKELQWTFIMLTYLNNTLVEDCVKVRSAAVTCLKNILATKTGHSFWEIYKMTTDPMLAYLQPFRTSRKKFLEVPRFDKENPFEGLDDINLWIPLSENHDIWIKTLTCAFLDSGGTKCEILQLLKPMCEVKTDFCQTVLPYLIHDILLQDTNESWRNLLSTHVQGFFTSCLRHFSQTSRSTTPANLDSESEHFFRCCLDKKSQRTMLAVVDYMRRQKRPSSGTIFNDAFWLDLNYLEVAKVAQSCAAHFTALLYAEIYADKKSMDDQEKRSLAFEEGSQSTTISSLSEKSKEETGISLQDLLLEIYRSIGEPDSLYGCGGGKMLQPITRLRTYEHEAMWGKALVTYDLETAIPSSTRQAGIIQALQNLGLCHILSVYLKGLDYENKDWCPELEELHYQAAWRNMQWDHCTSVSKEVEGTSYHESLYNALQSLRDREFSTFYESLKYARVKEVEEMCKRSLESVYSLYPTLSRLQAIGELESIGELFSRSVTHRQLSEVYIKWQKHSQLLKDSDFSFQEPIMALRTVILEILMEKEMDNSQRECIKDILTKHLVELSILARTFKNTQLPERAIFQIKQYNSVSCGVSEWQLEEAQVFWAKKEQSLALSILKQMIKKLDASCAANNPSLKLTYTECLRVCGNWLAETCLENPAVIMQTYLEKAVEVAGNYDGESSDELRNGKMKAFLSLARFSDTQYQRIENYMKSSEFENKQALLKRAKEEVGLLREHKIQTNRYTVKVQRELELDELALRALKEDRKRFLCKAVENYINCLLSGEEHDMWVFRLCSLWLENSGVSEVNGMMKRDGMKIPTYKFLPLMYQLAARMGTKMMGGLGFHEVLNNLISRISMDHPHHTLFIILALANANRDEFLTKPEVARRSRITKNVPKQSSQLDEDRTEAANRIICTIRSRRPQMVRSVEALCDAYIILANLDATQWKTQRKGINIPADQPITKLKNLEDVVVPTMEIKVDHTGEYGNLVTIQSFKAEFRLAGGVNLPKIIDCVGSDGKERRQLVKGRDDLRQDAVMQQVFQMCNTLLQRNTETRKRKLTICTYKVVPLSQRSGVLEWCTGTVPIGEFLVNNEDGAHKRYRPNDFSAFQCQKKMMEVQKKSFEEKYEVFMDVCQNFQPVFRYFCMEKFLDPAIWFEKRLAYTRSVATSSIVGYILGLGDRHVQNILINEQSAELVHIDLGVAFEQGKILPTPETVPFRLTRDIVDGMGITGVEGVFRRCCEKTMEVMRNSQETLLTIVEVLLYDPLFDWTMNPLKALYLQQRPEDETELHPTLNADDQECKRNLSDIDQSFNKVAERVLMRLQEKLKGVEEGTVLSVGGQVNLLIQQAIDPKNLSRLFPGWKAWV",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 1940,
+        "end": 2566,
+        "description": "FAT"
+      },
+      {
+        "type": "Domain",
+        "start": 2686,
+        "end": 2998,
+        "description": "PI3K/PI4K catalytic"
+      },
+      {
+        "type": "Domain",
+        "start": 3024,
+        "end": 3056,
+        "description": "FATC"
+      },
+      {
+        "type": "Region",
+        "start": 1373,
+        "end": 1382,
+        "description": "Interaction with ABL1"
+      },
+      {
+        "type": "Region",
+        "start": 2692,
+        "end": 2698,
+        "description": "G-loop"
+      },
+      {
+        "type": "Region",
+        "start": 2867,
+        "end": 2875,
+        "description": "Catalytic loop"
+      },
+      {
+        "type": "Region",
+        "start": 2887,
+        "end": 2911,
+        "description": "Activation loop"
+      },
+      {
+        "type": "Motif",
+        "start": 3046,
+        "end": 3048,
+        "description": "Microbody targeting signal; atypical"
+      }
+    ],
+    "gene_family": "CHECKPOINT_TP53",
+    "gnomad_constraint": {
+      "loeuf": 0.8746,
+      "pli": 0.0,
+      "mis_z": 1.7787
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "CHEK2": {
+    "gene_symbol": "CHEK2",
+    "uniprot_acc": "O96017",
+    "protein_name": "Serine/threonine-protein kinase Chk2",
+    "length": 543,
+    "sequence": "MSRESDVEAQQSHGSSACSQPHGSVTQSQGSSSQSQGISSSSTSTMPNSSQSSHSSSGTLSSLETVSTQELYSIPEDQEPEDQEPEEPTPAPWARLWALQDGFANLECVNDNYWFGRDKSCEYCFDEPLLKRTDKYRTYSKKHFRIFREVGPKNSYIAYIEDHSGNGTFVNTELVGKGKRRPLNNNSEIALSLSRNKVFVFFDLTVDDQSVYPKALRDEYIMSKTLGSGACGEVKLAFERKTCKKVAIKIISKRKFAIGSAREADPALNVETEIEILKKLNHPCIIKIKNFFDAEDYYIVLELMEGGELFDKVVGNKRLKEATCKLYFYQMLLAVQYLHENGIIHRDLKPENVLLSSQEEDCLIKITDFGHSKILGETSLMRTLCGTPTYLAPEVLVSVGTAGYNRAVDCWSLGVILFICLSGYPPFSEHRTQVSLKDQITSGKYNFIPEVWAEVSEKALDLVKKLLVVDPKARFTTEEALRHPWLQDEDMKRKFQDLLSEENESTALPQVLAQPSTSRKRPREGEAEGAETTKRPAVCAAVL",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 113,
+        "end": 175,
+        "description": "FHA"
+      },
+      {
+        "type": "Domain",
+        "start": 220,
+        "end": 486,
+        "description": "Protein kinase"
+      },
+      {
+        "type": "Region",
+        "start": 368,
+        "end": 394,
+        "description": "T-loop/activation segment"
+      },
+      {
+        "type": "Active site",
+        "start": 347,
+        "end": 347,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Binding site",
+        "start": 227,
+        "end": 234,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 249,
+        "end": 249,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 302,
+        "end": 308,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 351,
+        "end": 352,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 368,
+        "end": 368,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "CHECKPOINT_TP53",
+    "gnomad_constraint": {
+      "loeuf": 1.2519,
+      "pli": 0.0,
+      "mis_z": -0.2411
+    },
+    "n_clinvar_variants": 19,
+    "clinvar_pathogenic_fraction": 0.3684
+  },
+  "BRAF": {
+    "gene_symbol": "BRAF",
+    "uniprot_acc": "P15056",
+    "protein_name": "Serine/threonine-protein kinase B-raf",
+    "length": 766,
+    "sequence": "MAALSGGGGGGAEPGQALFNGDMEPEAGAGAGAAASSAADPAIPEEVWNIKQMIKLTQEHIEALLDKFGGEHNPPSIYLEAYEEYTSKLDALQQREQQLLESLGNGTDFSVSSSASMDTVTSSSSSSLSVLPSSLSVFQNPTDVARSNPKSPQKPIVRVFLPNKQRTVVPARCGVTVRDSLKKALMMRGLIPECCAVYRIQDGEKKPIGWDTDISWLTGEELHVEVLENVPLTTHNFVRKTFFTLAFCDFCRKLLFQGFRCQTCGYKFHQRCSTEVPLMCVNYDQLDLLFVSKFFEHHPIPQEEASLAETALTSGSSPSAPASDSIGPQILTSPSPSKSIPIPQPFRPADEDHRNQFGQRDRSSSAPNVHINTIEPVNIDDLIRDQGFRGDGGSTTGLSATPPASLPGSLTNVKALQKSPGPQRERKSSSSSEDRNRMKTLGRRDSSDDWEIPDGQITVGQRIGSGSFGTVYKGKWHGDVAVKMLNVTAPTPQQLQAFKNEVGVLRKTRHVNILLFMGYSTKPQLAIVTQWCEGSSLYHHLHIIETKFEMIKLIDIARQTAQGMDYLHAKSIIHRDLKSNNIFLHEDLTVKIGDFGLATVKSRWSGSHQFEQLSGSILWMAPEVIRMQDKNPYSFQSDVYAFGIVLYELMTGQLPYSNINNRDQIIFMVGRGYLSPDLSKVRSNCPKAMKRLMAECLKKKRDERPLFPQILASIELLARSLPKIHRSASEPSLNRAGFQTEDFSLYACASPKTPIQAGGYGAFPVH",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 155,
+        "end": 227,
+        "description": "RBD"
+      },
+      {
+        "type": "Domain",
+        "start": 457,
+        "end": 717,
+        "description": "Protein kinase"
+      },
+      {
+        "type": "Zinc finger",
+        "start": 234,
+        "end": 280,
+        "description": "Phorbol-ester/DAG-type"
+      },
+      {
+        "type": "Active site",
+        "start": 576,
+        "end": 576,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Binding site",
+        "start": 235,
+        "end": 235,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 248,
+        "end": 248,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 251,
+        "end": 251,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 261,
+        "end": 261,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 264,
+        "end": 264,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 269,
+        "end": 269,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 272,
+        "end": 272,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 280,
+        "end": 280,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 463,
+        "end": 471,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 483,
+        "end": 483,
+        "description": "Binding site"
+      },
+      {
+        "type": "Site",
+        "start": 380,
+        "end": 381,
+        "description": "Breakpoint for translocation to form KIAA1549-BRAF fusion protein"
+      },
+      {
+        "type": "Site",
+        "start": 438,
+        "end": 439,
+        "description": "Breakpoint for translocation to form KIAA1549-BRAF fusion protein"
+      }
+    ],
+    "gene_family": "RAS_MAPK",
+    "gnomad_constraint": {
+      "loeuf": 0.2323,
+      "pli": 1.0,
+      "mis_z": 5.5203
+    },
+    "n_clinvar_variants": 37,
+    "clinvar_pathogenic_fraction": 0.6757
+  },
+  "RAF1": {
+    "gene_symbol": "RAF1",
+    "uniprot_acc": "P04049",
+    "protein_name": "RAF proto-oncogene serine/threonine-protein kinase",
+    "length": 648,
+    "sequence": "MEHIQGAWKTISNGFGFKDAVFDGSSCISPTIVQQFGYQRRASDDGKLTDPSKTSNTIRVFLPNKQRTVVNVRNGMSLHDCLMKALKVRGLQPECCAVFRLLHEHKGKKARLDWNTDAASLIGEELQVDFLDHVPLTTHNFARKTFLKLAFCDICQKFLLNGFRCQTCGYKFHEHCSTKVPTMCVDWSNIRQLLLFPNSTIGDSGVPALPSLTMRRMRESVSRMPVSSQHRYSTPHAFTFNTSSPSSEGSLSQRQRSTSTPNVHMVSTTLPVDSRMIEDAIRSHSESASPSALSSSPNNLSPTGWSQPKTPVPAQRERAPVSGTQEKNKIRPRGQRDSSYYWEIEASEVMLSTRIGSGSFGTVYKGKWHGDVAVKILKVVDPTPEQFQAFRNEVAVLRKTRHVNILLFMGYMTKDNLAIVTQWCEGSSLYKHLHVQETKFQMFQLIDIARQTAQGMDYLHAKNIIHRDMKSNNIFLHEGLTVKIGDFGLATVKSRWSGSQQVEQPTGSVLWMAPEVIRMQDNNPFSFQSDVYSYGIVLYELMTGELPYSHINNRDQIIFMVGRGYASPDLSKLYKNCPKAMKRLVADCVKKVKEERPLFPQILSSIELLQHSLPKINRSASEPSLHRAAHTEDINACTLTTSPRLPVF",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 56,
+        "end": 131,
+        "description": "RBD"
+      },
+      {
+        "type": "Domain",
+        "start": 349,
+        "end": 609,
+        "description": "Protein kinase"
+      },
+      {
+        "type": "Zinc finger",
+        "start": 138,
+        "end": 184,
+        "description": "Phorbol-ester/DAG-type"
+      },
+      {
+        "type": "Region",
+        "start": 331,
+        "end": 349,
+        "description": "Interaction with PEBP1/RKIP"
+      },
+      {
+        "type": "Active site",
+        "start": 468,
+        "end": 468,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Binding site",
+        "start": 139,
+        "end": 139,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 152,
+        "end": 152,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 155,
+        "end": 155,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 165,
+        "end": 165,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 168,
+        "end": 168,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 173,
+        "end": 173,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 176,
+        "end": 176,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 184,
+        "end": 184,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 355,
+        "end": 363,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 375,
+        "end": 375,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "RAS_MAPK",
+    "gnomad_constraint": {
+      "loeuf": 0.4591,
+      "pli": 0.9988,
+      "mis_z": 3.3829
+    },
+    "n_clinvar_variants": 46,
+    "clinvar_pathogenic_fraction": 0.587
+  },
+  "KRAS": {
+    "gene_symbol": "KRAS",
+    "uniprot_acc": "P01116",
+    "protein_name": "GTPase KRas",
+    "length": 189,
+    "sequence": "MTEYKLVVVGAGGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETCLLDILDTAGQEEYSAMRDQYMRTGEGFLCVFAINNTKSFEDIHHYREQIKRVKDSEDVPMVLVGNKCDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQRVEDAFYTLVREIRQYRLKKISKEEKTPGCVKIKKCIIM",
+    "domains": [
+      {
+        "type": "Region",
+        "start": 166,
+        "end": 185,
+        "description": "Hypervariable region"
+      },
+      {
+        "type": "Motif",
+        "start": 32,
+        "end": 40,
+        "description": "Effector region"
+      },
+      {
+        "type": "Binding site",
+        "start": 13,
+        "end": 13,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 14,
+        "end": 14,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 15,
+        "end": 15,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 16,
+        "end": 16,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 17,
+        "end": 17,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 17,
+        "end": 17,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 18,
+        "end": 18,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 28,
+        "end": 28,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 29,
+        "end": 29,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 30,
+        "end": 30,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 57,
+        "end": 57,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 116,
+        "end": 116,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 117,
+        "end": 117,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 119,
+        "end": 119,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 145,
+        "end": 145,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 146,
+        "end": 146,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 147,
+        "end": 147,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "RAS_MAPK",
+    "gnomad_constraint": {
+      "loeuf": 0.2264,
+      "pli": 0.9998,
+      "mis_z": 3.2871
+    },
+    "n_clinvar_variants": 29,
+    "clinvar_pathogenic_fraction": 0.9655
+  },
+  "PTPN11": {
+    "gene_symbol": "PTPN11",
+    "uniprot_acc": "Q06124",
+    "protein_name": "Tyrosine-protein phosphatase non-receptor type 11",
+    "length": 593,
+    "sequence": "MTSRRWFHPNITGVEAENLLLTRGVDGSFLARPSKSNPGDFTLSVRRNGAVTHIKIQNTGDYYDLYGGEKFATLAELVQYYMEHHGQLKEKNGDVIELKYPLNCADPTSERWFHGHLSGKEAEKLLTEKGKHGSFLVRESQSHPGDFVLSVRTGDDKGESNDGKSKVTHVMIRCQELKYDVGGGERFDSLTDLVEHYKKNPMVETLGTVLQLKQPLNTTRINAAEIESRVRELSKLAETTDKVKQGFWEEFETLQQQECKLLYSRKEGQRQENKNKNRYKNILPFDHTRVVLHDGDPNEPVSDYINANIIMPEFETKCNNSKPKKSYIATQGCLQNTVNDFWRMVFQENSRVIVMTTKEVERGKSKCVKYWPDEYALKEYGVMRVRNVKESAAHDYTLRELKLSKVGQGNTERTVWQYHFRTWPDHGVPSDPGGVLDFLEEVHHKQESIMDAGPVVVHCSAGIGRTGTFIVIDILIDIIREKGVDCDIDVPKTIQMVRSQRSGMVQTEAQYRFIYMAVQHYIETLQRRIEEEQKSKRKGHEYTNIKYSLADQTSGDQSPLPPCTPTPPCAEMREDSARVYENVGLMQQQKSFR",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 6,
+        "end": 102,
+        "description": "SH2 1"
+      },
+      {
+        "type": "Domain",
+        "start": 112,
+        "end": 216,
+        "description": "SH2 2"
+      },
+      {
+        "type": "Domain",
+        "start": 247,
+        "end": 517,
+        "description": "Tyrosine-protein phosphatase"
+      },
+      {
+        "type": "Active site",
+        "start": 459,
+        "end": 459,
+        "description": "Phosphocysteine intermediate"
+      },
+      {
+        "type": "Binding site",
+        "start": 425,
+        "end": 425,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 459,
+        "end": 465,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 506,
+        "end": 506,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "RASOPATHY",
+    "gnomad_constraint": {
+      "loeuf": 0.1503,
+      "pli": 1.0,
+      "mis_z": 5.6066
+    },
+    "n_clinvar_variants": 37,
+    "clinvar_pathogenic_fraction": 0.7297
+  },
+  "SOS1": {
+    "gene_symbol": "SOS1",
+    "uniprot_acc": "Q07889",
+    "protein_name": "Son of sevenless homolog 1",
+    "length": 1333,
+    "sequence": "MQAQQLPYEFFSEENAPKWRGLLVPALKKVQGQVHPTLESNDDALQYVEELILQLLNMLCQAQPRSASDVEERVQKSFPHPIDKWAIADAQSAIEKRKRRNPLSLPVEKIHPLLKEVLGYKIDHQVSVYIVAVLEYISADILKLVGNYVRNIRHYEITKQDIKVAMCADKVLMDMFHQDVEDINILSLTDEEPSTSGEQTYYDLVKAFMAEIRQYIRELNLIIKVFREPFVSNSKLFSANDVENIFSRIVDIHELSVKLLGHIEDTVEMTDEGSPHPLVGSCFEDLAEELAFDPYESYARDILRPGFHDRFLSQLSKPGAALYLQSIGEGFKEAVQYVLPRLLLAPVYHCLHYFELLKQLEEKSEDQEDKECLKQAITALLNVQSGMEKICSKSLAKRRLSESACRFYSQQMKGKQLAIKKMNEIQKNIDGWEGKDIGQCCNEFIMEGTLTRVGAKHERHIFLFDGLMICCKSNHGQPRLPGASNAEYRLKEKFFMRKVQINDKDDTNEYKHAFEIILKDENSVIFSAKSAEEKNNWMAALISLQYRSTLERMLDVTMLQEEKEEQMRLPSADVYRFAEPDSEENIIFEENMQPKAGIPIIKAGTVIKLIERLTYHMYADPNFVRTFLTTYRSFCKPQELLSLIIERFEIPEPEPTEADRIAIENGDQPLSAELKRFRKEYIQPVQLRVLNVCRHWVEHHFYDFERDAYLLQRMEEFIGTVRGKAMKKWVESITKIIQRKKIARDNGPGHNITFQSSPPTVEWHISRPGHIETFDLLTLHPIEIARQLTLLESDLYRAVQPSELVGSVWTKEDKEINSPNLLKMIRHTTNLTLWFEKCIVETENLEERVAVVSRIIEILQVFQELNNFNGVLEVVSAMNSSPVYRLDHTFEQIPSRQKKILEEAHELSEDHYKKYLAKLRSINPPCVPFFGIYLTNILKTEEGNPEVLKRHGKELINFSKRRKVAEITGEIQQYQNQPYCLRVESDIKRFFENLNPMGNSMEKEFTDYLFNKSLEIEPRNPKPLPRFPKKYSYPLKSPGVRPSNPRPGTMRHPTPLQQEPRKISYSRIPESETESTASAPNSPRTPLTPPPASGASSTTDVCSVFDSDHSSPFHSSNDTVFIQVTLPHGPRSASVSSISLTKGTDEVPVPPPVPPRRRPESAPAESSPSKIMSKHLDSPPAIPPRQPTSKAYSPRYSISDRTSISDPPESPPLLPPREPVRTPDVFSSSPLHLQPPPLGKKSDHGNAFFPNSPSPFTPPPPQTPSPHGTRRHLPSPPLTQEVDLHSIAGPPVPPRQSTSQHIPKLPPKTYKREHTHPSMHRDGPPLLENAHSS",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 200,
+        "end": 390,
+        "description": "DH"
+      },
+      {
+        "type": "Domain",
+        "start": 444,
+        "end": 548,
+        "description": "PH"
+      },
+      {
+        "type": "Domain",
+        "start": 597,
+        "end": 741,
+        "description": "N-terminal Ras-GEF"
+      },
+      {
+        "type": "Domain",
+        "start": 780,
+        "end": 1019,
+        "description": "Ras-GEF"
+      }
+    ],
+    "gene_family": "RASOPATHY",
+    "gnomad_constraint": {
+      "loeuf": 0.2215,
+      "pli": 1.0,
+      "mis_z": 3.8619
+    },
+    "n_clinvar_variants": 53,
+    "clinvar_pathogenic_fraction": 0.4717
+  },
+  "RIT1": {
+    "gene_symbol": "RIT1",
+    "uniprot_acc": "Q92963",
+    "protein_name": "GTP-binding protein Rit1",
+    "length": 219,
+    "sequence": "MDSGTRPVGSCCSSPAGLSREYKLVMLGAGGVGKSAMTMQFISHRFPEDHDPTIEDAYKIRIRIDDEPANLDILDTAGQAEFTAMRDQYMRAGEGFIICYSITDRRSFHEVREFKQLIYRVRRTDDTPVVLVGNKSDLKQLRQVTKEEGLALAREFSCPFFETSAAYRYYIDDVFHALVREIRRKEKEAVLAMEKKSKPKNSVWKRLKSPFRKKKDSVT",
+    "domains": [
+      {
+        "type": "Binding site",
+        "start": 31,
+        "end": 31,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 32,
+        "end": 32,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 33,
+        "end": 33,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 34,
+        "end": 34,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 35,
+        "end": 35,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 35,
+        "end": 35,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 36,
+        "end": 36,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 46,
+        "end": 46,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 75,
+        "end": 75,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 134,
+        "end": 134,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 135,
+        "end": 135,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 137,
+        "end": 137,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 164,
+        "end": 164,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 165,
+        "end": 165,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 166,
+        "end": 166,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "RASOPATHY",
+    "gnomad_constraint": {
+      "loeuf": 0.4617,
+      "pli": 0.9917,
+      "mis_z": 1.6533
+    },
+    "n_clinvar_variants": 24,
+    "clinvar_pathogenic_fraction": 1.0
+  },
+  "PAH": {
+    "gene_symbol": "PAH",
+    "uniprot_acc": "P00439",
+    "protein_name": "Phenylalanine-4-hydroxylase",
+    "length": 452,
+    "sequence": "MSTAVLENPGLGRKLSDFGQETSYIEDNCNQNGAISLIFSLKEEVGALAKVLRLFEENDVNLTHIESRPSRLKKDEYEFFTHLDKRSLPALTNIIKILRHDIGATVHELSRDKKKDTVPWFPRTIQELDRFANQILSYGAELDADHPGFKDPVYRARRKQFADIAYNYRHGQPIPRVEYMEEEKKTWGTVFKTLKSLYKTHACYEYNHIFPLLEKYCGFHEDNIPQLEDVSQFLQTCTGFRLRPVAGLLSSRDFLGGLAFRVFHCTQYIRHGSKPMYTPEPDICHELLGHVPLFSDRSFAQFSQEIGLASLGAPDEYIEKLATIYWFTVEFGLCKQGDSIKAYGAGLLSSFGELQYCLSEKPKLLPLELEKTAIQNYTVTEFQPLYYVAESFNDAKEKVRNFAATIPRPFSVRYDPYTQRIEVLDNTQQLKILADSINSEIGILCSALQKIK",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 36,
+        "end": 114,
+        "description": "ACT"
+      },
+      {
+        "type": "Binding site",
+        "start": 285,
+        "end": 285,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 290,
+        "end": 290,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 330,
+        "end": 330,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "AMINO_ACID_METAB",
+    "gnomad_constraint": {
+      "loeuf": 1.2701,
+      "pli": 0.0,
+      "mis_z": -0.6634
+    },
+    "n_clinvar_variants": 29,
+    "clinvar_pathogenic_fraction": 0.9655
+  },
+  "GCH1": {
+    "gene_symbol": "GCH1",
+    "uniprot_acc": "P30793",
+    "protein_name": "GTP cyclohydrolase 1",
+    "length": 250,
+    "sequence": "MEKGPVRAPAEKPRGARCSNGFPERDPPRPGPSRPAEKPPRPEAKSAQPADGWKGERPRSEEDNELNLPNLAAAYSSILSSLGENPQRQGLLKTPWRAASAMQFFTKGYQETISDVLNDAIFDEDHDEMVIVKDIDMFSMCEHHLVPFVGKVHIGYLPNKQVLGLSKLARIVEIYSRRLQVQERLTKQIAVAITEALRPAGVGVVVEATHMCMVMRGVQKMNSKTVTSTMLGVFREDPKTREEFLTLIRS",
+    "domains": [
+      {
+        "type": "Binding site",
+        "start": 141,
+        "end": 141,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 144,
+        "end": 144,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 212,
+        "end": 212,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "AMINO_ACID_METAB",
+    "gnomad_constraint": {
+      "loeuf": 0.4058,
+      "pli": 0.9978,
+      "mis_z": 1.7546
+    },
+    "n_clinvar_variants": 28,
+    "clinvar_pathogenic_fraction": 0.9643
+  },
+  "PTS": {
+    "gene_symbol": "PTS",
+    "uniprot_acc": "Q03393",
+    "protein_name": "6-pyruvoyl tetrahydrobiopterin synthase",
+    "length": 145,
+    "sequence": "MSTEGGGRRCQAQVSRRISFSASHRLYSKFLSDEENLKLFGKCNNPNGHGHNYKVVVTVHGEIDPATGMVMNLADLKKYMEEAIMQPLDHKNLDMDVPYFADVVSTTENVAVYIWDNLQKVLPVGVLYKVKVYETDNNIVVYKGE",
+    "domains": [
+      {
+        "type": "Active site",
+        "start": 43,
+        "end": 43,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Active site",
+        "start": 90,
+        "end": 90,
+        "description": "Charge relay system"
+      },
+      {
+        "type": "Active site",
+        "start": 134,
+        "end": 134,
+        "description": "Charge relay system"
+      },
+      {
+        "type": "Binding site",
+        "start": 24,
+        "end": 24,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 49,
+        "end": 49,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 51,
+        "end": 51,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "AMINO_ACID_METAB",
+    "gnomad_constraint": {
+      "loeuf": 1.5838,
+      "pli": 0.0,
+      "mis_z": -0.1124
+    },
+    "n_clinvar_variants": 29,
+    "clinvar_pathogenic_fraction": 0.9655
+  },
+  "CFTR": {
+    "gene_symbol": "CFTR",
+    "uniprot_acc": "P13569",
+    "protein_name": "Cystic fibrosis transmembrane conductance regulator",
+    "length": 1480,
+    "sequence": "MQRSPLEKASVVSKLFFSWTRPILRKGYRQRLELSDIYQIPSVDSADNLSEKLEREWDRELASKKNPKLINALRRCFFWRFMFYGIFLYLGEVTKAVQPLLLGRIIASYDPDNKEERSIAIYLGIGLCLLFIVRTLLLHPAIFGLHHIGMQMRIAMFSLIYKKTLKLSSRVLDKISIGQLVSLLSNNLNKFDEGLALAHFVWIAPLQVALLMGLIWELLQASAFCGLGFLIVLALFQAGLGRMMMKYRDQRAGKISERLVITSEMIENIQSVKAYCWEEAMEKMIENLRQTELKLTRKAAYVRYFNSSAFFFSGFFVVFLSVLPYALIKGIILRKIFTTISFCIVLRMAVTRQFPWAVQTWYDSLGAINKIQDFLQKQEYKTLEYNLTTTEVVMENVTAFWEEGFGELFEKAKQNNNNRKTSNGDDSLFFSNFSLLGTPVLKDINFKIERGQLLAVAGSTGAGKTSLLMVIMGELEPSEGKIKHSGRISFCSQFSWIMPGTIKENIIFGVSYDEYRYRSVIKACQLEEDISKFAEKDNIVLGEGGITLSGGQRARISLARAVYKDADLYLLDSPFGYLDVLTEKEIFESCVCKLMANKTRILVTSKMEHLKKADKILILHEGSSYFYGTFSELQNLQPDFSSKLMGCDSFDQFSAERRNSILTETLHRFSLEGDAPVSWTETKKQSFKQTGEFGEKRKNSILNPINSIRKFSIVQKTPLQMNGIEEDSDEPLERRLSLVPDSEQGEAILPRISVISTGPTLQARRRQSVLNLMTHSVNQGQNIHRKTTASTRKVSLAPQANLTELDIYSRRLSQETGLEISEEINEEDLKECFFDDMESIPAVTTWNTYLRYITVHKSLIFVLIWCLVIFLAEVAASLVVLWLLGNTPLQDKGNSTHSRNNSYAVIITSTSSYYVFYIYVGVADTLLAMGFFRGLPLVHTLITVSKILHHKMLHSVLQAPMSTLNTLKAGGILNRFSKDIAILDDLLPLTIFDFIQLLLIVIGAIAVVAVLQPYIFVATVPVIVAFIMLRAYFLQTSQQLKQLESEGRSPIFTHLVTSLKGLWTLRAFGRQPYFETLFHKALNLHTANWFLYLSTLRWFQMRIEMIFVIFFIAVTFISILTTGEGEGRVGIILTLAMNIMSTLQWAVNSSIDVDSLMRSVSRVFKFIDMPTEGKPTKSTKPYKNGQLSKVMIIENSHVKKDDIWPSGGQMTVKDLTAKYTEGGNAILENISFSISPGQRVGLLGRTGSGKSTLLSAFLRLLNTEGEIQIDGVSWDSITLQQWRKAFGVIPQKVFIFSGTFRKNLDPYEQWSDQEIWKVADEVGLRSVIEQFPGKLDFVLVDGGCVLSHGHKQLMCLARSVLSKAKILLLDEPSAHLDPVTYQIIRRTLKQAFADCTVILCEHRIEAMLECQQFLVIEENKVRQYDSIQKLLNERSLFRQAISPSDRVKLFPHRNSSKCKSKPQIAALKEETEEEVQDTRL",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 78,
+        "end": 98,
+        "description": "Helical; Name=1"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 123,
+        "end": 146,
+        "description": "Helical; Name=2"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 196,
+        "end": 216,
+        "description": "Helical; Name=3"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 223,
+        "end": 243,
+        "description": "Helical; Name=4"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 299,
+        "end": 319,
+        "description": "Helical; Name=5"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 340,
+        "end": 358,
+        "description": "Helical; Name=6"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 859,
+        "end": 879,
+        "description": "Helical; Name=7"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 919,
+        "end": 939,
+        "description": "Discontinuously helical; Name=8"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 991,
+        "end": 1011,
+        "description": "Helical; Name=9"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1014,
+        "end": 1034,
+        "description": "Helical; Name=10"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1096,
+        "end": 1116,
+        "description": "Helical; Name=11"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1131,
+        "end": 1151,
+        "description": "Helical; Name=12"
+      },
+      {
+        "type": "Domain",
+        "start": 81,
+        "end": 365,
+        "description": "ABC transmembrane type-1 1"
+      },
+      {
+        "type": "Domain",
+        "start": 423,
+        "end": 646,
+        "description": "ABC transporter 1"
+      },
+      {
+        "type": "Domain",
+        "start": 859,
+        "end": 1155,
+        "description": "ABC transmembrane type-1 2"
+      },
+      {
+        "type": "Domain",
+        "start": 1210,
+        "end": 1443,
+        "description": "ABC transporter 2"
+      },
+      {
+        "type": "Region",
+        "start": 1386,
+        "end": 1480,
+        "description": "Interaction with GORASP2"
+      },
+      {
+        "type": "Motif",
+        "start": 1478,
+        "end": 1480,
+        "description": "PDZ-binding"
+      },
+      {
+        "type": "Binding site",
+        "start": 401,
+        "end": 401,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 434,
+        "end": 434,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 458,
+        "end": 465,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 493,
+        "end": 493,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1219,
+        "end": 1219,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1244,
+        "end": 1251,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "CFTR_ABC_TRANSPORTER",
+    "gnomad_constraint": {
+      "loeuf": 1.1931,
+      "pli": 0.0,
+      "mis_z": -2.3884
+    },
+    "n_clinvar_variants": 45,
+    "clinvar_pathogenic_fraction": 0.6222
+  },
+  "ABCA4": {
+    "gene_symbol": "ABCA4",
+    "uniprot_acc": "P78363",
+    "protein_name": "Retinal-specific phospholipid-transporting ATPase ABCA4",
+    "length": 2273,
+    "sequence": "MGFVRQIQLLLWKNWTLRKRQKIRFVVELVWPLSLFLVLIWLRNANPLYSHHECHFPNKAMPSAGMLPWLQGIFCNVNNPCFQSPTPGESPGIVSNYNNSILARVYRDFQELLMNAPESQHLGRIWTELHILSQFMDTLRTHPERIAGRGIRIRDILKDEETLTLFLIKNIGLSDSVVYLLINSQVRPEQFAHGVPDLALKDIACSEALLERFIIFSQRRGAKTVRYALCSLSQGTLQWIEDTLYANVDFFKLFRVLPTLLDSRSQGINLRSWGGILSDMSPRIQEFIHRPSMQDLLWVTRPLMQNGGPETFTKLMGILSDLLCGYPEGGGSRVLSFNWYEDNNYKAFLGIDSTRKDPIYSYDRRTTSFCNALIQSLESNPLTKIAWRAAKPLLMGKILYTPDSPAARRILKNANSTFEELEHVRKLVKAWEEVGPQIWYFFDNSTQMNMIRDTLGNPTVKDFLNRQLGEEGITAEAILNFLYKGPRESQADDMANFDWRDIFNITDRTLRLVNQYLECLVLDKFESYNDETQLTQRALSLLEENMFWAGVVFPDMYPWTSSLPPHVKYKIRMDIDVVEKTNKIKDRYWDSGPRADPVEDFRYIWGGFAYLQDMVEQGITRSQVQAEAPVGIYLQQMPYPCFVDDSFMIILNRCFPIFMVLAWIYSVSMTVKSIVLEKELRLKETLKNQGVSNAVIWCTWFLDSFSIMSMSIFLLTIFIMHGRILHYSDPFILFLFLLAFSTATIMLCFLLSTFFSKASLAAACSGVIYFTLYLPHILCFAWQDRMTAELKKAVSLLSPVAFGFGTEYLVRFEEQGLGLQWSNIGNSPTEGDEFSFLLSMQMMLLDAAVYGLLAWYLDQVFPGDYGTPLPWYFLLQESYWLGGEGCSTREERALEKTEPLTEETEDPEHPEGIHDSFFEREHPGWVPGVCVKNLVKIFEPCGRPAVDRLNITFYENQITAFLGHNGAGKTTTLSILTGLLPPTSGTVLVGGRDIETSLDAVRQSLGMCPQHNILFHHLTVAEHMLFYAQLKGKSQEEAQLEMEAMLEDTGLHHKRNEEAQDLSGGMQRKLSVAIAFVGDAKVVILDEPTSGVDPYSRRSIWDLLLKYRSGRTIIMSTHHMDEADLLGDRIAIIAQGRLYCSGTPLFLKNCFGTGLYLTLVRKMKNIQSQRKGSEGTCSCSSKGFSTTCPAHVDDLTPEQVLDGDVNELMDVVLHHVPEAKLVECIGQELIFLLPNKNFKHRAYASLFRELEETLADLGLSSFGISDTPLEEIFLKVTEDSDSGPLFAGGAQQKRENVNPRHPCLGPREKAGQTPQDSNVCSPGAPAAHPEGQPPPEPECPGPQLNTGTQLVLQHVQALLVKRFQHTIRSHKDFLAQIVLPATFVFLALMLSIVIPPFGEYPALTLHPWIYGQQYTFFSMDEPGSEQFTVLADVLLNKPGFGNRCLKEGWLPEYPCGNSTPWKTPSVSPNITQLFQKQKWTQVNPSPSCRCSTREKLTMLPECPEGAGGLPPPQRTQRSTEILQDLTDRNISDFLVKTYPALIRSSLKSKFWVNEQRYGGISIGGKLPVVPITGEALVGFLSDLGRIMNVSGGPITREASKEIPDFLKHLETEDNIKVWFNNKGWHALVSFLNVAHNAILRASLPKDRSPEEYGITVISQPLNLTKEQLSEITVLTTSVDAVVAICVIFSMSFVPASFVLYLIQERVNKSKHLQFISGVSPTTYWVTNFLWDIMNYSVSAGLVVGIFIGFQKKAYTSPENLPALVALLLLYGWAVIPMMYPASFLFDVPSTAYVALSCANLFIGINSSAITFILELFENNRTLLRFNAVLRKLLIVFPHFCLGRGLIDLALSQAVTDVYARFGEEHSANPFHWDLIGKNLFAMVVEGVVYFLLTLLVQRHFFLSQWIAEPTKEPIVDEDDDVAEERQRIITGGNKTDILRLHELTKIYPGTSSPAVDRLCVGVRPGECFGLLGVNGAGKTTTFKMLTGDTTVTSGDATVAGKSILTNISEVHQNMGYCPQFDAIDELLTGREHLYLYARLRGVPAEEIEKVANWSIKSLGLTVYADCLAGTYSGGNKRKLSTAIALIGCPPLVLLDEPTTGMDPQARRMLWNVIVSIIREGRAVVLTSHSMEECEALCTRLAIMVKGAFRCMGTIQHLKSKFGDGYIVTMKIKSPKDDLLPDLNPVEQFFQGNFPGSVQRERHYNMLQFQVSSSSLARIFQLLLSHKDSLLIEEYSVTQTTLDQVFVNFAKQQTESHDLPLHPRAAGASRQAQD",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 22,
+        "end": 42,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 647,
+        "end": 667,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 700,
+        "end": 720,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 731,
+        "end": 751,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 760,
+        "end": 780,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 836,
+        "end": 856,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1377,
+        "end": 1397,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1728,
+        "end": 1748,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1760,
+        "end": 1780,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1793,
+        "end": 1813,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1832,
+        "end": 1852,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1874,
+        "end": 1894,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 929,
+        "end": 1160,
+        "description": "ABC transporter 1"
+      },
+      {
+        "type": "Domain",
+        "start": 1938,
+        "end": 2170,
+        "description": "ABC transporter 2"
+      },
+      {
+        "type": "Region",
+        "start": 2244,
+        "end": 2249,
+        "description": "Essential for ATP binding and ATPase activity"
+      },
+      {
+        "type": "Binding site",
+        "start": 336,
+        "end": 336,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 338,
+        "end": 338,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 587,
+        "end": 587,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 653,
+        "end": 653,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 938,
+        "end": 938,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 966,
+        "end": 966,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 969,
+        "end": 969,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 970,
+        "end": 970,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 971,
+        "end": 971,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1010,
+        "end": 1010,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1054,
+        "end": 1054,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1064,
+        "end": 1064,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1065,
+        "end": 1065,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1118,
+        "end": 1118,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1974,
+        "end": 1974,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1975,
+        "end": 1975,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1978,
+        "end": 1978,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1979,
+        "end": 1979,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1979,
+        "end": 1979,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1980,
+        "end": 1980,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 2073,
+        "end": 2073,
+        "description": "Binding site"
+      },
+      {
+        "type": "Site",
+        "start": 1309,
+        "end": 1309,
+        "description": "Cleavage; by trypsin"
+      }
+    ],
+    "gene_family": "CFTR_ABC_TRANSPORTER",
+    "gnomad_constraint": {
+      "loeuf": 0.8366,
+      "pli": 0.0,
+      "mis_z": 0.5035
+    },
+    "n_clinvar_variants": 54,
+    "clinvar_pathogenic_fraction": 0.5185
+  },
+  "ABCB11": {
+    "gene_symbol": "ABCB11",
+    "uniprot_acc": "O95342",
+    "protein_name": "Bile salt export pump",
+    "length": 1321,
+    "sequence": "MSDSVILRSIKKFGEENDGFESDKSYNNDKKSRLQDEKKGDGVRVGFFQLFRFSSSTDIWLMFVGSLCAFLHGIAQPGVLLIFGTMTDVFIDYDVELQELQIPGKACVNNTIVWTNSSLNQNMTNGTRCGLLNIESEMIKFASYYAGIAVAVLITGYIQICFWVIAAARQIQKMRKFYFRRIMRMEIGWFDCNSVGELNTRFSDDINKINDAIADQMALFIQRMTSTICGFLLGFFRGWKLTLVIISVSPLIGIGAATIGLSVSKFTDYELKAYAKAGVVADEVISSMRTVAAFGGEKREVERYEKNLVFAQRWGIRKGIVMGFFTGFVWCLIFLCYALAFWYGSTLVLDEGEYTPGTLVQIFLSVIVGALNLGNASPCLEAFATGRAAATSIFETIDRKPIIDCMSEDGYKLDRIKGEIEFHNVTFHYPSRPEVKILNDLNMVIKPGEMTALVGPSGAGKSTALQLIQRFYDPCEGMVTVDGHDIRSLNIQWLRDQIGIVEQEPVLFSTTIAENIRYGREDATMEDIVQAAKEANAYNFIMDLPQQFDTLVGEGGGQMSGGQKQRVAIARALIRNPKILLLDMATSALDNESEAMVQEVLSKIQHGHTIISVAHRLSTVRAADTIIGFEHGTAVERGTHEELLERKGVYFTLVTLQSQGNQALNEEDIKDATEDDMLARTFSRGSYQDSLRASIRQRSKSQLSYLVHEPPLAVVDHKSTYEEDRKDKDIPVQEEVEPAPVRRILKFSAPEWPYMLVGSVGAAVNGTVTPLYAFLFSQILGTFSIPDKEEQRSQINGVCLLFVAMGCVSLFTQFLQGYAFAKSGELLTKRLRKFGFRAMLGQDIAWFDDLRNSPGALTTRLATDASQVQGAAGSQIGMIVNSFTNVTVAMIIAFSFSWKLSLVILCFFPFLALSGATQTRMLTGFASRDKQALEMVGQITNEALSNIRTVAGIGKERRFIEALETELEKPFKTAIQKANIYGFCFAFAQCIMFIANSASYRYGGYLISNEGLHFSYVFRVISAVVLSATALGRAFSYTPSYAKAKISAARFFQLLDRQPPISVYNTAGEKWDNFQGKIDFVDCKFTYPSRPDSQVLNGLSVSISPGQTLAFVGSSGCGKSTSIQLLERFYDPDQGKVMIDGHDSKKVNVQFLRSNIGIVSQEPVLFACSIMDNIKYGDNTKEIPMERVIAAAKQAQLHDFVMSLPEKYETNVGSQGSQLSRGEKQRIAIARAIVRDPKILLLDEATSALDTESEKTVQVALDKAREGRTCIVIAHRLSTIQNADIIAVMAQGVVIEKGTHEELMAQKGAYYKLVTTGSPIS",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 63,
+        "end": 83,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 148,
+        "end": 168,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 216,
+        "end": 236,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 241,
+        "end": 261,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 320,
+        "end": 340,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 354,
+        "end": 374,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 756,
+        "end": 776,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 795,
+        "end": 815,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 870,
+        "end": 890,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 891,
+        "end": 911,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 980,
+        "end": 1000,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 1012,
+        "end": 1032,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 62,
+        "end": 385,
+        "description": "ABC transmembrane type-1 1"
+      },
+      {
+        "type": "Domain",
+        "start": 420,
+        "end": 656,
+        "description": "ABC transporter 1"
+      },
+      {
+        "type": "Domain",
+        "start": 755,
+        "end": 1043,
+        "description": "ABC transmembrane type-1 2"
+      },
+      {
+        "type": "Domain",
+        "start": 1078,
+        "end": 1316,
+        "description": "ABC transporter 2"
+      },
+      {
+        "type": "Region",
+        "start": 651,
+        "end": 672,
+        "description": "Interaction with HAX1"
+      },
+      {
+        "type": "Region",
+        "start": 1311,
+        "end": 1314,
+        "description": "Mediates internalization from the plasma membrane"
+      },
+      {
+        "type": "Binding site",
+        "start": 455,
+        "end": 462,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 1113,
+        "end": 1120,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "CFTR_ABC_TRANSPORTER",
+    "gnomad_constraint": {
+      "loeuf": 0.7613,
+      "pli": 0.0,
+      "mis_z": 1.0056
+    },
+    "n_clinvar_variants": 53,
+    "clinvar_pathogenic_fraction": 0.5283
+  },
+  "LDLR": {
+    "gene_symbol": "LDLR",
+    "uniprot_acc": "P01130",
+    "protein_name": "Low-density lipoprotein receptor",
+    "length": 860,
+    "sequence": "MGPWGWKLRWTVALLLAAAGTAVGDRCERNEFQCQDGKCISYKWVCDGSAECQDGSDESQETCLSVTCKSGDFSCGGRVNRCIPQFWRCDGQVDCDNGSDEQGCPPKTCSQDEFRCHDGKCISRQFVCDSDRDCLDGSDEASCPVLTCGPASFQCNSSTCIPQLWACDNDPDCEDGSDEWPQRCRGLYVFQGDSSPCSAFEFHCLSGECIHSSWRCDGGPDCKDKSDEENCAVATCRPDEFQCSDGNCIHGSRQCDREYDCKDMSDEVGCVNVTLCEGPNKFKCHSGECITLDKVCNMARDCRDWSDEPIKECGTNECLDNNGGCSHVCNDLKIGYECLCPDGFQLVAQRRCEDIDECQDPDTCSQLCVNLEGGYKCQCEEGFQLDPHTKACKAVGSIAYLFFTNRHEVRKMTLDRSEYTSLIPNLRNVVALDTEVASNRIYWSDLSQRMICSTQLDRAHGVSSYDTVISRDIQAPDGLAVDWIHSNIYWTDSVLGTVSVADTKGVKRKTLFRENGSKPRAIVVDPVHGFMYWTDWGTPAKIKKGGLNGVDIYSLVTENIQWPNGITLDLLSGRLYWVDSKLHSISSIDVNGGNRKTILEDEKRLAHPFSLAVFEDKVFWTDIINEAIFSANRLTGSDVNLLAENLLSPEDMVLFHNLTQPRGVNWCERTTLSNGGCQYLCLPAPQINPHSPKFTCACPDGMLLARDMRSCLTEAEAAVATQETSTVRLKVSSTAVRTQHTTTRPVPDTSRLPGATPGLTTVEIVTMSHQALGDVAGRGNEKKPSSVRALSIVLPIVLLVFLCLGVFLLWKNWRLKNINSINFDNPVYQKTTEDEVHICHNQDGYSYPSRQMVSLEDDVA",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 789,
+        "end": 810,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 25,
+        "end": 65,
+        "description": "LDL-receptor class A 1"
+      },
+      {
+        "type": "Domain",
+        "start": 66,
+        "end": 106,
+        "description": "LDL-receptor class A 2"
+      },
+      {
+        "type": "Domain",
+        "start": 107,
+        "end": 145,
+        "description": "LDL-receptor class A 3"
+      },
+      {
+        "type": "Domain",
+        "start": 146,
+        "end": 186,
+        "description": "LDL-receptor class A 4"
+      },
+      {
+        "type": "Domain",
+        "start": 195,
+        "end": 233,
+        "description": "LDL-receptor class A 5"
+      },
+      {
+        "type": "Domain",
+        "start": 234,
+        "end": 272,
+        "description": "LDL-receptor class A 6"
+      },
+      {
+        "type": "Domain",
+        "start": 274,
+        "end": 313,
+        "description": "LDL-receptor class A 7"
+      },
+      {
+        "type": "Domain",
+        "start": 314,
+        "end": 353,
+        "description": "EGF-like 1"
+      },
+      {
+        "type": "Domain",
+        "start": 354,
+        "end": 393,
+        "description": "EGF-like 2; calcium-binding"
+      },
+      {
+        "type": "Domain",
+        "start": 663,
+        "end": 712,
+        "description": "EGF-like 3"
+      },
+      {
+        "type": "Region",
+        "start": 146,
+        "end": 233,
+        "description": "Binding to Getah virus E1-E2 spike glycoproteins"
+      },
+      {
+        "type": "Region",
+        "start": 721,
+        "end": 768,
+        "description": "Clustered O-linked oligosaccharides"
+      },
+      {
+        "type": "Region",
+        "start": 811,
+        "end": 860,
+        "description": "Required for MYLIP-triggered down-regulation of LDLR"
+      },
+      {
+        "type": "Motif",
+        "start": 823,
+        "end": 828,
+        "description": "NPXY motif"
+      }
+    ],
+    "gene_family": "LIPID_METABOLISM",
+    "gnomad_constraint": {
+      "loeuf": 1.1219,
+      "pli": 0.0,
+      "mis_z": -0.0505
+    },
+    "n_clinvar_variants": 56,
+    "clinvar_pathogenic_fraction": 0.5
+  },
+  "PCSK9": {
+    "gene_symbol": "PCSK9",
+    "uniprot_acc": "Q8NBP7",
+    "protein_name": "Proprotein convertase subtilisin/kexin type 9",
+    "length": 692,
+    "sequence": "MGTVSSRRSWWPLPLLLLLLLLLGPAGARAQEDEDGDYEELVLALRSEEDGLAEAPEHGTTATFHRCAKDPWRLPGTYVVVLKEETHLSQSERTARRLQAQAARRGYLTKILHVFHGLLPGFLVKMSGDLLELALKLPHVDYIEEDSSVFAQSIPWNLERITPPRYRADEYQPPDGGSLVEVYLLDTSIQSDHREIEGRVMVTDFENVPEEDGTRFHRQASKCDSHGTHLAGVVSGRDAGVAKGASMRSLRVLNCQGKGTVSGTLIGLEFIRKSQLVQPVGPLVVLLPLAGGYSRVLNAACQRLARAGVVLVTAAGNFRDDACLYSPASAPEVITVGATNAQDQPVTLGTLGTNFGRCVDLFAPGEDIIGASSDCSTCFVSQSGTSQAAAHVAGIAAMMLSAEPELTLAELRQRLIHFSAKDVINEAWFPEDQRVLTPNLVAALPPSTHGAGWQLFCRTVWSAHSGPTRMATAVARCAPDEELLSCSSFSRSGKRRGERMEAQGGKLVCRAHNAFGGEGVYAIARCCLLPQANCSVHTAPPAEASMGTRVHCHQQGHVLTGCSSHWEVEDLGTHKPPVLRPRGQPNQCVGHREASIHASCCHAPGLECKVKEHGIPAPQEQVTVACEEGWTLTGCSALPGTSHVLGAYAVDNTCVVRSRDVSTTGSTSEGAVTAVAICCRSRHLAQASQELQ",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 77,
+        "end": 149,
+        "description": "Inhibitor I9"
+      },
+      {
+        "type": "Domain",
+        "start": 155,
+        "end": 461,
+        "description": "Peptidase S8"
+      },
+      {
+        "type": "Region",
+        "start": 450,
+        "end": 692,
+        "description": "C-terminal domain"
+      },
+      {
+        "type": "Active site",
+        "start": 186,
+        "end": 186,
+        "description": "Charge relay system"
+      },
+      {
+        "type": "Active site",
+        "start": 226,
+        "end": 226,
+        "description": "Charge relay system"
+      },
+      {
+        "type": "Active site",
+        "start": 386,
+        "end": 386,
+        "description": "Charge relay system"
+      },
+      {
+        "type": "Site",
+        "start": 152,
+        "end": 153,
+        "description": "Cleavage; by autolysis"
+      },
+      {
+        "type": "Site",
+        "start": 218,
+        "end": 219,
+        "description": "Cleavage; by furin and PCSK5"
+      }
+    ],
+    "gene_family": "LIPID_METABOLISM",
+    "gnomad_constraint": {
+      "loeuf": 1.1441,
+      "pli": 0.0,
+      "mis_z": 1.236
+    },
+    "n_clinvar_variants": 34,
+    "clinvar_pathogenic_fraction": 0.2353
+  },
+  "APOB": {
+    "gene_symbol": "APOB",
+    "uniprot_acc": "P04114",
+    "protein_name": "Apolipoprotein B-100",
+    "length": 4563,
+    "sequence": "MDPPRPALLALLALPALLLLLLAGARAEEEMLENVSLVCPKDATRFKHLRKYTYNYEAESSSGVPGTADSRSATRINCKVELEVPQLCSFILKTSQCTLKEVYGFNPEGKALLKKTKNSEEFAAAMSRYELKLAIPEGKQVFLYPEKDEPTYILNIKRGIISALLVPPETEEAKQVLFLDTVYGNCSTHFTVKTRKGNVATEISTERDLGQCDRFKPIRTGISPLALIKGMTRPLSTLISSSQSCQYTLDAKRKHVAEAICKEQHLFLPFSYKNKYGMVAQVTQTLKLEDTPKINSRFFGEGTKKMGLAFESTKSTSPPKQAEAVLKTLQELKKLTISEQNIQRANLFNKLVTELRGLSDEAVTSLLPQLIEVSSPITLQALVQCGQPQCSTHILQWLKRVHANPLLIDVVTYLVALIPEPSAQQLREIFNMARDQRSRATLYALSHAVNNYHKTNPTGTQELLDIANYLMEQIQDDCTGDEDYTYLILRVIGNMGQTMEQLTPELKSSILKCVQSTKPSLMIQKAAIQALRKMEPKDKDQEVLLQTFLDDASPGDKRLAAYLMLMRSPSQADINKIVQILPWEQNEQVKNFVASHIANILNSEELDIQDLKKLVKEALKESQLPTVMDFRKFSRNYQLYKSVSLPSLDPASAKIEGNLIFDPNNYLPKESMLKTTLTAFGFASADLIEIGLEGKGFEPTLEALFGKQGFFPDSVNKALYWVNGQVPDGVSKVLVDHFGYTKDDKHEQDMVNGIMLSVEKLIKDLKSKEVPEARAYLRILGEELGFASLHDLQLLGKLLLMGARTLQGIPQMIGEVIRKGSKNDFFLHYIFMENAFELPTGAGLQLQISSSGVIAPGAKAGVKLEVANMQAELVAKPSVSVEFVTNMGIIIPDFARSGVQMNTNFFHESGLEAHVALKAGKLKFIIPSPKRPVKLLSGGNTLHLVSTTKTEVIPPLIENRQSWSVCKQVFPGLNYCTSGAYSNASSTDSASYYPLTGDTRLELELRPTGEIEQYSVSATYELQREDRALVDTLKFVTQAEGAKQTEATMTFKYNRQSMTLSSEVQIPDFDVDLGTILRVNDESTEGKTSYRLTLDIQNKKITEVALMGHLSCDTKEERKIKGVISIPRLQAEARSEILAHWSPAKLLLQMDSSATAYGSTVSKRVAWHYDEEKIEFEWNTGTNVDTKKMTSNFPVDLSDYPKSLHMYANRLLDHRVPQTDMTFRHVGSKLIVAMSSWLQKASGSLPYTQTLQDHLNSLKEFNLQNMGLPDFHIPENLFLKSDGRVKYTLNKNSLKIEIPLPFGGKSSRDLKMLETVRTPALHFKSVGFHLPSREFQVPTFTIPKLYQLQVPLLGVLDLSTNVYSNLYNWSASYSGGNTSTDHFSLRARYHMKADSVVDLLSYNVQGSGETTYDHKNTFTLSCDGSLRHKFLDSNIKFSHVEKLGNNPVSKGLLIFDASSSWGPQMSASVHLDSKKKQHLFVKEVKIDGQFRVSSFYAKGTYGLSCQRDPNTGRLNGESNLRFNSSYLQGTNQITGRYEDGTLSLTSTSDLQSGIIKNTASLKYENYELTLKSDTNGKYKNFATSNKMDMTFSKQNALLRSEYQADYESLRFFSLLSGSLNSHGLELNADILGTDKINSGAHKATLRIGQDGISTSATTNLKCSLLVLENELNAELGLSGASMKLTTNGRFREHNAKFSLDGKAALTELSLGSAYQAMILGVDSKNIFNFKVSQEGLKLSNDMMGSYAEMKFDHTNSLNIAGLSLDFSSKLDNIYSSDKFYKQTVNLQLQPYSLVTTLNSDLKYNALDLTNNGKLRLEPLKLHVAGNLKGAYQNNEIKHIYAISSAALSASYKADTVAKVQGVEFSHRLNTDIAGLASAIDMSTNYNSDSLHFSNVFRSVMAPFTMTIDAHTNGNGKLALWGEHTGQLYSKFLLKAEPLAFTFSHDYKGSTSHHLVSRKSISAALEHKVSALLTPAEQTGTWKLKTQFNNNEYSQDLDAYNTKDKIGVELTGRTLADLTLLDSPIKVPLLLSEPINIIDALEMRDAVEKPQEFTIVAFVKYDKNQDVHSINLPFFETLQEYFERNRQTIIVVLENVQRNLKHINIDQFVRKYRAALGKLPQQANDYLNSFNWERQVSHAKEKLTALTKKYRITENDIQIALDDAKINFNEKLSQLQTYMIQFDQYIKDSYDLHDLKIAIANIIDEIIEKLKSLDEHYHIRVNLVKTIHDLHLFIENIDFNKSGSSTASWIQNVDTKYQIRIQIQEKLQQLKRHIQNIDIQHLAGKLKQHIEAIDVRVLLDQLGTTISFERINDILEHVKHFVINLIGDFEVAEKINAFRAKVHELIERYEVDQQIQVLMDKLVELAHQYKLKETIQKLSNVLQQVKIKDYFEKLVGFIDDAVKKLNELSFKTFIEDVNKFLDMLIKKLKSFDYHQFVDETNDKIREVTQRLNGEIQALELPQKAEALKLFLEETKATVAVYLESLQDTKITLIINWLQEALSSASLAHMKAKFRETLEDTRDRMYQMDIQQELQRYLSLVGQVYSTLVTYISDWWTLAAKNLTDFAEQYSIQDWAKRMKALVEQGFTVPEIKTILGTMPAFEVSLQALQKATFQTPDFIVPLTDLRIPSVQINFKDLKNIKIPSRFSTPEFTILNTFHIPSFTIDFVEMKVKIIRTIDQMLNSELQWPVPDIYLRDLKVEDIPLARITLPDFRLPEIAIPEFIIPTLNLNDFQVPDLHIPEFQLPHISHTIEVPTFGKLYSILKIQSPLFTLDANADIGNGTTSANEAGIAASITAKGESKLEVLNFDFQANAQLSNPKINPLALKESVKFSSKYLRTEHGSEMLFFGNAIEGKSNTVASLHTEKNTLELSNGVIVKINNQLTLDSNTKYFHKLNIPKLDFSSQADLRNEIKTLLKAGHIAWTSSGKGSWKWACPRFSDEGTHESQISFTIEGPLTSFGLSNKINSKHLRVNQNLVYESGSLNFSKLEIQSQVDSQHVGHSVLTAKGMALFGEGKAEFTGRHDAHLNGKVIGTLKNSLFFSAQPFEITASTNNEGNLKVRFPLRLTGKIDFLNNYALFLSPSAQQASWQVSARFNQYKYNQNFSAGNNENIMEAHVGINGEANLDFLNIPLTIPEMRLPYTIITTPPLKDFSLWEKTGLKEFLKTTKQSFDLSVKAQYKKNKHRHSITNPLAVLCEFISQSIKSFDRHFEKNRNNALDFVTKSYNETKIKFDKYKAEKSHDELPRTFQIPGYTVPVVNVEVSPFTIEMSAFGYVFPKAVSMPSFSILGSDVRVPSYTLILPSLELPVLHVPRNLKLSLPDFKELCTISHIFIPAMGNITYDFSFKSSVITLNTNAELFNQSDIVAHLLSSSSSVIDALQYKLEGTTRLTRKRGLKLATALSLSNKFVEGSHNSTVSLTTKNMEVSVATTTKAQIPILRMNFKQELNGNTKSKPTVSSSMEFKYDFNSSMLYSTAKGAVDHKLSLESLTSYFSIESSTKGDVKGSVLSREYSGTIASEANTYLNSKSTRSSVKLQGTSKIDDIWNLEVKENFAGEATLQRIYSLWEHSTKNHLQLEGLFFTNGEHTSKATLELSPWQMSALVQVHASQPSSFHDFPDLGQEVALNANTKNQKIRWKNEVRIHSGSFQSQVELSNDQEKAHLDIAGSLEGHLRFLKNIILPVYDKSLWDFLKLDVTTSIGRRQHLRVSTAFVYTKNPNGYSFSIPVKVLADKFIIPGLKLNDLNSVLVMPTFHVPFTDLQVPSCKLDFREIQIYKKLRTSSFALNLPTLPEVKFPEVDVLTKYSQPEDSLIPFFEITVPESQLTVSQFTLPKSVSDGIAALDLNAVANKIADFELPTIIVPEQTIEIPSIKFSVPAGIVIPSFQALTARFEVDSPVYNATWSASLKNKADYVETVLDSTCSSTVQFLEYELNVLGTHKIEDGTLASKTKGTFAHRDFSAEYEEDGKYEGLQEWEGKAHLNIKSPAFTDLHLRYQKDKKGISTSAASPAVGTVGMDMDEDDDFSKWNFYYSPQSSPDKKLTIFKTELRVRESDEETQIKVNWEEEAASGLLTSLKDNVPKATGVLYDYVNKYHWEHTGLTLREVSSKLRRNLQNNAEWVYQGAIRQIDDIDVRFQKAASGTTGTYQEWKDKAQNLYQELLTQEGQASFQGLKDNVFDGLVRVTQEFHMKVKHLIDSLIDFLNFPRFQFPGKPGIYTREELCTMFIREVGTVLSQVYSKVHNGSEILFSYFQDLVITLPFELRKHKLIDVISMYRELLKDLSKEAQEVFKAIQSLKTTEVLRNLQDLLQFIFQLIEDNIKQLKEMKFTYLINYIQDEINTIFSDYIPYVFKLLKENLCLNLHKFNEFIQNELQEASQELQQIHQYIMALREEYFDPSIVGWTVKYYELEEKIVSLIKNLLVALKDFHSEYIVSASNFTSQLSSQVEQFLHRNIQEYLSILTDPDGKGKEKIAELSATAQEIIKSQAIATKKIISDYHQQFRYKLQDFSDQLSDYYEKFIAESKRLIDLSIQNYHTFLIYITELLKKLQSTTVMNPYMKLAPGELTIIL",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 46,
+        "end": 672,
+        "description": "Vitellogenin"
+      },
+      {
+        "type": "Region",
+        "start": 32,
+        "end": 126,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 232,
+        "end": 306,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 902,
+        "end": 959,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 2043,
+        "end": 2178,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 3161,
+        "end": 3236,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 3174,
+        "end": 3184,
+        "description": "Basic (possible receptor binding region)"
+      },
+      {
+        "type": "Region",
+        "start": 3373,
+        "end": 3393,
+        "description": "LDL receptor binding"
+      },
+      {
+        "type": "Region",
+        "start": 3383,
+        "end": 3516,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Region",
+        "start": 3386,
+        "end": 3394,
+        "description": "Basic (possible receptor binding region)"
+      }
+    ],
+    "gene_family": "LIPID_METABOLISM",
+    "gnomad_constraint": {
+      "loeuf": 0.5571,
+      "pli": 0.0,
+      "mis_z": -0.4624
+    },
+    "n_clinvar_variants": 37,
+    "clinvar_pathogenic_fraction": 0.2432
+  },
+  "RET": {
+    "gene_symbol": "RET",
+    "uniprot_acc": "P07949",
+    "protein_name": "Proto-oncogene tyrosine-protein kinase receptor Ret",
+    "length": 1114,
+    "sequence": "MAKATSGAAGLRLLLLLLLPLLGKVALGLYFSRDAYWEKLYVDQAAGTPLLYVHALRDAPEEVPSFRLGQHLYGTYRTRLHENNWICIQEDTGLLYLNRSLDHSSWEKLSVRNRGFPLLTVYLKVFLSPTSLREGECQWPGCARVYFSFFNTSFPACSSLKPRELCFPETRPSFRIRENRPPGTFHQFRLLPVQFLCPNISVAYRLLEGEGLPFRCAPDSLEVSTRWALDREQREKYELVAVCTVHAGAREEVVMVPFPVTVYDEDDSAPTFPAGVDTASAVVEFKRKEDTVVATLRVFDADVVPASGELVRRYTSTLLPGDTWAQQTFRVEHWPNETSVQANGSFVRATVHDYRLVLNRNLSISENRTMQLAVLVNDSDFQGPGAGVLLLHFNVSVLPVSLHLPSTYSLSVSRRARRFAQIGKVCVENCQAFSGINVQYKLHSSGANCSTLGVVTSAEDTSGILFVNDTKALRRPKCAELHYMVVATDQQTSRQAQAQLLVTVEGSYVAEEAGCPLSCAVSKRRLECEECGGLGSPTGRCEWRQGDGKGITRNFSTCSPSTKTCPDGHCDVVETQDINICPQDCLRGSIVGGHEPGEPRGIKAGYGTCNCFPEEEKCFCEPEDIQDPLCDELCRTVIAAAVLFSFIVSVLLSAFCIHCYHKFAHKPPISSAEMTFRRPAQAFPVSYSSSGARRPSLDSMENQVSVDAFKILEDPKWEFPRKNLVLGKTLGEGEFGKVVKATAFHLKGRAGYTTVAVKMLKENASPSELRDLLSEFNVLKQVNHPHVIKLYGACSQDGPLLLIVEYAKYGSLRGFLRESRKVGPGYLGSGGSRNSSSLDHPDERALTMGDLISFAWQISQGMQYLAEMKLVHRDLAARNILVAEGRKMKISDFGLSRDVYEEDSYVKRSQGRIPVKWMAIESLFDHIYTTQSDVWSFGVLLWEIVTLGGNPYPGIPPERLFNLLKTGHRMERPDNCSEEMYRLMLQCWKQEPDKRPVFADISKDLEKMMVKRRDYLDLAASTPSDSLIYDDGLSEEETPLVDCNNAPLPRALPSTWIENKLYGMSDPNWPGESPVPLTRADGTNTGFPRYPNDSVYANWMLSPSAAKLMDTFDS",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 636,
+        "end": 657,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 168,
+        "end": 272,
+        "description": "Cadherin"
+      },
+      {
+        "type": "Domain",
+        "start": 724,
+        "end": 1016,
+        "description": "Protein kinase"
+      },
+      {
+        "type": "Region",
+        "start": 29,
+        "end": 153,
+        "description": "Cadherin-like region 1 (CLD1)"
+      },
+      {
+        "type": "Region",
+        "start": 265,
+        "end": 379,
+        "description": "Cadherin-like region 3 (CLD3)"
+      },
+      {
+        "type": "Region",
+        "start": 405,
+        "end": 506,
+        "description": "Cadherin-like region 4 (CLD4)"
+      },
+      {
+        "type": "Active site",
+        "start": 874,
+        "end": 874,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Binding site",
+        "start": 178,
+        "end": 178,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 179,
+        "end": 179,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 230,
+        "end": 230,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 232,
+        "end": 232,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 232,
+        "end": 232,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 264,
+        "end": 264,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 265,
+        "end": 265,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 266,
+        "end": 266,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 267,
+        "end": 267,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 267,
+        "end": 267,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 268,
+        "end": 268,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 300,
+        "end": 300,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 302,
+        "end": 302,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 302,
+        "end": 302,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 378,
+        "end": 378,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 564,
+        "end": 564,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 565,
+        "end": 565,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 567,
+        "end": 567,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 569,
+        "end": 569,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 574,
+        "end": 574,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 584,
+        "end": 584,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 730,
+        "end": 738,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 758,
+        "end": 758,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 805,
+        "end": 807,
+        "description": "Binding site"
+      },
+      {
+        "type": "Site",
+        "start": 587,
+        "end": 588,
+        "description": "Breakpoint for translocation to form the TRIM27/RET oncogene"
+      },
+      {
+        "type": "Site",
+        "start": 707,
+        "end": 708,
+        "description": "Cleavage; by caspase-3"
+      },
+      {
+        "type": "Site",
+        "start": 712,
+        "end": 713,
+        "description": "Breakpoint for translocation to form PCM1-RET; RET-CCDC6; RET-GOLGA5; RET-TRIM24 and RET-TRIM33 oncogenes"
+      },
+      {
+        "type": "Site",
+        "start": 1017,
+        "end": 1018,
+        "description": "Cleavage; by caspase-3"
+      }
+    ],
+    "gene_family": "RTK_RECEPTOR",
+    "gnomad_constraint": {
+      "loeuf": 0.2357,
+      "pli": 1.0,
+      "mis_z": 3.115
+    },
+    "n_clinvar_variants": 53,
+    "clinvar_pathogenic_fraction": 0.4906
+  },
+  "FGFR2": {
+    "gene_symbol": "FGFR2",
+    "uniprot_acc": "P21802",
+    "protein_name": "Fibroblast growth factor receptor 2",
+    "length": 821,
+    "sequence": "MVSWGRFICLVVVTMATLSLARPSFSLVEDTTLEPEEPPTKYQISQPEVYVAAPGESLEVRCLLKDAAVISWTKDGVHLGPNNRTVLIGEYLQIKGATPRDSGLYACTASRTVDSETWYFMVNVTDAISSGDDEDDTDGAEDFVSENSNNKRAPYWTNTEKMEKRLHAVPAANTVKFRCPAGGNPMPTMRWLKNGKEFKQEHRIGGYKVRNQHWSLIMESVVPSDKGNYTCVVENEYGSINHTYHLDVVERSPHRPILQAGLPANASTVVGGDVEFVCKVYSDAQPHIQWIKHVEKNGSKYGPDGLPYLKVLKAAGVNTTDKEIEVLYIRNVTFEDAGEYTCLAGNSIGISFHSAWLTVLPAPGREKEITASPDYLEIAIYCIGVFLIACMVVTVILCRMKNTTKKPDFSSQPAVHKLTKRIPLRRQVTVSAESSSSMNSNTPLVRITTRLSSTADTPMLAGVSEYELPEDPKWEFPRDKLTLGKPLGEGCFGQVVMAEAVGIDKDKPKEAVTVAVKMLKDDATEKDLSDLVSEMEMMKMIGKHKNIINLLGACTQDGPLYVIVEYASKGNLREYLRARRPPGMEYSYDINRVPEEQMTFKDLVSCTYQLARGMEYLASQKCIHRDLAARNVLVTENNVMKIADFGLARDINNIDYYKKTTNGRLPVKWMAPEALFDRVYTHQSDVWSFGVLMWEIFTLGGSPYPGIPVEELFKLLKEGHRMDKPANCTNELYMMMRDCWHAVPSQRPTFKQLVEDLDRILTLTTNEEYLDLSQPLEQYSPSYPDTRSSCSSGDDSVFSPDPMPYEPCLPQYPHINGSVKT",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 378,
+        "end": 398,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 25,
+        "end": 125,
+        "description": "Ig-like C2-type 1"
+      },
+      {
+        "type": "Domain",
+        "start": 154,
+        "end": 247,
+        "description": "Ig-like C2-type 2"
+      },
+      {
+        "type": "Domain",
+        "start": 256,
+        "end": 358,
+        "description": "Ig-like C2-type 3"
+      },
+      {
+        "type": "Domain",
+        "start": 481,
+        "end": 770,
+        "description": "Protein kinase"
+      },
+      {
+        "type": "Region",
+        "start": 161,
+        "end": 178,
+        "description": "Heparin-binding"
+      },
+      {
+        "type": "Active site",
+        "start": 626,
+        "end": 626,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Binding site",
+        "start": 487,
+        "end": 495,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 517,
+        "end": 517,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 565,
+        "end": 567,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 571,
+        "end": 571,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "RTK_RECEPTOR",
+    "gnomad_constraint": {
+      "loeuf": 0.2908,
+      "pli": 1.0,
+      "mis_z": 4.5905
+    },
+    "n_clinvar_variants": 37,
+    "clinvar_pathogenic_fraction": 0.7027
+  },
+  "FGFR3": {
+    "gene_symbol": "FGFR3",
+    "uniprot_acc": "P22607",
+    "protein_name": "Fibroblast growth factor receptor 3",
+    "length": 806,
+    "sequence": "MGAPACALALCVAVAIVAGASSESLGTEQRVVGRAAEVPGPEPGQQEQLVFGSGDAVELSCPPPGGGPMGPTVWVKDGTGLVPSERVLVGPQRLQVLNASHEDSGAYSCRQRLTQRVLCHFSVRVTDAPSSGDDEDGEDEAEDTGVDTGAPYWTRPERMDKKLLAVPAANTVRFRCPAAGNPTPSISWLKNGREFRGEHRIGGIKLRHQQWSLVMESVVPSDRGNYTCVVENKFGSIRQTYTLDVLERSPHRPILQAGLPANQTAVLGSDVEFHCKVYSDAQPHIQWLKHVEVNGSKVGPDGTPYVTVLKTAGANTTDKELEVLSLHNVTFEDAGEYTCLAGNSIGFSHHSAWLVVLPAEEELVEADEAGSVYAGILSYGVGFFLFILVVAAVTLCRLRSPPKKGLGSPTVHKISRFPLKRQVSLESNASMSSNTPLVRIARLSSGEGPTLANVSELELPADPKWELSRARLTLGKPLGEGCFGQVVMAEAIGIDKDRAAKPVTVAVKMLKDDATDKDLSDLVSEMEMMKMIGKHKNIINLLGACTQGGPLYVLVEYAAKGNLREFLRARRPPGLDYSFDTCKPPEEQLTFKDLVSCAYQVARGMEYLASQKCIHRDLAARNVLVTEDNVMKIADFGLARDVHNLDYYKKTTNGRLPVKWMAPEALFDRVYTHQSDVWSFGVLLWEIFTLGGSPYPGIPVEELFKLLKEGHRMDKPANCTHDLYMIMRECWHAAPSQRPTFKQLVEDLDRVLTVTSTDEYLDLSAPFEQYSPGGQDTPSSSSSGDDSVFAHDLLPPAPPSSGGSRT",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 376,
+        "end": 396,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 24,
+        "end": 126,
+        "description": "Ig-like C2-type 1"
+      },
+      {
+        "type": "Domain",
+        "start": 151,
+        "end": 244,
+        "description": "Ig-like C2-type 2"
+      },
+      {
+        "type": "Domain",
+        "start": 253,
+        "end": 355,
+        "description": "Ig-like C2-type 3"
+      },
+      {
+        "type": "Domain",
+        "start": 472,
+        "end": 761,
+        "description": "Protein kinase"
+      },
+      {
+        "type": "Active site",
+        "start": 617,
+        "end": 617,
+        "description": "Proton acceptor"
+      },
+      {
+        "type": "Binding site",
+        "start": 478,
+        "end": 486,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 508,
+        "end": 508,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "RTK_RECEPTOR",
+    "gnomad_constraint": {
+      "loeuf": 0.421,
+      "pli": 1.0,
+      "mis_z": 1.6903
+    },
+    "n_clinvar_variants": 51,
+    "clinvar_pathogenic_fraction": 0.5098
+  },
+  "LMNA": {
+    "gene_symbol": "LMNA",
+    "uniprot_acc": "P02545",
+    "protein_name": "Prelamin-A/C",
+    "length": 664,
+    "sequence": "METPSQRRATRSGAQASSTPLSPTRITRLQEKEDLQELNDRLAVYIDRVRSLETENAGLRLRITESEEVVSREVSGIKAAYEAELGDARKTLDSVAKERARLQLELSKVREEFKELKARNTKKEGDLIAAQARLKDLEALLNSKEAALSTALSEKRTLEGELHDLRGQVAKLEAALGEAKKQLQDEMLRRVDAENRLQTMKEELDFQKNIYSEELRETKRRHETRLVEIDNGKQREFESRLADALQELRAQHEDQVEQYKKELEKTYSAKLDNARQSAERNSNLVGAAHEELQQSRIRIDSLSAQLSQLQKQLAAKEAKLRDLEDSLARERDTSRRLLAEKEREMAEMRARMQQQLDEYQELLDIKLALDMEIHAYRKLLEGEEERLRLSPSPTSQRSRGRASSHSSQTQGGGSVTKKRKLESTESRSSFSQHARTSGRVAVEEVDEEGKFVRLRNKSNEDQSMGNWQIKRQNGDDPLLTYRFPPKFTLKAGQVVTIWAAGAGATHSPPTDLVWKAQNTWGCGNSLRTALINSTGEEVAMRKLVRSVTVVEDDEDEDGDDLLHHHHGSHCSSSGDPAEYNLRSRTVLCGTCGQPADKASASGSGAQVGGPISSGSSASSVTVTRSYRSVGGSGGGSFGDNLVTRSYLLGNSSPRTQSPQNCSIM",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 31,
+        "end": 387,
+        "description": "IF rod"
+      },
+      {
+        "type": "Domain",
+        "start": 428,
+        "end": 545,
+        "description": "LTD"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 130,
+        "description": "Interaction with MLIP"
+      },
+      {
+        "type": "Region",
+        "start": 1,
+        "end": 33,
+        "description": "Head"
+      },
+      {
+        "type": "Region",
+        "start": 34,
+        "end": 70,
+        "description": "Coil 1A"
+      },
+      {
+        "type": "Region",
+        "start": 71,
+        "end": 80,
+        "description": "Linker 1"
+      },
+      {
+        "type": "Region",
+        "start": 81,
+        "end": 218,
+        "description": "Coil 1B"
+      },
+      {
+        "type": "Region",
+        "start": 219,
+        "end": 242,
+        "description": "Linker 2"
+      },
+      {
+        "type": "Region",
+        "start": 243,
+        "end": 383,
+        "description": "Coil 2"
+      },
+      {
+        "type": "Region",
+        "start": 259,
+        "end": 331,
+        "description": "Necessary and sufficient for the interaction with IFFO1"
+      },
+      {
+        "type": "Region",
+        "start": 384,
+        "end": 664,
+        "description": "Tail"
+      },
+      {
+        "type": "Motif",
+        "start": 417,
+        "end": 422,
+        "description": "Nuclear localization signal"
+      },
+      {
+        "type": "Site",
+        "start": 266,
+        "end": 266,
+        "description": "Heptad change of phase"
+      },
+      {
+        "type": "Site",
+        "start": 325,
+        "end": 325,
+        "description": "Stutter"
+      },
+      {
+        "type": "Site",
+        "start": 330,
+        "end": 330,
+        "description": "Heptad change of phase"
+      },
+      {
+        "type": "Site",
+        "start": 646,
+        "end": 647,
+        "description": "Cleavage; by endoprotease"
+      }
+    ],
+    "gene_family": "LAMIN_INTERMEDIATE",
+    "gnomad_constraint": {
+      "loeuf": 0.4129,
+      "pli": 1.0,
+      "mis_z": 3.7349
+    },
+    "n_clinvar_variants": 33,
+    "clinvar_pathogenic_fraction": 0.8485
+  },
+  "EMD": {
+    "gene_symbol": "EMD",
+    "uniprot_acc": "P50402",
+    "protein_name": "Emerin",
+    "length": 254,
+    "sequence": "MDNYADLSDTELTTLLRRYNIPHGPVVGSTRRLYEKKIFEYETQRRRLSPPSSSAASSYSFSDLNSTRGDADMYDLPKKEDALLYQSKGYNDDYYEESYFTTRTYGEPESAGPSRAVRQSVTSFPDADAFHHQVHDDDLLSSSEEECKDRERPMYGRDSAYQSITHYRPVSASRSSLDLSYYPTSSSTSFMSSSSSSSSWLTRRAIRPENRAPGAGLGQDRQVPLWGQLLLFLVFVIVLFFIYHFMQAEEGNPF",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 223,
+        "end": 243,
+        "description": "Helical"
+      },
+      {
+        "type": "Domain",
+        "start": 1,
+        "end": 45,
+        "description": "LEM"
+      },
+      {
+        "type": "Region",
+        "start": 168,
+        "end": 186,
+        "description": "Interaction with CTNNB1"
+      }
+    ],
+    "gene_family": "LAMIN_INTERMEDIATE",
+    "gnomad_constraint": {
+      "loeuf": 0.4143,
+      "pli": 0.9887,
+      "mis_z": -0.3097
+    },
+    "n_clinvar_variants": 15,
+    "clinvar_pathogenic_fraction": 0.3333
+  },
+  "DES": {
+    "gene_symbol": "DES",
+    "uniprot_acc": "P17661",
+    "protein_name": "Desmin",
+    "length": 470,
+    "sequence": "MSQAYSSSQRVSSYRRTFGGAPGFPLGSPLSSPVFPRAGFGSKGSSSSVTSRVYQVSRTSGGAGGLGSLRASRLGTTRTPSSYGAGELLDFSLADAVNQEFLTTRTNEKVELQELNDRFANYIEKVRFLEQQNAALAAEVNRLKGREPTRVAELYEEELRELRRQVEVLTNQRARVDVERDNLLDDLQRLKAKLQEEIQLKEEAENNLAAFRADVDAATLARIDLERRIESLNEEIAFLKKVHEEEIRELQAQLQEQQVQVEMDMSKPDLTAALRDIRAQYETIAAKNISEAEEWYKSKVSDLTQAANKNNDALRQAKQEMMEYRHQIQSYTCEIDALKGTNDSLMRQMRELEDRFASEASGYQDNIARLEEEIRHLKDEMARHLREYQDLLNVKMALDVEIATYRKLLEGEESRINLPIQTYSALNFRETSPEQRGSEVHTKKTVMIKTIETRDGEVVSEATQQQHEVL",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 108,
+        "end": 416,
+        "description": "IF rod"
+      },
+      {
+        "type": "Region",
+        "start": 2,
+        "end": 108,
+        "description": "Head"
+      },
+      {
+        "type": "Region",
+        "start": 109,
+        "end": 141,
+        "description": "Coil 1A"
+      },
+      {
+        "type": "Region",
+        "start": 142,
+        "end": 151,
+        "description": "Linker 1"
+      },
+      {
+        "type": "Region",
+        "start": 152,
+        "end": 252,
+        "description": "Coil 1B"
+      },
+      {
+        "type": "Region",
+        "start": 253,
+        "end": 268,
+        "description": "Linker 12"
+      },
+      {
+        "type": "Region",
+        "start": 268,
+        "end": 415,
+        "description": "Interaction with NEB"
+      },
+      {
+        "type": "Region",
+        "start": 269,
+        "end": 287,
+        "description": "Coil 2A"
+      },
+      {
+        "type": "Region",
+        "start": 288,
+        "end": 295,
+        "description": "Linker 2"
+      },
+      {
+        "type": "Region",
+        "start": 296,
+        "end": 412,
+        "description": "Coil 2B"
+      },
+      {
+        "type": "Region",
+        "start": 413,
+        "end": 470,
+        "description": "Tail"
+      },
+      {
+        "type": "Region",
+        "start": 438,
+        "end": 453,
+        "description": "Interaction with CRYAB"
+      }
+    ],
+    "gene_family": "LAMIN_INTERMEDIATE",
+    "gnomad_constraint": {
+      "loeuf": 0.8214,
+      "pli": 0.0,
+      "mis_z": 0.8371
+    },
+    "n_clinvar_variants": 31,
+    "clinvar_pathogenic_fraction": 0.9032
+  },
+  "GJB2": {
+    "gene_symbol": "GJB2",
+    "uniprot_acc": "P29033",
+    "protein_name": "Gap junction beta-2 protein",
+    "length": 226,
+    "sequence": "MDWGTLQTILGGVNKHSTSIGKIWLTVLFIFRIMILVVAAKEVWGDEQADFVCNTLQPGCKNVCYDHYFPISHIRLWALQLIFVSTPALLVAMHVAYRRHEKKRKFIKGEIKSEFKDIEEIKTQKVRIEGSLWWTYTSSIFFRVIFEAAFMYVFYVMYDGFSMQRLVKCNAWPCPNTVDCFVSRPTEKTVFTVFMIAVSGICILLNVTELCYLLIRYCSGKSKKPV",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 21,
+        "end": 40,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 74,
+        "end": 94,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 136,
+        "end": 156,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 190,
+        "end": 210,
+        "description": "Helical"
+      },
+      {
+        "type": "Binding site",
+        "start": 42,
+        "end": 42,
+        "description": "in other chain"
+      },
+      {
+        "type": "Binding site",
+        "start": 45,
+        "end": 45,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 47,
+        "end": 47,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "CONNEXIN_GAP",
+    "gnomad_constraint": {
+      "loeuf": 2.5502,
+      "pli": 0.0,
+      "mis_z": 0.1437
+    },
+    "n_clinvar_variants": 37,
+    "clinvar_pathogenic_fraction": 0.7568
+  },
+  "GJB6": {
+    "gene_symbol": "GJB6",
+    "uniprot_acc": "O95452",
+    "protein_name": "Gap junction beta-6 protein",
+    "length": 261,
+    "sequence": "MDWGTLHTFIGGVNKHSTSIGKVWITVIFIFRVMILVVAAQEVWGDEQEDFVCNTLQPGCKNVCYDHFFPVSHIRLWALQLIFVSTPALLVAMHVAYYRHETTRKFRRGEKRNDFKDIEDIKKQKVRIEGSLWWTYTSSIFFRIIFEAAFMYVFYFLYNGYHLPWVLKCGIDPCPNLVDCFISRPTEKTVFTIFMISASVICMLLNVAELCYLLLKVCFRRSKRAQTQKNHPNHALKESKQNEMNELISDSGQNAITGFPS",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 23,
+        "end": 45,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 76,
+        "end": 98,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 132,
+        "end": 154,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 193,
+        "end": 215,
+        "description": "Helical"
+      }
+    ],
+    "gene_family": "CONNEXIN_GAP",
+    "gnomad_constraint": {
+      "loeuf": 1.9343,
+      "pli": 0.0128,
+      "mis_z": 0.6812
+    },
+    "n_clinvar_variants": 11,
+    "clinvar_pathogenic_fraction": 0.4545
+  },
+  "GJA1": {
+    "gene_symbol": "GJA1",
+    "uniprot_acc": "P17302",
+    "protein_name": "Gap junction alpha-1 protein",
+    "length": 382,
+    "sequence": "MGDWSALGKLLDKVQAYSTAGGKVWLSVLFIFRILLLGTAVESAWGDEQSAFRCNTQQPGCENVCYDKSFPISHVRFWVLQIIFVSVPTLLYLAHVFYVMRKEEKLNKKEEELKVAQTDGVNVDMHLKQIEIKKFKYGIEEHGKVKMRGGLLRTYIISILFKSIFEVAFLLIQWYIYGFSLSAVYTCKRDPCPHQVDCFLSRPTEKTIFIIFMLVVSLVSLALNIIELFYVFFKGVKDRVKGKSDPYHATSGALSPAKDCGSQKYAYFNGCSSPTAPLSPMSPPGYKLVTGDRNNSSCRNYNKQASEQNWANYSAEQNRMGQAGSTISNSHAQPFDFPDDNQNSKKLAAGHELQPLAIVDQRPSSRASSRASSRPRPDDLEI",
+    "domains": [
+      {
+        "type": "Transmembrane",
+        "start": 24,
+        "end": 44,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 77,
+        "end": 97,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 156,
+        "end": 176,
+        "description": "Helical"
+      },
+      {
+        "type": "Transmembrane",
+        "start": 208,
+        "end": 228,
+        "description": "Helical"
+      },
+      {
+        "type": "Region",
+        "start": 244,
+        "end": 382,
+        "description": "Interaction with NOV"
+      },
+      {
+        "type": "Region",
+        "start": 264,
+        "end": 382,
+        "description": "Interaction with UBQLN4"
+      }
+    ],
+    "gene_family": "CONNEXIN_GAP",
+    "gnomad_constraint": {
+      "loeuf": 0.5066,
+      "pli": 0.9776,
+      "mis_z": 3.7587
+    },
+    "n_clinvar_variants": 30,
+    "clinvar_pathogenic_fraction": 0.9333
+  },
+  "GBA1": {
+    "gene_symbol": "GBA1",
+    "uniprot_acc": "P04062",
+    "protein_name": "Lysosomal acid glucosylceramidase",
+    "length": 536,
+    "sequence": "MEFSSPSREECPKPLSRVSIMAGSLTGLLLLQAVSWASGARPCIPKSFGYSSVVCVCNATYCDSFDPPTFPALGTFSRYESTRSGRRMELSMGPIQANHTGTGLLLTLQPEQKFQKVKGFGGAMTDAAALNILALSPPAQNLLLKSYFSEEGIGYNIIRVPMASCDFSIRTYTYADTPDDFQLHNFSLPEEDTKLKIPLIHRALQLAQRPVSLLASPWTSPTWLKTNGAVNGKGSLKGQPGDIYHQTWARYFVKFLDAYAEHKLQFWAVTAENEPSAGLLSGYPFQCLGFTPEHQRDFIARDLGPTLANSTHHNVRLLMLDDQRLLLPHWAKVVLTDPEAAKYVHGIAVHWYLDFLAPAKATLGETHRLFPNTMLFASEACVGSKFWEQSVRLGSWDRGMQYSHSIITNLLYHVVGWTDWNLALNPEGGPNWVRNFVDSPIIVDITKDTFYKQPMFYHLGHFSKFIPEGSQRVGLVASQKNDLDAVALMHPDGSAVVVVLNRSSKDVPLTIKDPAVGFLETISPGYSIHTYLWRRQ",
+    "domains": [
+      {
+        "type": "Active site",
+        "start": 274,
+        "end": 274,
+        "description": "Proton donor"
+      },
+      {
+        "type": "Active site",
+        "start": 379,
+        "end": 379,
+        "description": "Nucleophile"
+      }
+    ],
+    "gene_family": "LYSOSOMAL_STORAGE",
+    "gnomad_constraint": {
+      "loeuf": 0.6814,
+      "pli": 0.0003,
+      "mis_z": 2.8824
+    },
+    "n_clinvar_variants": 31,
+    "clinvar_pathogenic_fraction": 0.9032
+  },
+  "GLA": {
+    "gene_symbol": "GLA",
+    "uniprot_acc": "P06280",
+    "protein_name": "Alpha-galactosidase A",
+    "length": 429,
+    "sequence": "MQLRNPELHLGCALALRFLALVSWDIPGARALDNGLARTPTMGWLHWERFMCNLDCQEEPDSCISEKLFMEMAELMVSEGWKDAGYEYLCIDDCWMAPQRDSEGRLQADPQRFPHGIRQLANYVHSKGLKLGIYADVGNKTCAGFPGSFGYYDIDAQTFADWGVDLLKFDGCYCDSLENLADGYKHMSLALNRTGRSIVYSCEWPLYMWPFQKPNYTEIRQYCNHWRNFADIDDSWKSIKSILDWTSFNQERIVDVAGPGGWNDPDMLVIGNFGLSWNQQVTQMALWAIMAAPLFMSNDLRHISPQAKALLQDKDVIAINQDPLGKQGYQLRQGDNFEVWERPLSGLAWAVAMINRQEIGGPRSYTIAVASLGKGVACNPACFITQLLPVKRKLGFYEWTSRLRSHINPTGTVLLQLENTMQMSLKDLL",
+    "domains": [
+      {
+        "type": "Active site",
+        "start": 170,
+        "end": 170,
+        "description": "Nucleophile"
+      },
+      {
+        "type": "Active site",
+        "start": 231,
+        "end": 231,
+        "description": "Proton donor"
+      },
+      {
+        "type": "Binding site",
+        "start": 203,
+        "end": 207,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "LYSOSOMAL_STORAGE",
+    "gnomad_constraint": {
+      "loeuf": 0.3248,
+      "pli": 0.9998,
+      "mis_z": 2.8609
+    },
+    "n_clinvar_variants": 32,
+    "clinvar_pathogenic_fraction": 0.8125
+  },
+  "GAA": {
+    "gene_symbol": "GAA",
+    "uniprot_acc": "P10253",
+    "protein_name": "Lysosomal alpha-glucosidase",
+    "length": 952,
+    "sequence": "MGVRHPPCSHRLLAVCALVSLATAALLGHILLHDFLLVPRELSGSSPVLEETHPAHQQGASRPGPRDAQAHPGRPRAVPTQCDVPPNSRFDCAPDKAITQEQCEARGCCYIPAKQGLQGAQMGQPWCFFPPSYPSYKLENLSSSEMGYTATLTRTTPTFFPKDILTLRLDVMMETENRLHFTIKDPANRRYEVPLETPHVHSRAPSPLYSVEFSEEPFGVIVRRQLDGRVLLNTTVAPLFFADQFLQLSTSLPSQYITGLAEHLSPLMLSTSWTRITLWNRDLAPTPGANLYGSHPFYLALEDGGSAHGVFLLNSNAMDVVLQPSPALSWRSTGGILDVYIFLGPEPKSVVQQYLDVVGYPFMPPYWGLGFHLCRWGYSSTAITRQVVENMTRAHFPLDVQWNDLDYMDSRRDFTFNKDGFRDFPAMVQELHQGGRRYMMIVDPAISSSGPAGSYRPYDEGLRRGVFITNETGQPLIGKVWPGSTAFPDFTNPTALAWWEDMVAEFHDQVPFDGMWIDMNEPSNFIRGSEDGCPNNELENPPYVPGVVGGTLQAATICASSHQFLSTHYNLHNLYGLTEAIASHRALVKARGTRPFVISRSTFAGHGRYAGHWTGDVWSSWEQLASSVPEILQFNLLGVPLVGADVCGFLGNTSEELCVRWTQLGAFYPFMRNHNSLLSLPQEPYSFSEPAQQAMRKALTLRYALLPHLYTLFHQAHVAGETVARPLFLEFPKDSSTWTVDHQLLWGEALLITPVLQAGKAEVTGYFPLGTWYDLQTVPVEALGSLPPPPAAPREPAIHSEGQWVTLPAPLDTINVHLRAGYIIPLQGPGLTTTESRQQPMALAVALTKGGEARGELFWDDGESLEVLERGAYTQVIFLARNNTIVNELVRVTSEGAGLQLQKVTVLGVATAPQQVLSNGVPVSNFTYSPDTKVLDICVSLLMGEQFLVSWC",
+    "domains": [
+      {
+        "type": "Domain",
+        "start": 80,
+        "end": 131,
+        "description": "P-type"
+      },
+      {
+        "type": "Active site",
+        "start": 518,
+        "end": 518,
+        "description": "Nucleophile"
+      },
+      {
+        "type": "Active site",
+        "start": 521,
+        "end": 521,
+        "description": "Active site"
+      },
+      {
+        "type": "Binding site",
+        "start": 404,
+        "end": 404,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 600,
+        "end": 600,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 616,
+        "end": 616,
+        "description": "Binding site"
+      },
+      {
+        "type": "Binding site",
+        "start": 674,
+        "end": 674,
+        "description": "Binding site"
+      }
+    ],
+    "gene_family": "LYSOSOMAL_STORAGE",
+    "gnomad_constraint": {
+      "loeuf": 1.011,
+      "pli": 0.0,
+      "mis_z": -0.5275
+    },
+    "n_clinvar_variants": 48,
+    "clinvar_pathogenic_fraction": 0.5625
+  }
+}
