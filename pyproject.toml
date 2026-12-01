@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clingen-omics"
-version = "1.0.0"
-description = "Leakage-proof clinical variant pathogenicity triage and donor-disjoint single-cell omics benchmark suite"
+version = "2.0.0"
+description = "Leakage-proof clinical variant pathogenicity (ESM-2 650M + ClinGen SVI) and real human PBMC single-cell studio"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
@@ -20,6 +20,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+studio = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+esm2 = [
+    "torch>=2.2",
+    "transformers>=4.40",
+]
 anndata = [
     "anndata>=0.10",
     "scanpy>=1.9",
@@ -33,6 +41,9 @@ clingen = "clingen_omics.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+clingen_omics = ["web/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

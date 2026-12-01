@@ -1,4 +1,4 @@
-"""Command-line interface (`clingen`) for leakage-proof genomics benchmarks."""
+"""Command-line interface (`clingen`) for leakage-proof genomics benchmarks & clinical studio."""
 
 from __future__ import annotations
 
@@ -20,13 +20,13 @@ from clingen_omics.variants.dataset import load_missense_cohort
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="clingen",
-        description="Leakage-proof clinical variant pathogenicity and donor-disjoint single-cell suite.",
+        description="Leakage-proof clinical variant pathogenicity (ESM-2 650M + ClinGen SVI) and GSE96583 single-cell suite.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_var = sub.add_parser(
         "variant-bench",
-        help="Run ClinVar/gnomAD missense leakage & Mondrian conformal VUS benchmark.",
+        help="Run real ClinVar/ESM-2 650M leakage, ClinGen SVI & Mondrian conformal VUS benchmark.",
     )
     p_var.add_argument("--input", type=str, default=None, help="Optional missense cohort CSV path.")
     p_var.add_argument("--alpha-path", type=float, default=0.05, help="Pathogenic error rate alpha.")
@@ -35,7 +35,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_sc = sub.add_parser(
         "sc-bench",
-        help="Run multi-donor PBMC donor-disjoint pseudobulk vs leaky cell-split benchmark.",
+        help="Run real GSE96583 PBMC donor-disjoint pseudobulk vs leaky cell-split benchmark.",
     )
     p_sc.add_argument("--input", type=str, default=None, help="Optional PBMC cohort NPZ path.")
     p_sc.add_argument("--n-top-genes", type=int, default=150, help="Number of fold-isolated HVGs.")
@@ -52,6 +52,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Optional directory to write leakage_study_results.json and SVG plots.",
     )
     p_audit.add_argument("--json", action="store_true", help="Emit JSON report.")
+
+    p_serve = sub.add_parser(
+        "serve",
+        help="Launch the interactive Clinical Genomics & Single-Cell Studio FastAPI server.",
+    )
+    p_serve.add_argument("--host", type=str, default="127.0.0.1", help="Bind host.")
+    p_serve.add_argument("--port", type=int, default=8000, help="Bind port.")
 
     return parser
 
@@ -70,18 +77,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.json:
             print(json.dumps(res, indent=2))
         else:
-            n_res = res["naive_random_split"]
+            nt = res["naive_random_tabular_constraint"]
+            dt = res["paralog_disjoint_tabular_constraint"]
+            zs = res["zero_shot_esm2_650m"]
             d_res = res["gene_family_disjoint_split"]
             cov = d_res["conformal"]
-            print("=== Module A: ClinVar/gnomAD Missense Variant Benchmark ===")
-            print(f"Cohort: {res['n_variants']} variants | {res['n_genes']} genes | {res['n_families']} paralog families")
-            print(f"Naive Random Split       : AUROC={n_res['auroc']:.4f}  AUPRC={n_res['auprc']:.4f}  ECE={n_res['ece']:.4f}")
-            print(f"Gene-Family-Disjoint     : AUROC={d_res['auroc']:.4f}  AUPRC={d_res['auprc']:.4f}  ECE={d_res['ece']:.4f}")
-            print(f"Leakage Inflation (Delta): AUROC=+{res['leakage_inflation']['auroc_delta']:.4f}")
+            svi = d_res["clinvar_svi"]
+            print("=== Module A: Real ClinVar + UniProt + ESM-2 650M Benchmark ===")
+            print(f"Cohort: {res['n_variants']} real variants | {res['n_genes']} genes | {res['n_families']} paralog families")
+            print(f"Naive Tabular+Constraint : AUROC={nt['auroc']:.4f}  AUPRC={nt['auprc']:.4f}")
+            print(f"Disjoint Tabular+Constr. : AUROC={dt['auroc']:.4f}  AUPRC={dt['auprc']:.4f}  (Leakage: +{res['leakage_inflation']['tabular_constraint_auroc_delta']:.4f})")
+            print(f"Zero-Shot ESM-2 650M dLLR: AUROC={zs['raw_auroc']:.4f}  AUPRC={zs['raw_auprc']:.4f}")
+            print(f"Disjoint ESM-2+Biophys   : AUROC={d_res['auroc']:.4f}  AUPRC={d_res['auprc']:.4f}  ECE={d_res['ece']:.4f}")
             print(
-                f"Mondrian Conformal VUS   : PathCov={cov['pathogenic_coverage']:.3f}  "
-                f"BenCov={cov['benign_coverage']:.3f}  VUS={cov['vus_abstain_rate']:.3f}  "
-                f"SingletonAcc={cov['singleton_accuracy']:.3f}"
+                f"Mondrian & ClinGen SVI   : PathCov={cov['pathogenic_coverage']:.3f}  "
+                f"BenCov={cov['benign_coverage']:.3f}  SingAcc={cov['singleton_accuracy']:.3f}  "
+                f"PP3={svi['pp3_assigned_rate']:.3f}  BP4={svi['bp4_assigned_rate']:.3f}"
             )
         return 0
 
@@ -95,9 +106,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             nl = res["naive_cell_split_leaky"]
             dc = res["donor_disjoint_cell_level"]
             dp = res["donor_disjoint_pseudobulk"]
-            print("=== Module B: Multi-Donor PBMC Single-Cell Benchmark ===")
+            print("=== Module B: Real GSE96583 Human PBMC Single-Cell Benchmark ===")
             print(
-                f"Cohort: {res['n_donors']} donors | {res['qc_summary']['n_cells_kept']}/"
+                f"Cohort: {res['n_donors']} donors ({res['n_samples']} paired) | {res['qc_summary']['n_cells_kept']}/"
                 f"{res['qc_summary']['n_cells_raw']} QC cells | {res['n_top_hvgs']} fold-isolated HVGs"
             )
             print(
@@ -119,19 +130,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             ma = res["module_a_variants"]
             mb = res["module_b_singlecell"]
-            print("=== clingen-omics Zero-Leakage Audit Summary ===")
+            print("=== clingen-omics v2.0 Zero-Leakage Audit Summary ===")
             print(
-                f"[Module A] Naive AUROC={ma['naive_random_split']['auroc']:.4f} -> "
-                f"Family-Disjoint AUROC={ma['gene_family_disjoint_split']['auroc']:.4f} "
-                f"(Leakage Inflation: +{ma['leakage_inflation']['auroc_delta']:.4f})"
+                f"[Module A] Tabular Naive AUROC={ma['naive_random_tabular_constraint']['auroc']:.4f} -> "
+                f"Disjoint Tabular={ma['paralog_disjoint_tabular_constraint']['auroc']:.4f} | "
+                f"Disjoint ESM-2+Biophys={ma['gene_family_disjoint_split']['auroc']:.4f}"
             )
             print(
-                f"[Module B] Naive Cell AUROC={mb['naive_cell_split_leaky']['cell_level_auroc']:.4f} -> "
-                f"Donor-Disjoint Cell AUROC={mb['donor_disjoint_cell_level']['cell_level_auroc']:.4f} | "
+                f"[Module B] GSE96583 Disjoint Cell AUROC={mb['donor_disjoint_cell_level']['cell_level_auroc']:.4f} | "
                 f"Pseudobulk AUROC={mb['donor_disjoint_pseudobulk']['auroc']:.4f}"
             )
             if out_dir is not None:
                 print(f"Artifacts exported to: {out_dir}")
+        return 0
+
+    if args.command == "serve":
+        import uvicorn
+
+        uvicorn.run("clingen_omics.api:app", host=args.host, port=args.port, reload=False)
         return 0
 
     return 1
