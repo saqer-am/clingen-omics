@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="880" height="340" fill="#0f172a" rx="12"/>
+  <text x="440" y="30" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">Gene-Family-Disjoint Calibration &amp; Mondrian Conformal VUS Triage</text>
+  <rect x="24" y="48" width="404" height="270" fill="#1e293b" rx="8" stroke="#334155"/>
+  <rect x="452" y="48" width="404" height="270" fill="#1e293b" rx="8" stroke="#334155"/>
+  <text x="226" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Reliability Diagram (Disjoint OOF ECE = 0.0465)</text>
+  <text x="654" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Mondrian Coverage &amp; ACMG Triage Rates</text>
+  <line x1="80.0" y1="260.0" x2="380.0" y2="90.0" stroke="#64748b" stroke-dasharray="4,4"/>
+  <line x1="80.0" y1="260.0" x2="380.0" y2="260.0" stroke="#334155" stroke-width="0.7"/>
+  <text x="72.0" y="264.0" text-anchor="end" fill="#94a3b8" font-size="10">0.00</text>
+  <text x="80.0" y="275.0" text-anchor="middle" fill="#94a3b8" font-size="10">0.00</text>
+  <line x1="80.0" y1="217.5" x2="380.0" y2="217.5" stroke="#334155" stroke-width="0.7"/>
+  <text x="72.0" y="221.5" text-anchor="end" fill="#94a3b8" font-size="10">0.25</text>
+  <text x="155.0" y="275.0" text-anchor="middle" fill="#94a3b8" font-size="10">0.25</text>
+  <line x1="80.0" y1="175.0" x2="380.0" y2="175.0" stroke="#334155" stroke-width="0.7"/>
+  <text x="72.0" y="179.0" text-anchor="end" fill="#94a3b8" font-size="10">0.50</text>
+  <text x="230.0" y="275.0" text-anchor="middle" fill="#94a3b8" font-size="10">0.50</text>
+  <line x1="80.0" y1="132.5" x2="380.0" y2="132.5" stroke="#334155" stroke-width="0.7"/>
+  <text x="72.0" y="136.5" text-anchor="end" fill="#94a3b8" font-size="10">0.75</text>
+  <text x="305.0" y="275.0" text-anchor="middle" fill="#94a3b8" font-size="10">0.75</text>
+  <line x1="80.0" y1="90.0" x2="380.0" y2="90.0" stroke="#334155" stroke-width="0.7"/>
+  <text x="72.0" y="94.0" text-anchor="end" fill="#94a3b8" font-size="10">1.00</text>
+  <text x="380.0" y="275.0" text-anchor="middle" fill="#94a3b8" font-size="10">1.00</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="103.2,253.3 134.8,221.6 171.4,202.8 211.9,170.0 248.7,167.1 287.1,167.6 326.2,118.1 360.5,95.4"/>
+  <circle cx="103.2" cy="253.3" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="134.8" cy="221.6" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="171.4" cy="202.8" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="211.9" cy="170.0" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="248.7" cy="167.1" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="287.1" cy="167.6" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="326.2" cy="118.1" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <circle cx="360.5" cy="95.4" r="4.5" fill="#0ea5e9" stroke="#f8fafc" stroke-width="1.2"/>
+  <text x="230" y="295" text-anchor="middle" fill="#94a3b8" font-size="10">Mean Predicted Pathogenic Probability (Dashed = Ideal y=x)</text>
+  <text x="597.0" y="111" text-anchor="end" fill="#cbd5e1" font-size="11">Pathogenic Coverage</text>
+  <rect x="605.0" y="98" width="200.0" height="18" fill="#0f172a" rx="4"/>
+  <rect x="605.0" y="98" width="187.7" height="18" fill="#10b981" rx="4"/>
+  <text x="813.0" y="111" fill="#f8fafc" font-size="11" font-weight="700">93.9%</text>
+  <text x="597.0" y="143" text-anchor="end" fill="#cbd5e1" font-size="11">Benign Coverage</text>
+  <rect x="605.0" y="130" width="200.0" height="18" fill="#0f172a" rx="4"/>
+  <rect x="605.0" y="130" width="181.8" height="18" fill="#38bdf8" rx="4"/>
+  <text x="813.0" y="143" fill="#f8fafc" font-size="11" font-weight="700">90.9%</text>
+  <text x="597.0" y="175" text-anchor="end" fill="#cbd5e1" font-size="11">Singleton Accuracy</text>
+  <rect x="605.0" y="162" width="200.0" height="18" fill="#0f172a" rx="4"/>
+  <rect x="605.0" y="162" width="175.4" height="18" fill="#8b5cf6" rx="4"/>
+  <text x="813.0" y="175" fill="#f8fafc" font-size="11" font-weight="700">87.7%</text>
+  <text x="597.0" y="207" text-anchor="end" fill="#cbd5e1" font-size="11">Likely Pathogenic Rate</text>
+  <rect x="605.0" y="194" width="200.0" height="18" fill="#0f172a" rx="4"/>
+  <rect x="605.0" y="194" width="72.7" height="18" fill="#f43f5e" rx="4"/>
+  <text x="813.0" y="207" fill="#f8fafc" font-size="11" font-weight="700">36.3%</text>
+  <text x="597.0" y="239" text-anchor="end" fill="#cbd5e1" font-size="11">Likely Benign Rate</text>
+  <rect x="605.0" y="226" width="200.0" height="18" fill="#0f172a" rx="4"/>
+  <rect x="605.0" y="226" width="49.5" height="18" fill="#0ea5e9" rx="4"/>
+  <text x="813.0" y="239" fill="#f8fafc" font-size="11" font-weight="700">24.8%</text>
+  <text x="597.0" y="271" text-anchor="end" fill="#cbd5e1" font-size="11">Abstain / VUS Review</text>
+  <rect x="605.0" y="258" width="200.0" height="18" fill="#0f172a" rx="4"/>
+  <rect x="605.0" y="258" width="77.8" height="18" fill="#f59e0b" rx="4"/>
+  <text x="813.0" y="271" fill="#f8fafc" font-size="11" font-weight="700">38.9%</text>
+  <line x1="795.0" y1="92" x2="795.0" y2="152" stroke="#f8fafc" stroke-dasharray="3,2" stroke-width="1.2"/>
+  <text x="654" y="302" text-anchor="middle" fill="#94a3b8" font-size="10">Dashed marker: 95% Pathogenic sensitivity target (alpha_path=0.05)</text>
+</svg>

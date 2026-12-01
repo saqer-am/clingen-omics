@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <rect width="880" height="340" fill="#0f172a" rx="12"/>
+  <text x="440" y="30" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">Biological Leakage Quantification: Naive Random vs. Strict Disjoint Splits</text>
+  <rect x="24" y="48" width="404" height="270" fill="#1e293b" rx="8" stroke="#334155"/>
+  <rect x="452" y="48" width="404" height="270" fill="#1e293b" rx="8" stroke="#334155"/>
+  <text x="226" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Module A: ClinVar Missense (AUROC Inflation: +0.032)</text>
+  <text x="654" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">Module B: Multi-Donor PBMC (Cell AUROC Drop: -0.097)</text>
+  <line x1="56" y1="250.0" x2="408" y2="250.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="50" y="254.0" text-anchor="end" fill="#94a3b8" font-size="10">0.50</text>
+  <line x1="484" y1="250.0" x2="836" y2="250.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="478" y="254.0" text-anchor="end" fill="#94a3b8" font-size="10">0.50</text>
+  <line x1="56" y1="199.0" x2="408" y2="199.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="50" y="203.0" text-anchor="end" fill="#94a3b8" font-size="10">0.65</text>
+  <line x1="484" y1="199.0" x2="836" y2="199.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="478" y="203.0" text-anchor="end" fill="#94a3b8" font-size="10">0.65</text>
+  <line x1="56" y1="148.0" x2="408" y2="148.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="50" y="152.0" text-anchor="end" fill="#94a3b8" font-size="10">0.80</text>
+  <line x1="484" y1="148.0" x2="836" y2="148.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="478" y="152.0" text-anchor="end" fill="#94a3b8" font-size="10">0.80</text>
+  <line x1="56" y1="97.0" x2="408" y2="97.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="50" y="101.0" text-anchor="end" fill="#94a3b8" font-size="10">0.95</text>
+  <line x1="484" y1="97.0" x2="836" y2="97.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="478" y="101.0" text-anchor="end" fill="#94a3b8" font-size="10">0.95</text>
+  <line x1="56" y1="80.0" x2="408" y2="80.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="50" y="84.0" text-anchor="end" fill="#94a3b8" font-size="10">1.00</text>
+  <line x1="484" y1="80.0" x2="836" y2="80.0" stroke="#334155" stroke-dasharray="3,3"/>
+  <text x="478" y="84.0" text-anchor="end" fill="#94a3b8" font-size="10">1.00</text>
+  <rect x="75" y="114.7" width="56" height="135.3" fill="#e11d48" rx="4"/>
+  <text x="103" y="108.7" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.898</text>
+  <text x="103" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Naive Random</text>
+  <rect x="155" y="125.4" width="56" height="124.6" fill="#0284c7" rx="4"/>
+  <text x="183" y="119.4" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.866</text>
+  <text x="183" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Family-Disjoint</text>
+  <rect x="245" y="109.1" width="56" height="140.9" fill="#fb7185" rx="4"/>
+  <text x="273" y="103.1" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.914</text>
+  <text x="273" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Naive AUPRC</text>
+  <rect x="325" y="117.3" width="56" height="132.7" fill="#38bdf8" rx="4"/>
+  <text x="353" y="111.3" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.890</text>
+  <text x="353" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Disjoint AUPRC</text>
+  <rect x="495" y="103.5" width="56" height="146.5" fill="#e11d48" rx="4"/>
+  <text x="523" y="97.5" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.931</text>
+  <text x="523" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Leaky Cell Split</text>
+  <rect x="585" y="136.4" width="56" height="113.6" fill="#f59e0b" rx="4"/>
+  <text x="613" y="130.4" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.834</text>
+  <text x="613" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Disjoint Cell</text>
+  <rect x="675" y="96.5" width="56" height="153.5" fill="#059669" rx="4"/>
+  <text x="703" y="90.5" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.951</text>
+  <text x="703" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Disjoint Pseudobulk</text>
+  <rect x="765" y="83.4" width="56" height="166.6" fill="#7c3aed" rx="4"/>
+  <text x="793" y="77.4" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">0.990</text>
+  <text x="793" y="272" text-anchor="middle" fill="#cbd5e1" font-size="10">Donor Probe Acc</text>
+  <text x="226" y="302" text-anchor="middle" fill="#94a3b8" font-size="10">Gene-family-disjoint split blocks per-gene ClinVar prior memorization</text>
+  <text x="654" y="302" text-anchor="middle" fill="#94a3b8" font-size="10">Pseudobulk denoising recovers interferon signal without donor cheating</text>
+</svg>

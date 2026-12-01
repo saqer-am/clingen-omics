@@ -1,0 +1,340 @@
+{
+  "module_a_variants": {
+    "n_variants": 1200,
+    "n_genes": 60,
+    "n_families": 20,
+    "pathogenic_prevalence": 0.5433333333333333,
+    "naive_random_split": {
+      "auroc": 0.8980649097666922,
+      "auprc": 0.9143494008856163,
+      "brier": 0.13202731205899265,
+      "ece": 0.046547128934144484,
+      "accuracy": 0.8008333333333333,
+      "conformal": {
+        "n_samples": 1200,
+        "overall_coverage": 0.9508333333333333,
+        "pathogenic_coverage": 0.9570552147239264,
+        "benign_coverage": 0.9434306569343066,
+        "likely_pathogenic_rate": 0.36333333333333334,
+        "likely_benign_rate": 0.2633333333333333,
+        "vus_abstain_rate": 0.37333333333333335,
+        "empty_ood_rate": 0.0,
+        "singleton_accuracy": 0.9215425531914894
+      },
+      "calibration_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.125,
+          "count": 250,
+          "mean_pred": 0.055002244685935855,
+          "empirical_pos": 0.052
+        },
+        {
+          "bin_low": 0.125,
+          "bin_high": 0.25,
+          "count": 122,
+          "mean_pred": 0.17719336209101477,
+          "empirical_pos": 0.2540983606557377
+        },
+        {
+          "bin_low": 0.25,
+          "bin_high": 0.375,
+          "count": 92,
+          "mean_pred": 0.3184224777937859,
+          "empirical_pos": 0.41304347826086957
+        },
+        {
+          "bin_low": 0.375,
+          "bin_high": 0.5,
+          "count": 73,
+          "mean_pred": 0.4364689208182946,
+          "empirical_pos": 0.4383561643835616
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.625,
+          "count": 74,
+          "mean_pred": 0.5574843884653273,
+          "empirical_pos": 0.5
+        },
+        {
+          "bin_low": 0.625,
+          "bin_high": 0.75,
+          "count": 94,
+          "mean_pred": 0.6951696023490699,
+          "empirical_pos": 0.5638297872340425
+        },
+        {
+          "bin_low": 0.75,
+          "bin_high": 0.875,
+          "count": 131,
+          "mean_pred": 0.8163750850411172,
+          "empirical_pos": 0.7404580152671756
+        },
+        {
+          "bin_low": 0.875,
+          "bin_high": 1.0,
+          "count": 364,
+          "mean_pred": 0.9472514200699623,
+          "empirical_pos": 0.9642857142857143
+        }
+      ]
+    },
+    "gene_family_disjoint_split": {
+      "auroc": 0.8664356723836819,
+      "auprc": 0.890435286413703,
+      "brier": 0.15044785770591956,
+      "ece": 0.04647386699910762,
+      "accuracy": 0.7658333333333334,
+      "conformal": {
+        "n_samples": 1200,
+        "overall_coverage": 0.925,
+        "pathogenic_coverage": 0.9386503067484663,
+        "benign_coverage": 0.9087591240875912,
+        "likely_pathogenic_rate": 0.36333333333333334,
+        "likely_benign_rate": 0.2475,
+        "vus_abstain_rate": 0.38916666666666666,
+        "empty_ood_rate": 0.0,
+        "singleton_accuracy": 0.8772169167803547
+      },
+      "calibration_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.125,
+          "count": 152,
+          "mean_pred": 0.07732776144385897,
+          "empirical_pos": 0.039473684210526314
+        },
+        {
+          "bin_low": 0.125,
+          "bin_high": 0.25,
+          "count": 177,
+          "mean_pred": 0.18275304689242344,
+          "empirical_pos": 0.22598870056497175
+        },
+        {
+          "bin_low": 0.25,
+          "bin_high": 0.375,
+          "count": 107,
+          "mean_pred": 0.30472668954294246,
+          "empirical_pos": 0.3364485981308411
+        },
+        {
+          "bin_low": 0.375,
+          "bin_high": 0.5,
+          "count": 85,
+          "mean_pred": 0.43980206957924134,
+          "empirical_pos": 0.5294117647058824
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.625,
+          "count": 108,
+          "mean_pred": 0.5621846525644698,
+          "empirical_pos": 0.5462962962962963
+        },
+        {
+          "bin_low": 0.625,
+          "bin_high": 0.75,
+          "count": 138,
+          "mean_pred": 0.6903144311259068,
+          "empirical_pos": 0.5434782608695652
+        },
+        {
+          "bin_low": 0.75,
+          "bin_high": 0.875,
+          "count": 212,
+          "mean_pred": 0.8205959263130512,
+          "empirical_pos": 0.8349056603773585
+        },
+        {
+          "bin_low": 0.875,
+          "bin_high": 1.0,
+          "count": 221,
+          "mean_pred": 0.935123657335835,
+          "empirical_pos": 0.9683257918552036
+        }
+      ]
+    },
+    "gene_family_disjoint_biophysics_only": {
+      "auroc": 0.8737601316555461,
+      "auprc": 0.8914373740833126,
+      "brier": 0.14572232763495857,
+      "ece": 0.03956868215430323,
+      "accuracy": 0.775,
+      "conformal": {
+        "n_samples": 1200,
+        "overall_coverage": 0.935,
+        "pathogenic_coverage": 0.9524539877300614,
+        "benign_coverage": 0.9142335766423357,
+        "likely_pathogenic_rate": 0.37083333333333335,
+        "likely_benign_rate": 0.2325,
+        "vus_abstain_rate": 0.39666666666666667,
+        "empty_ood_rate": 0.0,
+        "singleton_accuracy": 0.8922651933701657
+      },
+      "calibration_bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.125,
+          "count": 170,
+          "mean_pred": 0.05952740263252052,
+          "empirical_pos": 0.03529411764705882
+        },
+        {
+          "bin_low": 0.125,
+          "bin_high": 0.25,
+          "count": 173,
+          "mean_pred": 0.18191169866572962,
+          "empirical_pos": 0.21965317919075145
+        },
+        {
+          "bin_low": 0.25,
+          "bin_high": 0.375,
+          "count": 105,
+          "mean_pred": 0.31195241432642556,
+          "empirical_pos": 0.37142857142857144
+        },
+        {
+          "bin_low": 0.375,
+          "bin_high": 0.5,
+          "count": 90,
+          "mean_pred": 0.4371599050156443,
+          "empirical_pos": 0.5222222222222223
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.625,
+          "count": 97,
+          "mean_pred": 0.5674971050690432,
+          "empirical_pos": 0.4948453608247423
+        },
+        {
+          "bin_low": 0.625,
+          "bin_high": 0.75,
+          "count": 125,
+          "mean_pred": 0.6965534365741566,
+          "empirical_pos": 0.632
+        },
+        {
+          "bin_low": 0.75,
+          "bin_high": 0.875,
+          "count": 189,
+          "mean_pred": 0.819467274033355,
+          "empirical_pos": 0.8359788359788359
+        },
+        {
+          "bin_low": 0.875,
+          "bin_high": 1.0,
+          "count": 251,
+          "mean_pred": 0.9442332454061619,
+          "empirical_pos": 0.9442231075697212
+        }
+      ]
+    },
+    "leakage_inflation": {
+      "auroc_delta": 0.03162923738301027,
+      "auprc_delta": 0.023914114471913384,
+      "accuracy_delta": 0.03499999999999992
+    }
+  },
+  "module_b_singlecell": {
+    "n_donors": 24,
+    "n_genes": 600,
+    "n_top_hvgs": 150,
+    "qc_summary": {
+      "n_cells_raw": 2400,
+      "n_cells_kept": 2216,
+      "n_cells_removed": 184
+    },
+    "batch_confounding": {
+      "n_cells": 2216,
+      "n_donors": 24,
+      "donor_identifiability_acc": 0.990072202166065,
+      "mean_donor_r2": 0.3206957694217094,
+      "mean_disease_r2": 0.024580345739017583,
+      "donor_to_disease_variance_ratio": 13.046837209968668
+    },
+    "naive_cell_split_leaky": {
+      "n_cells_qc": 2216,
+      "cell_level_auroc": 0.9310107169479307,
+      "cell_level_accuracy": 0.848826714801444,
+      "cell_level_ece": 0.05020765053912692,
+      "donor_agg_auroc": 1.0
+    },
+    "donor_disjoint_cell_level": {
+      "n_cells_qc": 2216,
+      "cell_level_auroc": 0.8341858826308866,
+      "cell_level_accuracy": 0.7459386281588448,
+      "cell_level_ece": 0.14240861781343594,
+      "donor_agg_auroc": 0.888888888888889
+    },
+    "donor_disjoint_pseudobulk": {
+      "n_donors": 24,
+      "n_cells_raw": 2400,
+      "n_cells_qc": 2216,
+      "auroc": 0.951388888888889,
+      "auprc": 0.9455657768157768,
+      "accuracy": 0.8333333333333334,
+      "brier": 0.10671715497015567,
+      "ece": 0.17762673667450246
+    },
+    "top_disease_markers": [
+      {
+        "gene": "RSAD2",
+        "importance": 0.8749,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "CXCL10",
+        "importance": 0.3272,
+        "top_celltype_context": "CD4_T"
+      },
+      {
+        "gene": "IFI6",
+        "importance": 0.3181,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "GBP1",
+        "importance": 0.2286,
+        "top_celltype_context": "CD4_T"
+      },
+      {
+        "gene": "OAS1",
+        "importance": 0.1972,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "GENE_0534",
+        "importance": 0.1813,
+        "top_celltype_context": "CD8_T"
+      },
+      {
+        "gene": "IFIT3",
+        "importance": 0.1477,
+        "top_celltype_context": "CD4_T"
+      },
+      {
+        "gene": "MX1",
+        "importance": 0.1451,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "ISG15",
+        "importance": 0.1439,
+        "top_celltype_context": "CD14_Mono"
+      },
+      {
+        "gene": "IRF7",
+        "importance": 0.1392,
+        "top_celltype_context": "CD14_Mono"
+      }
+    ],
+    "leakage_inflation": {
+      "cell_auroc_delta": 0.09682483431704414,
+      "cell_accuracy_delta": 0.10288808664259919,
+      "pseudobulk_recovery_auroc_gain": 0.1172030062580024
+    }
+  }
+}
