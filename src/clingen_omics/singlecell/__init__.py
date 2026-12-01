@@ -9,6 +9,14 @@ from clingen_omics.singlecell.cohort import (
     load_pbmc_cohort,
     save_pbmc_cohort,
 )
+from clingen_omics.singlecell.pseudobulk_classifier import (
+    PseudobulkCVResult,
+    PseudobulkDiseaseClassifier,
+    build_pseudobulk_matrix,
+    evaluate_donor_disjoint_cell_level,
+    evaluate_donor_disjoint_pseudobulk,
+    evaluate_naive_cell_split_leaky,
+)
 from clingen_omics.singlecell.qc_and_hvg import (
     compute_qc_metrics,
     filter_qc_cells,
@@ -22,6 +30,12 @@ __all__ = [
     "CELL_TYPE_MARKERS",
     "INTERFERON_GENES",
     "PBMCCohort",
+    "PseudobulkCVResult",
+    "PseudobulkDiseaseClassifier",
+    "build_pseudobulk_matrix",
+    "evaluate_donor_disjoint_cell_level",
+    "evaluate_donor_disjoint_pseudobulk",
+    "evaluate_naive_cell_split_leaky",
     "generate_pbmc_cohort",
     "load_pbmc_cohort",
     "save_pbmc_cohort",

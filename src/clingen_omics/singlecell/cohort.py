@@ -150,11 +150,11 @@ def generate_pbmc_cohort(
     gene_batch_loadings = rng.normal(0.0, 0.55, size=(6, len(batch_gene_indices)))
     donor_batch_matrix = donor_latent @ gene_batch_loadings
 
-    # Donor-level disease penetrance (with biological inter-donor heterogeneity)
+    # Donor-level disease penetrance (with realistic inter-donor clinical heterogeneity)
     donor_disease_strength = np.where(
         donor_labels == 1,
-        rng.uniform(1.35, 2.05, size=n_donors),
-        rng.uniform(0.00, 0.15, size=n_donors),
+        rng.uniform(0.45, 1.55, size=n_donors),
+        rng.uniform(0.00, 0.48, size=n_donors),
     )
 
     n_total_cells = n_donors * cells_per_donor
