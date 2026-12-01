@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from clingen_omics.singlecell.cohort import generate_pbmc_cohort, save_pbmc_cohort
 from clingen_omics.variants.dataset import generate_missense_cohort
 
 
@@ -19,6 +20,13 @@ def main() -> None:
         f"Saved {len(missense_df)} missense variants across "
         f"{missense_df['gene_symbol'].nunique()} genes / "
         f"{missense_df['gene_family'].nunique()} families -> {missense_path}"
+    )
+
+    pbmc_cohort = generate_pbmc_cohort(n_donors=24, cells_per_donor=100, n_genes=600, seed=20260402)
+    pbmc_path = save_pbmc_cohort(pbmc_cohort, data_dir / "pbmc_multidonor_24d.npz")
+    print(
+        f"Saved {pbmc_cohort.n_cells} PBMC cells x {pbmc_cohort.n_genes} genes across "
+        f"{pbmc_cohort.obs['donor_id'].nunique()} donors -> {pbmc_path}"
     )
 
 
