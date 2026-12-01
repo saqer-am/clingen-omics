@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clingen-omics"
+version = "1.0.0"
+description = "Leakage-proof clinical variant pathogenicity triage and donor-disjoint single-cell omics benchmark suite"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "saqer-am", email = "dathansaqer@gmail.com"}
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+anndata = [
+    "anndata>=0.10",
+    "scanpy>=1.9",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+clingen = "clingen_omics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
