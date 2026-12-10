@@ -1,18 +1,36 @@
 # clingen-omics v2.0
 
-**Leakage-Proof Clinical Variant Pathogenicity Triage (Meta `ESM-2 650M` + ClinGen SVI `PP3/BP4` + Mondrian Conformal) & Real Human `GSE96583` PBMC Single-Cell Studio**
+**Clinical Variant Pathogenicity Triage (`Meta ESM-2 650M` + ClinGen SVI + Mondrian Conformal) & `GSE96583` Single-Cell Genomics Studio**
 
-`clingen-omics` enforces **biological split firewalls** and **clinical calibration guarantees** across 100% real human clinical genomics datasets—demonstrating how naive random cross-validation systematically inflates accuracy and how protein language models + fold-isolated single-cell pseudobulk generalize across unseen gene families and human donors:
+[![CI](https://img.shields.io/badge/CI-50%20pytest-146c53?style=flat-square)](#installation-studio-ui--cli-usage)
+[![Variants](https://img.shields.io/badge/ClinVar%20%2B%20ESM--2%20650M-0.8891%20AUROC-0e6968?style=flat-square)](#empirical-leakage--calibration-study-100-real-data)
+[![Single-Cell](https://img.shields.io/badge/GEO%20GSE96583-1.000%20Pseudobulk%20AUROC-2b58a6?style=flat-square)](#module-b-real-human-gse96583-pbmc-scrna-seq-8-donors-16-paired-samples-2783--2800-qc-cells-1100-genes)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1e293b?style=flat-square)](./LICENSE)
 
-1. **Module A — Real ClinVar + UniProt + gnomAD v4 + Meta `ESM-2 650M` Variant Triage (`n = 1,840`, `45` genes, `15` paralog families)**:
-   - Harvests sequence-verified germline missense variants from **NCBI ClinVar** paired with reviewed **UniProt** sequences/functional domains and **gnomAD v4** gene constraints (`LOEUF`, `pLI`, `mis_z`).
+`clingen-omics` enforces **biological split firewalls** and **clinical calibration guarantees** across real human clinical genomics datasets, quantifying how naive random cross-validation inflates accuracy and demonstrating generalization across unseen paralog families and human donors:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/variant-studio-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/variant-studio-light.png">
+  <img alt="ClinGen-Omics v2.0 — TP53 20x393 ESM-2 Saturation Matrix and Variant Dossier" src="./docs/assets/variant-studio-dark.png" width="100%">
+</picture>
+
+<details>
+<summary>Single-Cell PBMC IFN-β Atlas Preview (NCBI GEO: GSE96583)</summary>
+
+![ClinGen-Omics v2.0 — GSE96583 Single-Cell PBMC t-SNE & Volcano Atlas](./docs/assets/singlecell-atlas-dark.png)
+
+</details>
+
+1. **Module A — Real ClinVar + UniProt + gnomAD v4 + Meta `ESM-2 650M` Variant Triage (`n = 1,840`, `45` genes, `15` paralog families) + Live Gene Lookup**:
+   - Harvests sequence-verified germline missense variants from **NCBI ClinVar** paired with reviewed **UniProt** sequences/functional domains and **gnomAD v4** gene constraints (`LOEUF`, `pLI`, `mis_z`), plus live UniProt + ClinVar lookup (`GET /api/variants/live-gene/{gene}`) for any human gene.
    - Scores every variant (plus full `20×L` saturation mutagenesis landscapes for `TP53`, `GJB2`, and `PAH`) using **Meta `ESM-2 650M` (`facebook/esm2_t33_650M_UR50D`)** exact masked-marginal $\Delta\text{LLR}$ with sliding `1,022`-aa centered windows.
    - Calibrates out-of-fold probabilities to **ClinGen SVI `PP3/BP4` local Positive Likelihood Ratios** (Pejaver et al., *AJHG* 2022) and **Mondrian Split Conformal VUS prediction sets** (`alpha_path=0.05`, `alpha_benign=0.08`).
 2. **Module B — Real Human Multi-Donor Lupus PBMC scRNA-seq (`NCBI GEO: GSE96583`, `2,800` cells, `8` donors, `16` paired samples, `1,100` genes)**:
-   - Enforces strict **Donor-Disjoint `GroupKFold`** holding out entire human subjects (`donor_id`) across `ctrl` and `IFN-β stim` conditions—zero cross-condition donor leakage.
-   - Runs strictly fold-isolated `log1p(CP10K)` normalization, binned-dispersion HVG selection (`select_hvgs_train_only`), `(sample_id, cell_type)` pseudobulk aggregation, and **Benjamini-Hochberg FDR Volcano differential expression** recovering canonical lupus/interferon markers (`ISG15`, `IFIT3`, `IFIT1`, `IFI6`, `RSAD2`, `MX1`, `OAS1`, `CXCL10`).
-3. **Interactive Clinical Genomics Studio (`FastAPI` + Responsive Web UI) & `.vcf` / HGVS Workbench**:
-   - Interactive `20×L` AlphaMissense-style `ESM-2 650M` saturation mutagenesis heatmap, UniProt domain lollipop explorer, live `.vcf` / HGVS-p clinical triage, and real `GSE96583` t-SNE + Volcano DE dashboard.
+   - Enforces strict **Donor-Disjoint `GroupKFold`** holding out entire human subjects (`donor_id`) across `ctrl` and `IFN-β stim` conditions with zero cross-condition donor leakage.
+   - Runs fold-isolated `log1p(CP10K)` normalization, binned-dispersion HVG selection (`select_hvgs_train_only`), `(sample_id, cell_type)` pseudobulk aggregation, and **Benjamini-Hochberg FDR Volcano differential expression** recovering canonical interferon markers (`ISG15`, `IFIT3`, `IFIT1`, `IFI6`, `RSAD2`, `MX1`, `OAS1`, `CXCL10`).
+3. **Interactive Clinical Genomics Studio (`FastAPI` + Light/Dark Web UI) & `.vcf` / HGVS Workbench**:
+   - Interactive `20×L` `ESM-2 650M` saturation mutagenesis canvas, UniProt domain & SVI calibration dossier, live `.vcf` / HGVS-p clinical triage, and interactive `GSE96583` t-SNE + Volcano DE dashboard.
 
 ---
 
