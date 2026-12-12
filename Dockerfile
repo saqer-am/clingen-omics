@@ -1,6 +1,7 @@
 FROM python:3.11-slim
 
 WORKDIR /app
+ENV CLINGEN_HOME=/app
 
 COPY pyproject.toml LICENSE README.md ./
 COPY src/ ./src/

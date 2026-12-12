@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import html
 import importlib.util
+import re
+from pathlib import Path
 
 import numpy as np
 import pytest
 
-from clingen_omics.api import StudioService, app, get_studio_service
+from clingen_omics.api import WEB_INDEX_PATH, StudioService, app, get_studio_service
+from clingen_omics.singlecell.cohort import load_pbmc_cohort
 from clingen_omics.variants import (
     SVI_THRESHOLDS,
     ClinicalVariantAnnotator,
@@ -20,7 +24,24 @@ from clingen_omics.variants import (
     parse_variant_line,
     svi_tier_breakdown,
 )
+from clingen_omics.variants.dataset import load_missense_cohort
 from clingen_omics.variants.esm2_scorer import shannon_entropy_bits
+
+
+def test_clingen_home_lookup_and_explicit_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CLINGEN_HOME", str(tmp_path))
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "uniprot_gene_metadata.json").write_text('{"TEST": {}}', encoding="utf-8")
+    assert load_uniprot_metadata() == {"TEST": {}}
+    explicit = tmp_path / "other.json"
+    explicit.write_text('{"OTHER": {}}', encoding="utf-8")
+    assert load_uniprot_metadata(explicit) == {"OTHER": {}}
+    assert list_available_landscapes() == []
+    for loader in (load_pbmc_cohort, load_missense_cohort, lambda: load_saturation_landscape("TP53")):
+        with pytest.raises(FileNotFoundError) as error:
+            loader()
+        assert str(data) in str(error.value)
 
 
 def test_esm2_centered_window_short_and_long_proteins() -> None:
@@ -141,6 +162,50 @@ def test_clinical_variant_annotator_clinvar_and_novel_landscape_variants() -> No
 
     with pytest.raises(ValueError, match="reference mismatch"):
         annotator.score_text("TP53 p.Ala175His")
+
+
+def test_shared_vcf_positions_preserve_all_candidates() -> None:
+    annotator = get_studio_service().annotator
+    df = annotator.cohort_df
+    shared = df[df.duplicated(["chr", "grch38_pos"], keep=False)]
+    groups = shared.groupby(["chr", "grch38_pos"])["variant_id"].apply(set)
+    assert len(groups) == 86
+    queries = "\n".join(f"chr{chrom}:{pos} A>T" for chrom, pos in groups.index)
+    results = annotator.score_text(queries)
+    assert len(results) == len(groups)
+    for result, expected in zip(results, groups):
+        assert result["ambiguous_coordinate"] is True
+        assert result["clinvar_match"] is None
+        assert "prob_pathogenic" not in result and "svi_code" not in result
+        assert {v["variant_id"] for v in result["candidate_variants"]} == expected
+
+
+def test_vcf_protein_change_resolves_shared_position_in_mixed_batch() -> None:
+    svc = get_studio_service()
+    records = svc.triage_vcf(
+        "chr2 165307868 . T A . PASS GENE=SCN2A;AA=p.Met136Lys\n"
+        "chr2 165307868 . T A . PASS .\n"
+        "chr2 165307868 . T G . PASS AA=p.M136R"
+    )["results"]
+    lys, ambiguous, arg = records
+    assert lys["clinvar_match"]["variant_id"] == "VCV003753649"
+    assert arg["clinvar_match"]["variant_id"] == "VCV001929277"
+    assert "prob_pathogenic" in lys and "prob_pathogenic" in arg
+    assert {v["hgvs_p"] for v in ambiguous["candidate_variants"]} == {"p.Met136Lys", "p.Met136Arg"}
+    with pytest.raises(ValueError, match="protein change"):
+        svc.triage_vcf("chr2 165307868 . T A . PASS AA=p.Val136Lys")
+    with pytest.raises(ValueError, match="Unsupported missense"):
+        svc.triage_vcf("chr2 165307868 . T A . PASS AA=p.Met136Ter")
+
+
+def test_studio_default_batch_has_five_local_clinvar_matches() -> None:
+    page = WEB_INDEX_PATH.read_text(encoding="utf-8")
+    example = re.search(r'<textarea id="triageInput"[^>]*>(.*?)</textarea>', page, re.DOTALL)
+    assert example is not None
+    result = get_studio_service().triage_vcf(html.unescape(example.group(1)))
+    assert result["count"] == 5
+    assert len({v["clinvar_match"]["variant_id"] for v in result["results"]}) == 5
+    assert all(v["esm2_source"] == "clinvar_esm2_650m" for v in result["results"])
 
 
 def test_studio_service_and_fastapi_endpoints() -> None:

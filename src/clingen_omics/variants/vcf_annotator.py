@@ -102,11 +102,14 @@ def parse_variant_line(line: str) -> ParsedVariantQuery | None:
         m_gene = re.search(r"GENE=([A-Za-z0-9_-]+)", info)
         if m_gene:
             gene_sym = m_gene.group(1).upper()
-        m_aa = re.search(r"p\.([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})", info)
+        m_aa = re.search(r"p\.([A-Z](?:[a-z]{2})?)(\d+)([A-Z](?:[a-z]{2})?)\b", info)
         if m_aa:
-            ref_aa = THREE_TO_ONE.get(m_aa.group(1).lower())
+            ref, alt = m_aa.group(1), m_aa.group(3)
+            ref_aa = ref if ref in VALID_AAS else THREE_TO_ONE.get(ref.lower())
             aa_pos = int(m_aa.group(2))
-            alt_aa = THREE_TO_ONE.get(m_aa.group(3).lower())
+            alt_aa = alt if alt in VALID_AAS else THREE_TO_ONE.get(alt.lower())
+            if ref_aa is None or alt_aa is None:
+                raise ValueError(f"Unsupported missense change in VCF INFO: {m_aa.group(0)}.")
         return ParsedVariantQuery(
             raw_line=text,
             query_type="vcf",
@@ -206,7 +209,7 @@ class ClinicalVariantAnnotator:
 
     def _build_lookup_indices(self) -> None:
         self._by_hgvs: dict[tuple[str, int, str, str], dict[str, Any]] = {}
-        self._by_coord: dict[tuple[str, int], dict[str, Any]] = {}
+        self._by_coord: dict[tuple[str, int], list[dict[str, Any]]] = {}
         for row in self.cohort_df.to_dict(orient="records"):
             key_h = (
                 str(row["gene_symbol"]).upper(),
@@ -218,7 +221,9 @@ class ClinicalVariantAnnotator:
             pos_38 = int(row.get("grch38_pos", -1))
             chrom = str(row.get("chr", "")).upper()
             if chrom and pos_38 > 0:
-                self._by_coord[(chrom, pos_38)] = row
+                variants = self._by_coord.setdefault((chrom, pos_38), [])
+                if row not in variants:
+                    variants.append(row)
 
     def _resolve_query(self, parsed: ParsedVariantQuery) -> dict[str, Any]:
         clinvar_rec: dict[str, Any] | None = None
@@ -232,8 +237,35 @@ class ClinicalVariantAnnotator:
             )
             clinvar_rec = self._by_hgvs.get(key)
         elif parsed.query_type == "vcf" and parsed.chrom and parsed.grch38_pos:
-            clinvar_rec = self._by_coord.get((parsed.chrom, int(parsed.grch38_pos)))
-            if clinvar_rec is None and parsed.gene_symbol and parsed.aa_pos and parsed.ref_aa and parsed.alt_aa:
+            candidates = self._by_coord.get((parsed.chrom, parsed.grch38_pos), [])
+            if candidates:
+                # The cohort lacks genomic REF/ALT. A shared position alone cannot
+                # identify which protein substitution to score.
+                matches = [
+                    row for row in candidates
+                    if (parsed.gene_symbol is None or row["gene_symbol"] == parsed.gene_symbol)
+                    and (parsed.aa_pos is None or row["aa_pos"] == parsed.aa_pos)
+                    and (parsed.ref_aa is None or row["ref_aa"] == parsed.ref_aa)
+                    and (parsed.alt_aa is None or row["alt_aa"] == parsed.alt_aa)
+                ]
+                if not matches:
+                    raise ValueError(
+                        f"No local variant at chr{parsed.chrom}:{parsed.grch38_pos} "
+                        "matches the supplied gene or protein change."
+                    )
+                if len(matches) > 1:
+                    fields = ("variant_id", "gene_symbol", "hgvs_p", "aa_pos", "ref_aa", "alt_aa")
+                    return {
+                        "chr": parsed.chrom,
+                        "grch38_pos": parsed.grch38_pos,
+                        "ambiguous_coordinate": True,
+                        "clinvar_match": None,
+                        "candidate_variants": [
+                            {field: row[field] for field in fields} for row in matches
+                        ],
+                    }
+                clinvar_rec = matches[0]
+            elif parsed.gene_symbol and parsed.aa_pos and parsed.ref_aa and parsed.alt_aa:
                 clinvar_rec = self._by_hgvs.get(
                     (parsed.gene_symbol, parsed.aa_pos, parsed.ref_aa, parsed.alt_aa)
                 )
@@ -354,18 +386,20 @@ class ClinicalVariantAnnotator:
             if parsed is not None:
                 resolved.append(self._resolve_query(parsed))
 
-        feat_df = pd.DataFrame(resolved)
+        # Leave ambiguous rows in input order without assigning a score or tier.
+        scoreable = [item for item in resolved if not item.get("ambiguous_coordinate")]
+        if not scoreable:
+            return resolved
+        feat_df = pd.DataFrame(scoreable)
         X = self.extractor.transform(feat_df)
         probs = self.classifier.predict_proba(X)[:, 1]
         sets = self.conformal.predict_sets(probs)
         lrs = self.svi.predict_lr_plus(probs)
 
-        results: list[dict[str, Any]] = []
-        for item, p, pred_set, lr in zip(resolved, probs, sets, lrs):
+        for item, p, pred_set, lr in zip(scoreable, probs, sets, lrs):
             svi_code = assign_svi_code(float(lr))
-            results.append(
+            item.update(
                 {
-                    **item,
                     "blosum62": blosum62_score(item["ref_aa"], item["alt_aa"]),
                     "grantham": round(grantham_distance(item["ref_aa"], item["alt_aa"]), 2),
                     "prob_pathogenic": round(float(p), 4),
@@ -376,4 +410,4 @@ class ClinicalVariantAnnotator:
                     "acmg_points": SVI_POINTS[svi_code],
                 }
             )
-        return results
+        return resolved

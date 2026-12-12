@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from dataclasses import dataclass
 
 import numpy as np
@@ -164,6 +165,22 @@ def build_pseudobulk_matrix(
     return X_pb, sample_df, feature_names
 
 
+def _build_l1_logistic_regression(
+    C: float = 1.2, max_iter: int = 1000, random_state: int = 42
+) -> LogisticRegression:
+    """Select the L1 parameter supported by the installed scikit-learn."""
+    params = inspect.signature(LogisticRegression.__init__).parameters
+    # Older releases also expose l1_ratio, but only for elastic net.
+    penalty = params.get("penalty")
+    if penalty is None or ("l1_ratio" in params and penalty.default == "deprecated"):
+        return LogisticRegression(
+            l1_ratio=1.0, solver="liblinear", C=C, max_iter=max_iter, random_state=random_state
+        )
+    return LogisticRegression(
+        penalty="l1", solver="liblinear", C=C, max_iter=max_iter, random_state=random_state
+    )
+
+
 class PseudobulkDiseaseClassifier:
     """Regularized L1/L2 Logistic + shallow HistGBDT ensemble for donor/condition state."""
 
@@ -196,16 +213,7 @@ class PseudobulkDiseaseClassifier:
         self.l1_model_ = Pipeline(
             steps=[
                 ("scaler", StandardScaler()),
-                (
-                    "clf",
-                    LogisticRegression(
-                        penalty="l1",
-                        solver="liblinear",
-                        C=1.2,
-                        max_iter=1000,
-                        random_state=self.random_state,
-                    ),
-                ),
+                ("clf", _build_l1_logistic_regression(random_state=self.random_state)),
             ]
         )
         self.gbdt_model_ = HistGradientBoostingClassifier(

@@ -19,6 +19,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
+from clingen_omics._resources import data_path
 from clingen_omics.variants.features import AMINO_ACIDS
 
 DEFAULT_ESM2_MODEL = "facebook/esm2_t33_650M_UR50D"
@@ -286,7 +287,7 @@ class ESM2VariantScorer:
 
 def load_uniprot_metadata(path: str | Path | None = None) -> dict[str, dict[str, Any]]:
     """Load cached UniProt gene sequences, accessions, constraint, and functional domains."""
-    target = Path(path) if path is not None else DEFAULT_UNIPROT_META_PATH
+    target = data_path(path, DEFAULT_UNIPROT_META_PATH)
     if not target.exists():
         raise FileNotFoundError(
             f"UniProt gene metadata JSON not found at {target}. Run scripts/fetch_real_clinvar_esm2.py."
@@ -300,7 +301,7 @@ def load_saturation_landscape(
 ) -> dict[str, Any]:
     """Load precomputed 20xL ESM-2 650M saturation mutagenesis landscape for a gene."""
     gene = gene_symbol.strip().upper()
-    target = Path(path) if path is not None else DEFAULT_LANDSCAPES_PATH
+    target = data_path(path, DEFAULT_LANDSCAPES_PATH)
     if not target.exists():
         raise FileNotFoundError(
             f"Saturation landscapes NPZ not found at {target}. Run scripts/fetch_real_clinvar_esm2.py."
@@ -330,7 +331,7 @@ def load_saturation_landscape(
 
 def list_available_landscapes(path: str | Path | None = None) -> list[str]:
     """Return sorted list of gene symbols with precomputed 20xL ESM-2 landscapes."""
-    target = Path(path) if path is not None else DEFAULT_LANDSCAPES_PATH
+    target = data_path(path, DEFAULT_LANDSCAPES_PATH)
     if not target.exists():
         return []
     with np.load(target, allow_pickle=False) as data:

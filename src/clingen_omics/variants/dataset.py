@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from clingen_omics._resources import data_path
+
 # 15 canonical HGNC paralog/pathway families x 3 human disease genes = 45 genes
 GENE_FAMILIES: dict[str, tuple[str, str, str]] = {
     "SCN_NA_CHANNEL": ("SCN1A", "SCN2A", "SCN5A"),
@@ -32,7 +34,7 @@ DEFAULT_MISSENSE_PATH = (
 
 def load_missense_cohort(path: str | Path | None = None) -> pd.DataFrame:
     """Load the 100% real ClinVar + UniProt + gnomAD + ESM-2 650M missense cohort."""
-    target = Path(path) if path is not None else DEFAULT_MISSENSE_PATH
+    target = data_path(path, DEFAULT_MISSENSE_PATH)
     if not target.exists():
         raise FileNotFoundError(
             f"Real missense cohort not found at {target}. Run scripts/fetch_real_clinvar_esm2.py."

@@ -2,7 +2,8 @@
 
 **Clinical Variant Pathogenicity Triage (`Meta ESM-2 650M` + ClinGen SVI + Mondrian Conformal) & `GSE96583` Single-Cell Genomics Studio**
 
-[![CI](https://img.shields.io/badge/CI-50%20pytest-146c53?style=flat-square)](#installation-studio-ui--cli-usage)
+[![CI](https://github.com/saqer-am/clingen-omics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saqer-am/clingen-omics/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/pytest-57%20tests-146c53?style=flat-square)](#testing--verification)
 [![Variants](https://img.shields.io/badge/ClinVar%20%2B%20ESM--2%20650M-0.8891%20AUROC-0e6968?style=flat-square)](#empirical-leakage--calibration-study-100-real-data)
 [![Single-Cell](https://img.shields.io/badge/GEO%20GSE96583-1.000%20Pseudobulk%20AUROC-2b58a6?style=flat-square)](#module-b-real-human-gse96583-pbmc-scrna-seq-8-donors-16-paired-samples-2783--2800-qc-cells-1100-genes)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1e293b?style=flat-square)](./LICENSE)
@@ -99,11 +100,15 @@ pip install -e ".[dev,studio]"
 pip install -e ".[esm2,anndata]"
 ```
 
+The loaders use the repository’s `data/` directory by default. To use an external copy, set `CLINGEN_HOME` to the directory containing `data/`. Explicit file paths take precedence.
+
 Launch the interactive **Clinical Genomics Studio** at `http://127.0.0.1:8000`:
 
 ```bash
 clingen serve --host 127.0.0.1 --port 8000
 ```
+
+The local panel covers 45 genes. Other gene symbols trigger a live UniProt and ClinVar lookup. The local cohort has 86 GRCh38 positions with multiple protein changes and lacks genomic REF/ALT fields. For those positions, batch triage returns `ambiguous_coordinate` and `candidate_variants` without a score until you supply the protein change, for example `SCN2A p.Met136Lys`.
 
 Run the CLI benchmarks & leakage audit:
 
@@ -134,8 +139,10 @@ python scripts/run_leakage_benchmark.py
 pytest -q
 ```
 
-All `47` tests run completely offline without requiring GPU at runtime, verifying split firewalls (`LeakageError`), fold-isolated HVG invariance, `ESM-2 650M` windowing & saturation landscapes, ClinGen SVI `PP3/BP4` likelihood ratio calibration, `.vcf`/HGVS parsing & triage, `GSE96583` Volcano DE, and FastAPI Studio endpoints.
+All `57` tests run offline on CPU. They cover split firewalls, fold-isolated HVG selection, pseudobulk classification, ESM-2 landscapes, ClinGen SVI calibration, VCF/HGVS triage, differential expression and FastAPI Studio endpoints.
 
 ## License
 
 MIT License — see [LICENSE](LICENSE).
+
+[github.com/saqer-am](https://github.com/saqer-am)

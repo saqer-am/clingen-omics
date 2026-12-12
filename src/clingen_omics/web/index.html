@@ -399,18 +399,19 @@
   <div class="console glass">
     <div class="hero"><svg class="facet-art" aria-hidden="true" viewBox="0 0 470 175" preserveAspectRatio="xMaxYMid slice"><use href="#facet-helix"/></svg>
       <span class="label">ClinVar missense panel · GRCh38</span><h1>Variant Studio</h1>
-      <div class="hero-controls"><label class="field">Gene <select id="geneSelect"><optgroup label="20×L ESM-2 Saturation Landscapes" id="landOptions"><option>TP53</option><option>GJB2</option><option>PAH</option></optgroup><optgroup label="45-Gene Curated ClinVar Panel" id="panelOptions"></optgroup></select></label>
-        <form class="lookup" id="liveForm" aria-label="Live Gene Lookup"><input id="liveInput" type="search" aria-label="Live gene symbol" placeholder="Gene symbol (BRCA1, MYH7)" maxlength="32" required><button class="primary">Load Gene <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
+      <div class="hero-controls"><label class="field">Gene <select id="geneSelect"><optgroup label="20×L ESM-2 Saturation Landscapes" id="landOptions"><option>TP53</option><option>GJB2</option><option>PAH</option></optgroup><optgroup label="45-gene local ESM-2 panel" id="panelOptions"></optgroup></select></label>
+        <form class="lookup" id="liveForm" aria-label="Live Gene Lookup"><input id="liveInput" type="search" aria-label="Gene symbol" aria-describedby="lookupScope" placeholder="Gene symbol (EGFR, APOE)" maxlength="32" required><button class="primary">Load Gene <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
+        <span class="source" id="lookupScope">45-gene local ESM-2 panel · Live UniProt + ClinVar lookup for other genes</span>
       </div>
-      <div class="chips" id="quickGenes" role="group" aria-label="Quick genes"><button data-gene="TP53" aria-pressed="true">TP53 (20×393)</button><button data-gene="GJB2" aria-pressed="false">GJB2 (20×226)</button><button data-gene="PAH" aria-pressed="false">PAH (20×452)</button><button data-gene="SCN1A" aria-pressed="false">SCN1A</button><button data-gene="BRCA1" data-live aria-pressed="false">BRCA1 (Live)</button><button data-gene="MYH7" data-live aria-pressed="false">MYH7 (Live)</button></div>
+      <div class="chips" id="quickGenes" role="group" aria-label="Quick genes"><button data-gene="TP53" aria-pressed="true">TP53 (20×393)</button><button data-gene="GJB2" aria-pressed="false">GJB2 (20×226)</button><button data-gene="PAH" aria-pressed="false">PAH (20×452)</button><button data-gene="SCN1A" aria-pressed="false">SCN1A</button><button data-gene="BRCA1" aria-pressed="false">BRCA1</button><button data-gene="MYH7" aria-pressed="false">MYH7</button><button data-gene="EGFR" data-live aria-pressed="false">EGFR (Live)</button><button data-gene="APOE" data-live aria-pressed="false">APOE (Live)</button></div>
       <p id="variantStatus" class="status" role="status">Loading TP53…</p>
     </div>
     <div class="console-foot"><details id="triageDetails"><summary>Batch VCF &amp; HGVS Triage</summary>
-      <form id="triageForm"><textarea id="triageInput" aria-label="HGVS or GRCh38 VCF lines" required>TP53 p.Arg175His
-TP53 p.Pro72Arg
-PAH p.Arg408Trp
+      <form id="triageForm"><textarea id="triageInput" aria-label="HGVS or GRCh38 VCF lines" required>TP53 p.Thr170Met
+TP53 p.Pro72His
+PAH p.Glu183Gly
 GJB2 p.Val37Ile
-chr17:7675088 C&gt;T</textarea><button class="primary">Triage Variants</button></form>
+chr17:7675089 G&gt;C</textarea><button class="primary">Triage Variants</button></form>
       <p class="status" role="status" id="triageStatus"></p>
       <div id="triageOutput" hidden><div tabindex="0" role="region" aria-label="Batch variant triage results" class="table-scroll"><table class="" aria-label="Batch variant triage results"><thead><tr><th scope="col">Input</th><th scope="col">Gene · HGVS</th><th scope="col">P(Pathogenic)</th><th scope="col">SVI / Tier</th></tr></thead><tbody id="triageBody"></tbody></table></div></div></details>
       <div class="actions"><button id="exportCSV"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export CSV</button><button id="searchToggle" aria-expanded="false" aria-controls="searchForm"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span id="searchLabel">Search All 1,840 Variants</span></button></div>
@@ -419,7 +420,7 @@ chr17:7675088 C&gt;T</textarea><button class="primary">Triage Variants</button><
   </div>
   <div class="kpis"><article class="kpi glass"><div class="kpi-title"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg>Paralog-Disjoint AUROC</div><strong id="auc">…</strong><small id="aucNote"></small></article>
 <article class="kpi glass"><div class="kpi-title"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>ESM-2 650M Zero-Shot</div><strong id="zero">…</strong><small id="zeroNote"></small></article>
-<article class="kpi glass"><div class="kpi-title"><svg class="icon" aria-hidden="true"><use href="#i-signal"/></svg>Pathogenic Sensitivity</div><strong id="sens">…</strong><small id="sensNote"></small></article>
+<article class="kpi glass"><div class="kpi-title"><svg class="icon" aria-hidden="true"><use href="#i-signal"/></svg>Pathogenic Conformal Coverage</div><strong id="coverage">…</strong><small id="coverageNote"></small></article>
 <article class="kpi glass"><div class="kpi-title"><svg class="icon" aria-hidden="true"><use href="#i-protein"/></svg>Active Protein</div><strong id="activeProtein">…</strong><small id="activeProteinNote"></small></article></div>
   <article class="glass">
     <div class="card-head"><div><span class="label" id="stageLabel">ESM-2 saturation mutagenesis</span><div class="head-line"><h2 id="proteinTitle">TP53</h2><span class="source" id="proteinSource">Local ESM-2 650M</span></div><p class="micro" id="proteinSubtitle"></p></div>
@@ -666,7 +667,7 @@ async function initSummary() {
       family = b.gene_family_disjoint_split;
     kpi('auc', fmt(family.auroc, 4), `${fmt(b.paralog_disjoint_tabular_constraint.auroc, 4)} tabular AUROC`);
     kpi('zero', fmt(b.zero_shot_esm2_650m.raw_auroc, 4), `${num(s.n_variants)} ClinVar missense · AUROC`);
-    kpi('sens', pct(family.conformal.pathogenic_coverage), 'Mondrian α = 0.05 · class coverage');
+    kpi('coverage', pct(family.conformal.pathogenic_coverage), 'Mondrian α = 0.05 · class coverage');
     txt('searchLabel', `Search All ${num(s.n_variants)} Variants`);
   } catch (e) {
     txt('variantStatus', e.message);
@@ -1045,6 +1046,14 @@ async function canScoreCoordinate(chromosome, position) {
   );
 }
 let triageRows = [];
+function setTriageResult(item, result) {
+  if (result.ambiguous_coordinate) {
+    const choices = result.candidate_variants.map((v) => v.gene_symbol + ' ' + v.hgvs_p);
+    item.error = 'Ambiguous coordinate. Enter ' + choices.join(' or ') + ' to score a specific variant.';
+    return;
+  }
+  item.record = normalized(result);
+}
 $('triageForm').onsubmit = async (e) => {
   e.preventDefault();
   const button = e.target.querySelector('button');
@@ -1075,14 +1084,14 @@ $('triageForm').onsubmit = async (e) => {
     if (pending.length) {
       try {
         const result = await postTriage(pending.map((i) => i.input).join('\n'));
-        result.results.forEach((r, i) => (pending[i].record = normalized(r)));
+        result.results.forEach((r, i) => setTriageResult(pending[i], r));
       } catch (err) {
         if (err.status !== 400) throw err;
         if (pending.length === 1) pending[0].error = err.message;
         else
           for (const item of pending) {
             try {
-              item.record = normalized((await postTriage(item.input)).results[0]);
+              setTriageResult(item, (await postTriage(item.input)).results[0]);
             } catch (ex) {
               if (ex.status !== 400) throw ex;
               item.error = ex.message;
@@ -1806,8 +1815,8 @@ const chartConfig = [
   },
   {
     title: 'Mondrian Conformal & SVI Calibration',
-    modes: ['Sensitivity & Coverage ↑', 'SVI Assignment Rates ↑'],
-    note: 'Paralog-disjoint ensemble. Pathogenic sensitivity uses conformal class coverage.'
+    modes: ['Coverage & Abstention', 'SVI Assignment Rates ↑'],
+    note: 'Conformal coverage measures how often the prediction set contains the observed class.'
   },
   {
     title: 'Single-Cell Donor Leakage Audit',

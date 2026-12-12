@@ -19,10 +19,38 @@ from clingen_omics.singlecell import (
     filter_qc_cells,
     load_pbmc_cohort,
     normalize_log_cp10k,
+    pseudobulk_classifier,
     select_hvgs_global_leaky,
     select_hvgs_train_only,
 )
 from clingen_omics.splits import DonorStratifiedGroupSplitter, assert_zero_donor_leakage
+
+
+def test_l1_logistic_without_penalty(monkeypatch: pytest.MonkeyPatch) -> None:
+    class RatioOnly:
+        def __init__(self, *, l1_ratio=0.0, **kwargs):
+            self.l1_ratio = l1_ratio
+            self.options = kwargs
+
+    monkeypatch.setattr(pseudobulk_classifier, "LogisticRegression", RatioOnly)
+    clf = pseudobulk_classifier._build_l1_logistic_regression(C=2.5, max_iter=700, random_state=13)
+    assert clf.l1_ratio == 1.0
+    assert clf.options == {"solver": "liblinear", "C": 2.5, "max_iter": 700, "random_state": 13}
+
+
+@pytest.mark.parametrize("default", ["l2", "deprecated"])
+def test_l1_logistic_with_penalty(monkeypatch: pytest.MonkeyPatch, default: str) -> None:
+    class WithPenalty:
+        def __init__(self, penalty=default, *, l1_ratio=None, **kwargs):
+            self.penalty = penalty
+            self.l1_ratio = l1_ratio
+            self.options = kwargs
+
+    monkeypatch.setattr(pseudobulk_classifier, "LogisticRegression", WithPenalty)
+    clf = pseudobulk_classifier._build_l1_logistic_regression(random_state=17)
+    expected = ("deprecated", 1.0) if default == "deprecated" else ("l1", None)
+    assert (clf.penalty, clf.l1_ratio) == expected
+    assert clf.options == {"solver": "liblinear", "C": 1.2, "max_iter": 1000, "random_state": 17}
 
 
 def test_real_gse96583_cohort_dimensions_and_metadata() -> None:

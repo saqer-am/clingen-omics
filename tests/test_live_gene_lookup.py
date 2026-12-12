@@ -248,7 +248,7 @@ def _mock_egfr_esummary() -> dict[str, Any]:
     }
 
 
-def test_api_live_gene_endpoints_and_deai_ui(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_api_live_gene_endpoints_and_studio_ui(monkeypatch: pytest.MonkeyPatch) -> None:
     clear_live_gene_cache()
     svc = get_studio_service()
 

@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
+from clingen_omics._resources import data_path
+
 CELL_TYPES: tuple[str, ...] = ("CD4_T", "CD8_T", "CD14_Mono", "B_cell", "NK")
 
 CELL_TYPE_MARKERS: dict[str, tuple[str, ...]] = {
@@ -95,7 +97,7 @@ class PBMCCohort:
 
 def save_pbmc_cohort(cohort: PBMCCohort, path: str | Path | None = None) -> Path:
     """Persist PBMC cohort deterministically to compact CSR `.npz`."""
-    target = Path(path) if path is not None else DEFAULT_PBMC_PATH
+    target = data_path(path, DEFAULT_PBMC_PATH)
     target.parent.mkdir(parents=True, exist_ok=True)
     csr = sparse.csr_matrix(cohort.counts.astype(np.int32))
     csr.eliminate_zeros()
@@ -125,7 +127,7 @@ def save_pbmc_cohort(cohort: PBMCCohort, path: str | Path | None = None) -> Path
 
 def load_pbmc_cohort(path: str | Path | None = None) -> PBMCCohort:
     """Load the 100% real human lupus PBMC cohort (NCBI GEO: GSE96583) from `.npz`."""
-    target = Path(path) if path is not None else DEFAULT_PBMC_PATH
+    target = data_path(path, DEFAULT_PBMC_PATH)
     if not target.exists():
         raise FileNotFoundError(
             f"Real PBMC cohort NPZ not found at {target}. Run scripts/fetch_real_gse96583.py."
